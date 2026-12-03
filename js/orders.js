@@ -31,7 +31,7 @@ class OrdersManager {
     const newOrder = {
       ...orderData,
       statusStage: 2, // Processing
-      estimatedDelivery: 'In 2-3 Business Days'
+      estimatedDelivery: 'Dispatches in 2–3 business days • Est. 7–12 business days'
     };
     this.orders.unshift(newOrder);
     this.saveOrders();
@@ -44,10 +44,6 @@ class OrdersManager {
 
   bindEvents() {
     document.getElementById('orders-btn')?.addEventListener('click', () => this.openOrdersDrawer());
-    document.getElementById('footer-orders-link')?.addEventListener('click', (e) => {
-      e.preventDefault();
-      this.openOrdersDrawer();
-    });
     document.getElementById('close-orders-btn')?.addEventListener('click', () => this.closeOrdersDrawer());
     document.getElementById('orders-overlay')?.addEventListener('click', (e) => {
       if (e.target.id === 'orders-overlay') this.closeOrdersDrawer();
@@ -65,23 +61,51 @@ class OrdersManager {
     document.body.style.overflow = '';
   }
 
+  trackByNumber(event) {
+    event?.preventDefault();
+    const input = document.getElementById('drawer-tracking-input');
+    const code = input?.value.trim();
+    if (!code) {
+      window.showToast('Please enter your tracking number or order #', 'info');
+      return;
+    }
+    window.location.href = `track-order.html?track=${encodeURIComponent(code)}`;
+  }
+
   renderOrdersList() {
     const container = document.getElementById('orders-list-container');
     if (!container) return;
 
+    const lookupBox = `
+      <form onsubmit="window.ordersManager.trackByNumber(event)" style="background: var(--warm-cream); border: 1px solid var(--muted-gold); border-radius: var(--radius-md); padding: 1rem; margin-bottom: 1.25rem;">
+        <label for="drawer-tracking-input" style="display: block; font-size: 0.78rem; font-weight: 700; color: var(--deep-forest); margin-bottom: 0.45rem; text-transform: uppercase; letter-spacing: 0.5px;">
+          Track Shipment by Tracking # or Order #
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <input type="text" id="drawer-tracking-input" placeholder="Enter tracking number..." style="flex: 1; padding: 0.55rem 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-size: 0.85rem;">
+          <button type="submit" class="btn-primary-gold" style="padding: 0.55rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm);">Track</button>
+        </div>
+        <div style="margin-top: 0.65rem; font-size: 0.78rem; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center;">
+          <span>Dispatches in 2–3 business days</span>
+          <a href="track-order.html" style="color: var(--bamboo-green); font-weight: 700; text-decoration: underline;">Full Tracking Page →</a>
+        </div>
+      </form>
+    `;
+
     if (this.orders.length === 0) {
       container.innerHTML = `
+        ${lookupBox}
         <div class="cart-empty">
           <div class="cart-empty-icon"><i data-lucide="package-open"></i></div>
-          <h4>No orders tracked yet</h4>
-          <p>After placing an order at Shopify Checkout, use the live tracking link in your confirmation email to follow delivery.</p>
+          <h4>Track Your BAMBOOLUME Delivery</h4>
+          <p>Enter the tracking number from your shipping confirmation email above, or visit our <a href="track-order.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Order Tracking Portal</a>. Need help? Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.</p>
         </div>
       `;
       if (window.lucide) window.lucide.createIcons();
       return;
     }
 
-    container.innerHTML = this.orders.map(order => {
+    container.innerHTML = lookupBox + this.orders.map(order => {
       const stage = order.statusStage || 2;
       return `
         <div class="order-card-track">
@@ -101,7 +125,7 @@ class OrdersManager {
           </div>
 
           <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">
-            Estimated Delivery: <span style="color: var(--success);">${order.estimatedDelivery}</span>
+            Delivery Window: <span style="color: var(--success);">${order.estimatedDelivery}</span>
           </div>
 
           <!-- Timeline -->
@@ -110,31 +134,31 @@ class OrdersManager {
               <div class="track-dot"><i data-lucide="check" style="width: 12px; height: 12px;"></i></div>
               <div class="track-info">
                 <strong>Order Placed & Confirmed</strong>
-                <span>Payment verified & order recorded</span>
+                <span>Confirmation emailed by BAMBOOLUME</span>
               </div>
             </div>
 
             <div class="track-step ${stage >= 2 ? 'done' : ''} ${stage === 2 ? 'active' : ''}">
               <div class="track-dot"><i data-lucide="package" style="width: 12px; height: 12px;"></i></div>
               <div class="track-info">
-                <strong>Warehouse Processing</strong>
-                <span>Packed with eco-cushioning at Bamboolume Artisan Nursery Hub</span>
+                <strong>Protective Packaging & Dispatch</strong>
+                <span>2–3 business days handling with double-walled cushioning</span>
               </div>
             </div>
 
             <div class="track-step ${stage >= 3 ? 'done' : ''} ${stage === 3 ? 'active' : ''}">
               <div class="track-dot"><i data-lucide="truck" style="width: 12px; height: 12px;"></i></div>
               <div class="track-info">
-                <strong>In Transit (FedEx Express)</strong>
-                <span>Tracking # FX-9082194</span>
+                <strong>In Transit (Insured Tracked Delivery)</strong>
+                <span>Estimated delivery 7–12 business days • <a href="track-order.html" style="color: var(--bamboo-green); text-decoration: underline;">View Live Tracking</a></span>
               </div>
             </div>
 
             <div class="track-step ${stage >= 4 ? 'done' : ''} ${stage === 4 ? 'active' : ''}">
               <div class="track-dot"><i data-lucide="map-pin" style="width: 12px; height: 12px;"></i></div>
               <div class="track-info">
-                <strong>Out for Delivery</strong>
-                <span>Driver on route to your location</span>
+                <strong>Delivered</strong>
+                <span>48-hour damage replacement protection active</span>
               </div>
             </div>
           </div>

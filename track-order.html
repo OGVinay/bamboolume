@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Your Order | BAMBOOLUME</title>
+  <meta name="description" content="Track your BAMBOOLUME outdoor solar lantern shipment with live carrier tracking.">
+  <link rel="icon" type="image/png" href="./assets/bamboolume_emblem.png">
+  <link rel="stylesheet" href="styles.css?v=20261203a">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <aside class="announcement-bar">
+    <div class="announcement-container">
+      <div class="announcement-promo">
+        <i data-lucide="leaf" style="width: 14px; height: 14px; color: var(--bamboo-gold);"></i>
+        <span>Free Insured Shipping (2–3 Day Dispatch • Est. 7–12 Business Days) • <strong>NATURE10</strong> (10% Off $200+) • <strong>SOLAR15</strong> (15% Off $300+)</span>
+      </div>
+      <div class="announcement-links">
+        <span>48-Hour Damage Guarantee</span>
+        <span>•</span>
+        <a href="contact.html">support@bamboolume.com</a>
+      </div>
+    </div>
+  </aside>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <img src="./assets/bamboolume_emblem.png" alt="BAMBOOLUME Emblem" class="brand-emblem-img">
+        <div class="brand-text-block">
+          <span class="brand-title">BAMBOOLUME</span>
+          <span class="brand-tagline">Illuminate Naturally.</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#collection-section" class="nav-link">Lanterns</a>
+        <a href="shipping-policy.html" class="nav-link">Shipping</a>
+        <a href="refund-policy.html" class="nav-link">Returns &amp; Warranty</a>
+        <a href="track-order.html" class="nav-link active">Track Order</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#collection-section" class="nav-cart-btn">
+          <i data-lucide="arrow-left" style="width: 16px; height: 16px;"></i>
+          <span>Shop Lanterns</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="subpage-main">
+    <div class="subpage-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span>Track Order</span>
+    </div>
+
+    <div class="subpage-card">
+      <h1>Track Your BAMBOOLUME Shipment</h1>
+      <p class="subpage-meta">Live global carrier status for BAMBOOLUME orders • Questions? Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a></p>
+
+      <form id="page-track-form" style="background: var(--warm-cream); border: 1.5px solid var(--bamboo-gold); border-radius: var(--radius-lg); padding: 1.5rem; margin-bottom: 1.5rem;">
+        <label for="YQNum" style="display: block; font-size: 0.85rem; font-weight: 700; color: var(--deep-forest); margin-bottom: 0.5rem;">Enter Your Tracking Number (from your shipping confirmation email):</label>
+        <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+          <input type="text" id="YQNum" maxlength="50" placeholder="e.g. YT2431521272094812 or USPS / FedEx tracking #" style="flex: 1; min-width: 220px; padding: 0.8rem 1rem; border: 1px solid var(--muted-gold); border-radius: var(--radius-md); font-size: 0.95rem; background: var(--pure-white);" required>
+          <button type="submit" class="btn-primary-gold" style="padding: 0.8rem 1.5rem;">
+            <i data-lucide="search"></i>
+            <span>Track Shipment</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="YQContainer" style="margin-bottom: 1.5rem;"></div>
+
+      <div id="track-fallback-panel" class="hidden" style="background: var(--warm-cream); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+        <h3 style="font-size: 1.05rem; color: var(--deep-forest); margin-bottom: 0.4rem;">Tracking Lookup Ready</h3>
+        <p style="font-size: 0.88rem; margin-bottom: 0.8rem;">Tracking code: <strong id="tracked-num-display"></strong></p>
+        <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+          <a id="open-17track-btn" href="https://www.17track.net/en" target="_blank" rel="noopener noreferrer" class="btn-primary-gold" style="padding: 0.55rem 1rem; font-size: 0.85rem;">
+            Open Universal Carrier Status ↗
+          </a>
+          <a href="contact.html" class="btn-secondary-forest" style="color: var(--deep-forest); border-color: var(--deep-forest); padding: 0.55rem 1rem; font-size: 0.85rem;">
+            Ask Support About This Order
+          </a>
+        </div>
+      </div>
+
+      <h2>Typical Dispatch &amp; Delivery Timeline</h2>
+      <ul>
+        <li><strong>Order Processing &amp; Quality Inspection:</strong> 2–3 business days after checkout confirmation.</li>
+        <li><strong>Insured Delivery Window:</strong> Estimated <strong>7–12 business days</strong> after dispatch across the US, Canada, UK, Europe &amp; Australia.</li>
+        <li><strong>Tracking Activation:</strong> Tracking numbers update in 24–48 hours once the carrier scans the outgoing parcel.</li>
+      </ul>
+
+      <div class="policy-highlight-box">
+        <strong>48-Hour Transit Damage Guarantee:</strong> Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 700; text-decoration: underline;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="padding-top: 0; border-top: none;">
+      <div>© 2026 BAMBOOLUME Botanical Solar Lighting • <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-gold);">support@bamboolume.com</a></div>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html">Storefront</a>
+        <a href="shipping-policy.html">Shipping Policy</a>
+        <a href="refund-policy.html">Refund Policy</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.17track.net/externalcall.js"></script>
+  <script>
+    if (window.lucide) window.lucide.createIcons();
+    const savedTheme = localStorage.getItem('bamboolume_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    function runTracking(num) {
+      const clean = (num || '').trim();
+      if (!clean) return;
+      document.getElementById('tracked-num-display').textContent = clean;
+      document.getElementById('open-17track-btn').href = `https://t.17track.net/en#nums=${encodeURIComponent(clean)}`;
+      document.getElementById('track-fallback-panel').classList.remove('hidden');
+
+      if (window.YQV5 && typeof window.YQV5.trackSingle === 'function') {
+        window.YQV5.trackSingle({
+          YQ_ContainerId: 'YQContainer',
+          YQ_Height: 520,
+          YQ_Fc: '0',
+          YQ_Lang: 'en',
+          YQ_Num: clean
+        });
+      }
+    }
+
+    document.getElementById('page-track-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      runTracking(document.getElementById('YQNum')?.value);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const qTrack = params.get('track');
+    if (qTrack) {
+      document.getElementById('YQNum').value = qTrack;
+      runTracking(qTrack);
+    }
+  </script>
+</body>
+</html>

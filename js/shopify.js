@@ -1,7 +1,6 @@
 /**
- * BAMBOOLUME Shopify Storefront & CJ Dropshipping Integration
- * Connected to: auv1g7-nc.myshopify.com
- * Automated Fulfillment: CJ Dropshipping -> Shopify -> Customer
+ * BAMBOOLUME Shopify Storefront & Checkout Integration
+ * Primary Checkout: checkout.bamboolume.com (auv1g7-nc.myshopify.com)
  */
 
 class ShopifyIntegration {
@@ -12,33 +11,33 @@ class ShopifyIntegration {
     this.graphqlEndpoint = `https://${this.storeDomain}/api/2025-01/graphql.json`;
     this.variantInventory = {};
 
-    // Live Product & Variant mappings connected from Shopify & CJ Dropshipping
+    // Live Product & Variant mappings connected from BAMBOOLUME Shopify catalog
     this.variantMap = {
       // 1. The Zen Pavilion Hanging Solar Lantern (Shopify Product ID: 10370472837218)
       'lantern-1': {
-        'small-cylinder': '50921580494946', // Bamboo Lantern (Small 22cm) - SKU: CJYD247340301AZ
-        'large-teardrop': '50921580527714', // Bamboo Lantern Spherical (Large 24cm) - SKU: CJYD247340302BY
+        'small-cylinder': '50921580494946', // Small Cylinder (22cm / 8.7 in)
+        'large-teardrop': '50921580527714', // Large Teardrop Urn (24cm / 9.4 in)
         'default': '50921580494946'
       },
       // 2. The Kyoto Kadomatsu Bamboo Stalk Solar (Shopify Product ID: 10372417192034)
       'lantern-2': {
-        'small': '50933592162402',  // Power Connection Height 30CM - SKU: CJYD186467001AZ
-        'medium': '50933592195170', // Power Connection Height 40CM - SKU: CJYD186467002BY
-        'large': '50933592227938',  // Power Connection Height 50CM - SKU: CJYD186467003CX
+        'small': '50933592162402',  // Small (30cm / 11.8 in)
+        'medium': '50933592195170', // Medium (40cm / 15.7 in)
+        'large': '50933592227938',  // Large (50cm / 19.7 in)
         'trio': ['50933592162402', '50933592195170', '50933592227938'], // Complete Trio Set (all 3 stalks)
         'default': '50933592162402'
       },
       // 3. The Riviera Terrace Honeycomb Tabletop Solar Lantern (Shopify Product ID: 10372464541794)
       'lantern-3': {
-        'default': '50933936324706' // Style 1 - SKU: CJYD202529501AZ
+        'default': '50933936324706'
       },
       // 4. The Taketora Patio Tripod Solar Floor Lantern (Shopify Product ID: 10372464541794)
       'lantern-4': {
-        'default': '50933936357474' // Style 3 - SKU: CJYD202529503CX
+        'default': '50933936357474'
       }
     };
 
-    // Default fallback variant ID for single product dropshipping setups
+    // Default fallback variant ID
     this.fallbackVariantId = '50921580494946';
   }
 

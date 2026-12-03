@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BAMBOOLUME — Illuminate Naturally | Luxury Outdoor Bamboo Solar Lanterns</title>
-  <meta name="description" content="Handcrafted sustainable Moso bamboo outdoor solar lanterns. Experience dusk-to-dawn warm candlelight glow, all-weather IP65 durability, and seamless PayPal checkout.">
+  <title>BAMBOOLUME — Illuminate Naturally | Outdoor Bamboo Solar Lanterns</title>
+  <meta name="description" content="Weather-resistant woven outdoor bamboo-style solar lanterns with warm amber twilight glow, insured 7–12 day delivery, and 48-hour damage replacement protection.">
   <link rel="icon" type="image/png" href="./assets/bamboolume_emblem.png">
-  <link rel="stylesheet" href="styles.css?v=20261118a">
+  <link rel="stylesheet" href="styles.css?v=20261203a">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Canvas Confetti -->
@@ -19,14 +19,14 @@
     <div class="announcement-container">
       <div class="announcement-promo">
         <i data-lucide="leaf" style="width: 14px; height: 14px; color: var(--bamboo-gold);"></i>
-        <span>Complimentary Shipping • Code <strong>NATURE10</strong> (10% Off $200+) • Code <strong>SOLAR15</strong> (15% Off $300+)</span>
+        <span>Free Insured Shipping (Dispatches 2–3 Days • Est. 7–12 Business Days) • <strong>NATURE10</strong> (10% Off $200+) • <strong>SOLAR15</strong> (15% Off $300+)</span>
       </div>
       <div class="announcement-links">
-        <span>Handcrafted Moso Bamboo</span>
+        <span>48-Hour Damage Guarantee</span>
         <span>•</span>
-        <span>IP65 Marine Weatherproof</span>
+        <a href="track-order.html">Track Order</a>
         <span>•</span>
-        <span>2-Year Solar Guarantee</span>
+        <a href="contact.html">support@bamboolume.com</a>
       </div>
     </div>
   </aside>
@@ -47,8 +47,9 @@
       <nav class="nav-links">
         <a href="#collection-section" class="nav-link active">Lanterns</a>
         <a href="#simulator-section" class="nav-link">Twilight Demo</a>
-        <a href="#craftsmanship-section" class="nav-link">Craftsmanship</a>
-        <a href="#solar-tech-section" class="nav-link">Solar Tech</a>
+        <a href="#craftsmanship-section" class="nav-link">Quality & Care</a>
+        <a href="track-order.html" class="nav-link">Track Order</a>
+        <a href="contact.html" class="nav-link">Contact</a>
       </nav>
 
       <!-- Search Input with Live Autocomplete -->
@@ -139,11 +140,15 @@
           </a>
           <a href="#craftsmanship-section" class="mobile-nav-link" data-mobile-link>
             <i data-lucide="feather"></i>
-            <span>Artisan Craftsmanship</span>
+            <span>Quality &amp; Solar Care</span>
           </a>
-          <a href="#solar-tech-section" class="mobile-nav-link" data-mobile-link>
-            <i data-lucide="sun"></i>
-            <span>Solar Technology</span>
+          <a href="track-order.html" class="mobile-nav-link" data-mobile-link>
+            <i data-lucide="truck"></i>
+            <span>Track Your Order</span>
+          </a>
+          <a href="contact.html" class="mobile-nav-link" data-mobile-link>
+            <i data-lucide="mail"></i>
+            <span>Contact Support</span>
           </a>
         </nav>
 
@@ -182,7 +187,7 @@
           Illuminate Naturally with <span>Outdoor Bamboo Lanterns</span>
         </h1>
         <p class="hero-desc">
-          Sustainable organic Moso bamboo handwoven around high-efficiency monocrystalline solar cells. Cast an enchanting, flame-like amber twilight glow across patios, gardens, and pathways — zero wiring, zero electricity bills.
+          Weather-resistant bamboo-inspired outdoor solar lanterns built with integrated polycrystalline solar collectors and warm ambient LEDs. Enjoy effortless evening illumination across patios, walkways, and dining tables — zero wiring, zero electricity bills.
         </p>
 
         <div class="hero-ctas">
@@ -196,20 +201,20 @@
 
         <div class="hero-stats-row">
           <div class="hero-stat-item">
-            <span class="stat-value">14 hrs</span>
-            <span class="stat-label">Dusk-to-Dawn Runtime</span>
+            <span class="stat-value">6–10 hrs</span>
+            <span class="stat-label">Evening Glow Runtime</span>
           </div>
           <div class="hero-stat-item">
-            <span class="stat-value">IP65</span>
-            <span class="stat-label">Marine Weatherproof</span>
+            <span class="stat-value">IP44–IP65</span>
+            <span class="stat-label">Outdoor Weather-Safe</span>
           </div>
           <div class="hero-stat-item">
-            <span class="stat-value">100%</span>
-            <span class="stat-label">Organic Moso Bamboo</span>
+            <span class="stat-value">7–12 Days</span>
+            <span class="stat-label">Insured Delivery</span>
           </div>
           <div class="hero-stat-item">
-            <span class="stat-value">2200K</span>
-            <span class="stat-label">Warm Candle Amber</span>
+            <span class="stat-value">48 hrs</span>
+            <span class="stat-label">Damage Protection</span>
           </div>
         </div>
       </div>
@@ -257,12 +262,6 @@
           <!-- Ambient Candlelight Glow Vignette -->
           <div class="sim-overlay-glow"></div>
 
-          <!-- Drag and Drop Overlay Indicator (Hidden by default, shown on dragover) -->
-          <div class="sim-dropzone-overlay hidden" id="sim-dropzone-overlay">
-            <i data-lucide="upload-cloud" style="width: 48px; height: 48px; color: var(--bamboo-gold);"></i>
-            <p style="font-weight: 600; font-size: 1.05rem;">Drop your MP4 video here to preview</p>
-          </div>
-
           <!-- Video Overlay Header: Title Badge & Video Action Buttons -->
           <div class="sim-video-overlay-controls">
             <div class="sim-vid-badge">
@@ -303,13 +302,13 @@
             </button>
           </div>
 
-          <!-- Video Reel Playlist Switcher & Custom Upload -->
+          <!-- Video Reel Playlist Switcher -->
           <div class="sim-video-section-label">
             <i data-lucide="film" style="width: 14px; height: 14px; color: var(--bamboo-gold);"></i>
-            <span>SELECT CINEMATIC 1080P FOOTAGE:</span>
+            <span>WATCH LANTERNS IN ACTION:</span>
           </div>
 
-          <div class="sim-video-selector-row">
+          <div class="sim-video-selector-row" style="margin-bottom: 1.4rem;">
             <button type="button" class="sim-vid-tab active" id="sim-tab-vid1" onclick="window.app.switchSimulatorVideo('./assets/twilight_transformation.mp4', 'Daylight to Dusk Transition (1080p)', this)">
               <i data-lucide="sunset" style="width: 14px; height: 14px;"></i> 1. Daylight to Dusk
             </button>
@@ -318,32 +317,22 @@
             </button>
           </div>
 
-          <!-- Custom Local MP4 File Upload Trigger -->
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; flex-wrap: wrap; gap: 0.5rem;">
-            <label for="sim-custom-video-input" class="sim-upload-btn" title="Upload your own custom MP4 video file from your computer">
-              <i data-lucide="upload-cloud" style="width: 14px; height: 14px;"></i>
-              <span>Upload Custom MP4 File...</span>
-            </label>
-            <input type="file" id="sim-custom-video-input" accept="video/mp4,video/webm,video/*" style="display: none;" onchange="window.app.handleCustomVideoUpload(event)">
-            <span style="font-size: 0.73rem; color: var(--text-muted);">(Or drag & drop any MP4 video)</span>
-          </div>
-
           <div class="sim-specs-list">
             <div class="sim-spec-box">
-              <strong>Solar Cell Efficiency</strong>
-              <div>22.4% Monocrystalline Grade A</div>
+              <strong>Solar Collector</strong>
+              <div>Integrated Polycrystalline Panel</div>
             </div>
             <div class="sim-spec-box">
-              <strong>Optical Sensing</strong>
-              <div>Automatic 15-Lux Twilight Switch</div>
+              <strong>Twilight Control</strong>
+              <div>Automatic Dusk-to-Dawn Sensor</div>
             </div>
             <div class="sim-spec-box">
-              <strong>Color Temperature</strong>
-              <div>2200K - 2700K Candlelight Amber</div>
+              <strong>Charge &amp; Glow</strong>
+              <div>6–8h Sun → 6–10h Evening Light</div>
             </div>
             <div class="sim-spec-box">
-              <strong>Battery Chemistry</strong>
-              <div>Lithium Iron Phosphate (LiFePO4)</div>
+              <strong>Battery Cell</strong>
+              <div>Replaceable 1.2V Ni-MH AA</div>
             </div>
           </div>
         </div>
@@ -367,9 +356,9 @@
           <div class="pillar-icon-box">
             <i data-lucide="sprout"></i>
           </div>
-          <h4>100% Sustainable Moso Bamboo</h4>
+          <h4>All-Weather Woven Craft</h4>
           <p>
-            Harvested exclusively from rapidly regenerating mature Moso bamboo forests. Cured with organic vegetable wax and treated against humidity, mold, and UV discoloration.
+            Available in durable woven bamboo-texture shades, sculpted resin garden stalks, and natural reed floor towers engineered not to crack, split, or mold outdoors.
           </p>
         </div>
 
@@ -377,9 +366,9 @@
           <div class="pillar-icon-box">
             <i data-lucide="sun"></i>
           </div>
-          <h4>Monocrystalline Solar Tech</h4>
+          <h4>Polycrystalline Solar Collectors</h4>
           <p>
-            Ultra-efficient solar lids capture maximum energy even on cloudy or overcast days, delivering up to 14 uninterrupted hours of warm illumination on a single daylight charge.
+            Flush-mounted polycrystalline solar lids recharge the replaceable 1.2V Ni-MH AA cell in 6–8 hours of daylight for 6–10 hours of warm evening ambiance.
           </p>
         </div>
 
@@ -387,9 +376,9 @@
           <div class="pillar-icon-box">
             <i data-lucide="cloud-rain"></i>
           </div>
-          <h4>IP65 Marine-Grade Weatherproof</h4>
+          <h4>Insured Transit &amp; 48h Damage Guarantee</h4>
           <p>
-            Hermetically sealed internal electronic cores and rust-free brass fittings ensure resilient performance against torrential downpours, frost, sea spray, and intense heat.
+            Every order ships cushioned with tracking (2–3 day dispatch; 7–12 day delivery). Arrived damaged? Send a photo within 48 hours for a free replacement—no return required.
           </p>
         </div>
 
@@ -397,9 +386,9 @@
           <div class="pillar-icon-box">
             <i data-lucide="shield-check"></i>
           </div>
-          <h4>PayPal Buyer Protection</h4>
+          <h4>PayPal &amp; Encrypted Checkout</h4>
           <p>
-            Shop with total peace of mind. Check out seamlessly with PayPal Express, PayPal Balance, or split payments into 4 interest-free installments via PayPal Pay in 4.
+            Shop with total confidence. Check out securely via PayPal Express, Pay in 4, or major cards with real support at <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.
           </p>
         </div>
       </div>
@@ -513,6 +502,10 @@
           <span>Pay in 4 interest-free payments of <strong id="cart-pay-later-installment">$0.00</strong> with <span class="pp-brand">PayPal</span></span>
         </div>
 
+        <div style="font-size: 0.74rem; color: var(--text-secondary); background: rgba(72, 107, 69, 0.08); border: 1px solid rgba(72, 107, 69, 0.22); border-radius: 6px; padding: 0.5rem 0.65rem; margin-bottom: 0.65rem; line-height: 1.4;">
+          <strong style="color: var(--deep-forest);">Free Insured Shipping:</strong> Dispatches 2–3 days • Est. 7–12 business days • <strong>48h Damage Guarantee</strong>
+        </div>
+
         <!-- Primary Checkout CTA -->
         <button class="btn-primary-gold" id="proceed-checkout-btn" style="width: 100%; justify-content: center; margin-bottom: 0.6rem;">
           <span>Proceed to Secure Checkout</span>
@@ -601,11 +594,11 @@
           </div>
         </form>
 
-        <!-- STEP 2: Official Shopify & CJ Dropshipping Payment Handoff -->
+        <!-- STEP 2: Official BAMBOOLUME Checkout Handoff -->
         <div class="hidden" id="step-2-panel">
-          <h4 style="margin-bottom: 0.4rem; color: var(--deep-forest);">Complete Payment Safely on Shopify</h4>
+          <h4 style="margin-bottom: 0.4rem; color: var(--deep-forest);">Complete Payment Safely on BAMBOOLUME Checkout</h4>
           <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.2rem;">
-            Your shipping details and basket items transfer directly into Shopify's encrypted checkout, supporting Cards, PayPal, and automatic CJ Dropshipping tracking.
+            Your shipping details and basket items transfer directly into our encrypted Shopify checkout (<code>checkout.bamboolume.com</code>), supporting major cards, PayPal, and tracked shipping updates.
           </p>
 
           <div class="paypal-gateway-container" style="margin-bottom: 1.25rem;">
@@ -615,7 +608,7 @@
                   <i data-lucide="shield-check" style="color: var(--deep-forest); width: 22px; height: 22px;"></i>
                 </div>
                 <div>
-                  <div class="paypal-brand-title">Official Shopify Checkout</div>
+                  <div class="paypal-brand-title">BAMBOOLUME Secure Checkout</div>
                   <div class="paypal-brand-sub">PayPal • Visa • MasterCard • Amex • Pay in 4</div>
                 </div>
               </div>
@@ -626,14 +619,17 @@
 
             <div class="paypal-pay-later-banner">
               <i data-lucide="truck" style="color: var(--bamboo-green);"></i>
-              <span>Automatic fulfillment &amp; tracking notifications via <strong>Shopify &amp; CJ Dropshipping</strong>.</span>
+              <span>Dispatches in 2–3 business days (Est. 7–12 business days) • Track anytime on <strong>BAMBOOLUME Order Care</strong>.</span>
             </div>
 
             <button type="button" class="btn-primary-gold" id="shopify-checkout-btn" style="width: 100%; justify-content: center; padding: 0.95rem; font-size: 0.95rem; border-radius: 8px; margin-top: 0.85rem;">
               <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i>
-              <span>Proceed to Official Shopify Checkout</span>
+              <span>Proceed to Secure Checkout</span>
               <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
             </button>
+          </div>
+          <div style="font-size: 0.76rem; color: var(--text-muted); text-align: center; margin-top: 0.5rem;">
+            Protected by our <a href="shipping-policy.html" style="text-decoration: underline; color: var(--bamboo-green);">Shipping Policy</a>, <a href="refund-policy.html" style="text-decoration: underline; color: var(--bamboo-green);">48h Damage &amp; Return Policy</a>, <a href="privacy-policy.html" style="text-decoration: underline; color: var(--bamboo-green);">Privacy Policy</a> &amp; <a href="terms-of-service.html" style="text-decoration: underline; color: var(--bamboo-green);">Terms</a>.
           </div>
 
           <!-- Amount Banner -->
@@ -1011,23 +1007,23 @@
       <div style="padding: 1.5rem; max-height: 75vh; overflow-y: auto;">
         <div class="faq-grid">
           <div class="faq-item-card">
-            <h4><i data-lucide="sun" style="color: var(--bamboo-gold); width: 16px; height: 16px;"></i> How do lanterns charge on cloudy or rainy days?</h4>
-            <p>Our monocrystalline silicon cells feature 22.4% conversion efficiency, allowing them to absorb ambient diffuse UV light even through cloud cover. You'll still achieve 8–10 hours of runtime during overcast conditions.</p>
+            <h4><i data-lucide="sun" style="color: var(--bamboo-gold); width: 16px; height: 16px;"></i> How long do lanterns run &amp; how do they charge?</h4>
+            <p>Each unit features an integrated polycrystalline solar panel. After 6–8 hours of direct daylight (switch ON under the lid), lanterns provide 6–10 hours of warm evening glow (4–6 hours on overcast days).</p>
           </div>
 
           <div class="faq-item-card">
-            <h4><i data-lucide="battery-charging" style="color: var(--bamboo-green); width: 16px; height: 16px;"></i> Are the internal lithium batteries replaceable?</h4>
-            <p>Yes! Every Bamboolume lantern utilizes standardized high-cycle LiFePO4 (Lithium Iron Phosphate) cells rated for 2,500+ charge cycles (over 6 years of daily night use). The battery compartment is easily accessed with a standard screwdriver.</p>
+            <h4><i data-lucide="battery-charging" style="color: var(--bamboo-green); width: 16px; height: 16px;"></i> Are the rechargeable batteries replaceable?</h4>
+            <p>Yes! Hanging, tabletop, and tripod units use standard replaceable 1.2V 600mAh Ni-MH AA rechargeable solar cells under the top solar cap—easy to swap whenever needed in seconds.</p>
           </div>
 
           <div class="faq-item-card">
-            <h4><i data-lucide="cloud-rain" style="color: #3b82f6; width: 16px; height: 16px;"></i> What does the IP65 Marine rating mean?</h4>
-            <p>IP65 guarantees 100% dust-tight sealing and full protection against pressurized water jets from any direction. You never need to bring your lanterns indoors during summer thunderstorms, winter blizzards, or automatic lawn sprinkler cycles.</p>
+            <h4><i data-lucide="truck" style="color: var(--bamboo-green); width: 16px; height: 16px;"></i> What are the shipping &amp; delivery timelines?</h4>
+            <p>Orders receive free insured shipping, dispatch within 2–3 business days, and arrive in an estimated 7–12 business days with live tracking via <a href="track-order.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Track Your Order</a>.</p>
           </div>
 
           <div class="faq-item-card">
-            <h4><i data-lucide="shield-check" style="color: #0070BA; width: 16px; height: 16px;"></i> How does PayPal Buyer Protection protect my order?</h4>
-            <p>Every transaction made via PayPal or PayPal Pay in 4 is backed by PayPal's Buyer Protection policy. If your handcrafted lanterns arrive damaged or fail to meet expectations, you are fully reimbursed immediately.</p>
+            <h4><i data-lucide="shield-check" style="color: #065f46; width: 16px; height: 16px;"></i> What if my lantern arrives damaged in transit?</h4>
+            <p>Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.</p>
           </div>
         </div>
       </div>
@@ -1075,55 +1071,63 @@
       </div>
 
       <div class="footer-col">
-        <h4>Artisan Lanterns</h4>
+        <h4>Solar Lanterns</h4>
         <ul>
           <li><a href="#collection-section">The Zen Pavilion (Hanging)</a></li>
-          <li><a href="#collection-section">The Kyoto Kadomatsu Trio (Lawn)</a></li>
-          <li><a href="#collection-section">The Riviera Honeycomb (Terrace)</a></li>
+          <li><a href="#collection-section">The Kyoto Kadomatsu (Pathway)</a></li>
+          <li><a href="#collection-section">The Riviera Honeycomb (Tabletop)</a></li>
+          <li><a href="#collection-section">The Taketora Tripod (Floor)</a></li>
+          <li><a href="#" id="footer-faq-link">Solar FAQ &amp; Care Help</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Eco & Innovation</h4>
+        <h4>Policies &amp; Guarantees</h4>
         <ul>
-          <li><a href="#craftsmanship-section">Sustainable Bamboo Harvest</a></li>
-          <li><a href="#solar-tech-section">Monocrystalline Solar Tech</a></li>
-          <li><a href="#simulator-section">Interactive Twilight Demo</a></li>
-          <li><a href="#policy" data-info-topic="packaging">Carbon-Neutral Packaging</a></li>
-          <li><a href="#policy" data-info-topic="warranty">2-Year Solar Warranty</a></li>
+          <li><a href="shipping-policy.html">Shipping &amp; Delivery Policy</a></li>
+          <li><a href="refund-policy.html">Refund &amp; 48h Damage Policy</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms-of-service.html">Terms of Service</a></li>
+          <li><a href="#policy" data-info-topic="battery">Battery &amp; Solar Care Guide</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Customer Care</h4>
+        <h4>Contact &amp; Customer Care</h4>
         <ul>
-          <li><a href="#" id="footer-orders-link">Track Your Order</a></li>
-          <li><a href="#" id="footer-faq-link">Solar FAQ & Help</a></li>
-          <li><a href="#policy" data-info-topic="shipping">Shipping & Returns Policy</a></li>
-          <li><a href="#policy" data-info-topic="maintenance">Weatherproofing Maintenance</a></li>
-          <li><a href="#policy" data-info-topic="battery">Battery Care Guide</a></li>
+          <li><a href="contact.html" style="color: var(--bamboo-gold); font-weight: 600;">Dedicated Contact Us Page →</a></li>
+          <li><a href="track-order.html">Track Your Order (Live Portal)</a></li>
+          <li><a href="mailto:support@bamboolume.com"><i data-lucide="mail" style="width: 13px; height: 13px; vertical-align: middle; margin-right: 4px;"></i> support@bamboolume.com</a></li>
+          <li style="color: var(--soft-sage); font-size: 0.82rem; line-height: 1.45;">
+            <strong style="color: var(--warm-cream);">Support Hours:</strong><br>Mon–Fri, 9:00 AM – 6:00 PM EST
+          </li>
+          <li style="color: var(--soft-sage); font-size: 0.8rem; line-height: 1.45;">
+            <strong style="color: var(--warm-cream);">Business &amp; Returns Address:</strong><br>BAMBOOLUME Botanical Lighting<br>#13, 3rd Cross Rd, Dasappa Layout, Ramamurthy Nagar, Bengaluru 560016<br>Tel: +91 93804 87235
+          </li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div>© 2026 BAMBOOLUME — Handcrafted Botanical Solar Lighting. All rights reserved.</div>
-      <div style="display: flex; gap: 1.5rem;">
-        <a href="https://checkout.shopify.com/81455579234/policies/45398884450.html?locale=en" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-        <a href="#policy" data-info-topic="terms">Terms of Service</a>
-        <a href="#policy" data-info-topic="sustainability">Sustainability Report</a>
+      <div>© 2026 BAMBOOLUME Botanical Solar Lighting. All rights reserved.</div>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="shipping-policy.html">Shipping Policy</a>
+        <a href="refund-policy.html">Refund &amp; Damage Policy</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="contact.html">Contact Us</a>
       </div>
     </div>
   </footer>
 
   <!-- Scripts -->
-  <script src="js/products.js?v=20261118a"></script>
-  <script src="js/reviews.js?v=20261118a"></script>
-  <script src="js/auth.js?v=20261118a"></script>
-  <script src="js/shopify.js?v=20261118a"></script>
-  <script src="js/cart.js?v=20261118a"></script>
-  <script src="js/checkout.js?v=20261118a"></script>
-  <script src="js/orders.js?v=20261118a"></script>
-  <script src="js/app.js?v=20261118a"></script>
+  <script src="js/products.js?v=20261203a"></script>
+  <script src="js/reviews.js?v=20261203a"></script>
+  <script src="js/auth.js?v=20261203a"></script>
+  <script src="js/shopify.js?v=20261203a"></script>
+  <script src="js/cart.js?v=20261203a"></script>
+  <script src="js/checkout.js?v=20261203a"></script>
+  <script src="js/orders.js?v=20261203a"></script>
+  <script src="js/app.js?v=20261203a"></script>
 </body>
 </html>

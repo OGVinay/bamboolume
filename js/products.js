@@ -17,8 +17,8 @@ const PRODUCTS_DATA = [
     category: "hanging",
     price: 67.99,
     originalPrice: 89.99,
-    rating: 4.9,
-    reviewsCount: 348,
+    rating: 4.8,
+    reviewsCount: 5,
     badge: "hot",
     badgeText: "2 SIZE OPTIONS",
     inStock: true,
@@ -32,20 +32,24 @@ const PRODUCTS_DATA = [
       "./assets/bamboo_hanging_large_24cm.jpg",
       "./assets/bamboo_hanging_lantern.jpg"
     ],
-    description: "Handcrafted from seasoned organic Moso bamboo weave with a weather-treated hanging rope and solar lid. Available in two artisanal silhouettes: Small Cylinder (22cm × 16cm) and Large Teardrop Urn (24cm × 20cm). Delivers up to 14 hours of warm amber twilight illumination.",
+    dimensionsText: "Small: 22 cm × 16 cm (8.7\" × 6.3\") • Large: 24 cm × 20 cm (9.4\" × 7.9\")",
+    weightText: "370 g (0.82 lbs) / 510 g (1.12 lbs)",
+    scaleNote: "Sized like a classic porch pendant — Small Cylinder (8.7\" tall) suits branches & pergolas; Large Teardrop Urn (9.4\" tall) anchors dining canopies.",
+    description: "Woven bamboo-finish outdoor hanging lantern with a twisted natural jute rope handle and top-mounted solar cap. Available in Small Cylinder (22 cm / 8.7 in tall, 370 g) and Large Teardrop Urn (24 cm / 9.4 in tall, 510 g). Charges in 6–8 hours of direct sunlight for 6–10 hours of warm ambient evening light.",
     specs: [
-      "Choice of 2 Silhouettes: Small Cylinder (22cm × 16cm) & Large Teardrop Urn (24cm × 20cm)",
-      "Interwoven Natural Honey Moso Bamboo Framework with Jute Hanging Rope",
-      "High-Efficiency Monocrystalline Solar Top Lid with Frosted Candle Diffuser",
-      "2200K Warm Amber Candle-Flicker & Steady Modes with Twilight Sensor",
-      "IP65 Marine-Grade Weatherproof & Water-Resistant Construction"
+      "Dimensions: Small Cylinder 22 cm H × 16 cm Dia (8.7\" × 6.3\") | Large Teardrop 24 cm H × 20 cm Dia (9.4\" × 7.9\")",
+      "Weight: Small 370 g (13.1 oz / 0.82 lbs) | Large 510 g (18.0 oz / 1.12 lbs)",
+      "Material: All-Weather Woven Bamboo-Look Rattan Shade with Natural Jute Hanging Rope",
+      "Solar Panel & Battery: Polycrystalline Silicon Solar Lid with Replaceable 1.2V 600mAh Ni-MH AA Cell",
+      "Light & Runtime: Warm Amber LED (~2200K–2700K) • Auto Dusk Sensor • 6–10 Hours after 6–8 Hours Sun",
+      "Weather Rating: IP44–IP65 Rain & Sprinkler Safe Outdoor Housing"
     ],
     solarSpecs: {
-      panel: "Monocrystalline Silicon (22% efficiency)",
-      battery: "2200mAh LiFePO4 All-Weather Cell",
-      runtime: "12 - 14 Hours",
-      lumens: "85 Lumens (Ambient Warm Glow)",
-      cct: "2200K Candlelight Amber"
+      panel: "Integrated Polycrystalline Solar Cap",
+      battery: "Replaceable 1.2V 600mAh Ni-MH AA",
+      runtime: "6 - 10 Hours (6-8h Direct Sun Charge)",
+      dimensions: "22×16cm (8.7×6.3\") / 24×20cm (9.4×7.9\")",
+      weight: "370 g (0.82 lbs) / 510 g (1.12 lbs)"
     },
     variants: {
       colors: ["Natural Golden Bamboo", "Smoked Teak Bamboo", "Antique Amber"],
@@ -53,24 +57,26 @@ const PRODUCTS_DATA = [
         {
           id: "small-cylinder",
           label: "Small Cylinder",
-          dimension: "22cm H × 16cm Dia",
-          height: "22cm",
-          diameter: "16cm",
+          dimension: "22cm × 16cm (8.7\" × 6.3\")",
+          height: "22cm / 8.7\"",
+          diameter: "16cm / 6.3\"",
+          weight: "370 g (0.82 lbs)",
           price: 67.99,
           originalPrice: 89.99,
           image: "./assets/bamboo_hanging_small_22cm.jpg",
-          desc: "Compact cylindrical drum weave (22cm height × 16cm diameter / 8.66\" × 6.3\"). Ideal for tree branches, porch hooks, balcony railings, and intimate pergolas."
+          desc: "Compact cylindrical weave — 22 cm H × 16 cm Dia (8.7\" × 6.3\"), 370 g (0.82 lbs). Ideal for tree branches, porch hooks, and balcony railings."
         },
         {
           id: "large-teardrop",
           label: "Large Teardrop Urn",
-          dimension: "24cm H × 20cm Dia",
-          height: "24cm",
-          diameter: "20cm",
+          dimension: "24cm × 20cm (9.4\" × 7.9\")",
+          height: "24cm / 9.4\"",
+          diameter: "20cm / 7.9\"",
+          weight: "510 g (1.12 lbs)",
           price: 109.99,
           originalPrice: 139.99,
           image: "./assets/bamboo_hanging_large_24cm.jpg",
-          desc: "Full teardrop bulbous basket weave (24cm height × 20cm diameter / 9.45\" × 7.87\"). Eye-catching focal silhouette for tall trees, gazebo centers, and veranda eaves."
+          desc: "Fuller teardrop basket weave — 24 cm H × 20 cm Dia (9.4\" × 7.9\"), 510 g (1.12 lbs). Statement silhouette for gazebos and patio eaves."
         }
       ]
     },
@@ -83,7 +89,7 @@ const PRODUCTS_DATA = [
     price: 117.99,
     originalPrice: 149.99,
     rating: 4.8,
-    reviewsCount: 215,
+    reviewsCount: 4,
     badge: "popular",
     badgeText: "3 SIZE OPTIONS",
     inStock: true,
@@ -98,66 +104,74 @@ const PRODUCTS_DATA = [
       "./assets/bamboo_stalk_medium_40cm.jpg",
       "./assets/bamboo_stalk_large_50cm.jpg"
     ],
-    description: "Inspired by traditional Japanese Kadomatsu bamboo artistry. Available in Small (30cm), Medium (40cm), Large (50cm), or as a Complete Harmonious 3-Stalk Garden Trio. Crafted from natural hollow Moso bamboo with internal 2200K amber solar candlelight.",
+    dimensionsText: "30 cm (11.8\"), 40 cm (15.7\"), or 50 cm (19.7\") H × 9.5 cm (3.7\") Dia",
+    weightText: "1.56 kg (3.4 lbs) to 3.06 kg (6.7 lbs)",
+    scaleNote: "Heavyweight landscape bollards ranging from shin-height (11.8\") to knee-height (19.7\") — anchored solidly among ferns and pathway stones.",
+    description: "Inspired by traditional Japanese Kadomatsu bamboo artistry, molded in heavyweight weather-resistant bamboo-textured resin for outdoor longevity. Available in 30 cm (11.8 in), 40 cm (15.7 in), 50 cm (19.7 in), or the 3-Stalk Garden Trio. Delivers a warm internal glow for 6–10 hours after daylight charging.",
     specs: [
-      "Natural Moso Bamboo Culm with Authentic Diagonal Kadomatsu Cut",
-      "Choice of 3 Sizes: Small (30cm), Medium (40cm), Large (50cm) or Trio Bundle",
-      "Standardized 9.5cm Outer Culm Diameter with Weather-Sealed Base",
-      "Integrated 2200K Warm Amber Candlelight Illuminating Inside the Stalk",
-      "Concealed Monocrystalline Solar Top Collector with All-Weather LiFePO4 Cell"
+      "Dimensions: 9.5 cm (3.7\") Diameter • Heights: Small 30 cm (11.8\"), Medium 40 cm (15.7\"), Large 50 cm (19.7\")",
+      "Weight: Small 1.56 kg (3.44 lbs) | Medium 2.06 kg (4.54 lbs) | Large 3.06 kg (6.75 lbs) | Trio 6.68 kg (14.7 lbs)",
+      "Material: Heavy-Duty Waterproof Bamboo-Textured Resin & Fiberglass Housing (Won't Split or Rot)",
+      "Solar Panel & Battery: Integrated Silicon Solar Collector with Rechargeable Ni-MH / Li-ion Cell",
+      "Light & Runtime: Internal Warm LED Glow • Auto Dusk Sensor • 6–10 Hours after 6–8 Hours Sun",
+      "Weather Rating: IP65 Outdoor Landscape Waterproof Construction"
     ],
     solarSpecs: {
-      panel: "Concealed High-Efficiency Solar Collector (2.2W)",
-      battery: "2200mAh All-Weather LiFePO4",
-      runtime: "12 - 14 Hours",
-      lumens: "80 Lumens Warm Amber Radiance",
-      cct: "2200K Golden Candlelight Amber"
+      panel: "Top-Integrated Silicon Solar Collector",
+      battery: "Rechargeable All-Weather Solar Pack",
+      runtime: "6 - 10 Hours (6-8h Direct Sun Charge)",
+      dimensions: "30/40/50cm H × 9.5cm Dia (11.8–19.7\" × 3.7\")",
+      weight: "1.56 kg – 3.06 kg (3.44 – 6.75 lbs)"
     },
     variants: {
       sizes: [
         {
           id: "small",
           label: "Small",
-          dimension: "30cm × 9.5cm",
-          height: "30cm",
-          diameter: "9.5cm",
+          dimension: "30cm × 9.5cm (11.8\" × 3.7\")",
+          height: "30cm / 11.8\"",
+          diameter: "9.5cm / 3.7\"",
+          weight: "1.56 kg (3.44 lbs)",
           price: 117.99,
           originalPrice: 149.99,
           image: "./assets/bamboo_stalk_small_30cm.jpg",
-          desc: "Compact 30cm single bamboo stalk. Ideal for stone steps, potted arrangements, and low garden borders."
+          desc: "Compact 30 cm H × 9.5 cm Dia (11.8\" × 3.7\"), 1.56 kg (3.44 lbs). Great for stone steps, planters, and low borders."
         },
         {
           id: "medium",
           label: "Medium",
-          dimension: "40cm × 9.5cm",
-          height: "40cm",
-          diameter: "9.5cm",
+          dimension: "40cm × 9.5cm (15.7\" × 3.7\")",
+          height: "40cm / 15.7\"",
+          diameter: "9.5cm / 3.7\"",
+          weight: "2.06 kg (4.54 lbs)",
           price: 143.99,
           originalPrice: 179.99,
           image: "./assets/bamboo_stalk_medium_40cm.jpg",
-          desc: "Balanced 40cm natural bamboo culm. Perfect for garden pathways, lawn edges, and rockery landscaping."
+          desc: "Balanced 40 cm H × 9.5 cm Dia (15.7\" × 3.7\"), 2.06 kg (4.54 lbs). Ideal for garden walkways and shrub beds."
         },
         {
           id: "large",
           label: "Large",
-          dimension: "50cm × 9.5cm",
-          height: "50cm",
-          diameter: "9.5cm",
+          dimension: "50cm × 9.5cm (19.7\" × 3.7\")",
+          height: "50cm / 19.7\"",
+          diameter: "9.5cm / 3.7\"",
+          weight: "3.06 kg (6.75 lbs)",
           price: 188.99,
           originalPrice: 229.99,
           image: "./assets/bamboo_stalk_large_50cm.jpg",
-          desc: "Stately 50cm tall bamboo culm lantern. Impressive architectural presence for patio entrances and garden focal points."
+          desc: "Tall 50 cm H × 9.5 cm Dia (19.7\" × 3.7\"), 3.06 kg (6.75 lbs). Architectural focal light for entrances and garden corners."
         },
         {
           id: "trio",
           label: "Complete Trio Set",
-          dimension: "30cm + 40cm + 50cm Trio",
-          height: "30cm, 40cm & 50cm",
-          diameter: "9.5cm each",
+          dimension: "30+40+50cm (11.8\"/15.7\"/19.7\")",
+          height: "11.8\", 15.7\" & 19.7\"",
+          diameter: "9.5cm / 3.7\" each",
+          weight: "6.68 kg (14.7 lbs) set",
           price: 383.32,
           originalPrice: 450.97,
           image: "./assets/bamboo_kadomatsu_trio.jpg",
-          desc: "The full 3-piece Kadomatsu arrangement (Small 30cm + Medium 40cm + Large 50cm) creating the harmonious Zen garden cluster shown in the twilight garden photo."
+          desc: "All 3 staggered heights (11.8\", 15.7\" & 19.7\" × 3.7\" Dia; 6.68 kg / 14.7 lbs combined) — saves 15% as a cluster."
         }
       ]
     }
@@ -168,8 +182,8 @@ const PRODUCTS_DATA = [
     category: "tabletop",
     price: 64.99,
     originalPrice: 84.99,
-    rating: 5.0,
-    reviewsCount: 182,
+    rating: 4.8,
+    reviewsCount: 4,
     badge: "artisan",
     badgeText: "ARTISAN PICK",
     inStock: true,
@@ -181,20 +195,24 @@ const PRODUCTS_DATA = [
       "./assets/bamboo_terrace_dining_patio.jpg",
       "./assets/bamboo_terrace_tabletop.jpg"
     ],
-    description: "Artisan open-weave bamboo lattice lantern designed for al fresco dining tables, veranda railings, and seaside terraces. Projects mesmerizing geometric honeycomb shadow patterns across table linens and evening gathering spaces.",
+    dimensionsText: "18 cm H × 14.5 cm Dia (7.1\" × 5.7\")",
+    weightText: "350 g (12.3 oz / 0.77 lbs)",
+    scaleNote: "Compact dining centerpiece size (7.1\" tall × 5.7\" wide) — fits comfortably on bistro tables without blocking dinner conversation.",
+    description: "Open-lattice woven bamboo-texture tabletop lantern (18 cm / 7.1 in tall × 14.5 cm / 5.7 in wide, 350 g) engineered for al fresco dining tables and veranda ledges. Projects crisp honeycomb light patterns across table linens for 6–8 hours after daytime solar charging.",
     specs: [
-      "Intricate Honeycomb-Lattice Open Bamboo Weave",
-      "Projects Hypnotic Diamond & Honeycomb Ambient Shadows",
-      "Concealed Top-Mounted Solar Disk with LiFePO4 Reserve",
-      "Natural Rope Carrying Handle & Stable Weighted Teak Rim",
-      "3-Stage Capacitive Dimmer (Ambient 30%, Dining 70%, Radiance 100%)"
+      "Dimensions: 18 cm Height × 14.5 cm Diameter (7.1\" H × 5.7\" Dia)",
+      "Weight: 350 g (12.3 oz / 0.77 lbs) — Easy to carry or hang by its twisted rope handle",
+      "Material: Durable Weather-Resistant Imitation Bamboo Weave (ABS Polymer) with Twisted Rope Handle",
+      "Solar Panel & Battery: Integrated Polycrystalline Solar Panel with Replaceable 1.2V 600mAh Ni-MH AA Battery",
+      "Light & Runtime: High-Warm-Glow LED • Auto Dusk-to-Dawn Switch • 4–8 Hours after 6–8 Hours Sun",
+      "Weather Rating: IP44–IP65 Splash & Outdoor Rain Resistant"
     ],
     solarSpecs: {
-      panel: "Top-Mounted Monocrystalline Solar Disc (3.0W)",
-      battery: "3200mAh Extended Reserve LiFePO4 Cell",
-      runtime: "14 - 16 Hours",
-      lumens: "120 Lumens Dynamic Shadow Projection",
-      cct: "2400K Warm Sunset Amber"
+      panel: "Integrated Polycrystalline Solar Panel",
+      battery: "Replaceable 1.2V 600mAh Ni-MH AA",
+      runtime: "4 - 8 Hours (6-8h Direct Sun Charge)",
+      dimensions: "18 cm H × 14.5 cm Dia (7.1\" × 5.7\")",
+      weight: "350 g (12.3 oz / 0.77 lbs)"
     },
     variants: {
       colors: ["Natural Golden Bamboo", "Sun-Bleached Sand", "Deep Espresso"]
@@ -207,8 +225,8 @@ const PRODUCTS_DATA = [
     category: "floor",
     price: 96.99,
     originalPrice: 129.99,
-    rating: 5.0,
-    reviewsCount: 146,
+    rating: 4.9,
+    reviewsCount: 4,
     badge: "new",
     badgeText: "NEW ARRIVAL",
     inStock: true,
@@ -221,21 +239,24 @@ const PRODUCTS_DATA = [
       "./assets/bamboo_floor_tower_night.jpg",
       "./assets/bamboo_floor_tower_dimensions.jpg"
     ],
-    description: "Architectural 58cm freestanding solar floor lantern raised on slender matte black tripod legs. Vertical slender bamboo cane reeds encircle an internal warm amber candle, projecting 360° radial light beams across outdoor decks, veranda walls, and poolside lounges.",
+    dimensionsText: "58 cm H × 22 cm Base × 12 cm Top (22.8\" × 8.7\" × 4.7\")",
+    weightText: "750 g (1.65 lbs)",
+    scaleNote: "Stands 22.8\" tall (just above outdoor armchair seat height) — anchors dining patio corners and stucco walls cleanly.",
+    description: "Freestanding 58 cm (22.8 in) tall solar floor lantern weighing 750 g (1.65 lbs), raised on slender matte black tripod legs. Vertical woven reed slats encircle a warm filament-style LED to project 360° radial light beams across decks and patios.",
     specs: [
-      "58cm Total Standing Height with 22cm Stable Base & 12cm Top Collar",
-      "Vertical Natural Bamboo Cane Reeds Casting 360° Radial Shadow Beams",
-      "Elevated Matte Black Powder-Coated Metal Tripod Base with Non-Slip Rubber Feet",
-      "Concealed 3.5W High-Efficiency Monocrystalline Solar Top Disc with LiFePO4 Reserve",
-      "2200K Warm Amber Edison-Style Filament LED with Automated Twilight Sensor",
-      "IP65 Heavy-Duty Marine Weatherproof & Rust-Resistant Hardware"
+      "Dimensions: 58 cm Standing Height × 22 cm Base Dia × 12 cm Top Collar (22.8\" H × 8.7\" Base × 4.7\" Top)",
+      "Weight: 750 g (1.65 lbs) — Lightweight & portable with stable 3-point stance",
+      "Material: Vertical Woven Reed-Style Slats on Powder-Coated Matte Black Metal Tripod Frame",
+      "Solar Panel & Battery: Top-Mounted Polycrystalline Solar Disc with Replaceable 1.2V 600mAh Ni-MH AA Cell",
+      "Light & Runtime: Warm Ambient LED with Auto Dusk Sensor • 6–8 Hours Glow after 6–8 Hours Sun",
+      "Weather Rating: IP44–IP65 Outdoor Patio & Deck Weather-Resistant"
     ],
     solarSpecs: {
-      panel: "Top-Mounted Monocrystalline Solar Disc (3.5W)",
-      battery: "3400mAh Extended Reserve LiFePO4 All-Weather Cell",
-      runtime: "14 - 16 Hours",
-      lumens: "135 Lumens (360° Radial Slat Shadow Projection)",
-      cct: "2200K Candlelight Amber"
+      panel: "Top-Mounted Polycrystalline Solar Disc",
+      battery: "Replaceable 1.2V 600mAh Ni-MH AA",
+      runtime: "6 - 8 Hours (6-8h Direct Sun Charge)",
+      dimensions: "58×22×12cm (22.8\" H × 8.7\" Base)",
+      weight: "750 g (1.65 lbs)"
     },
     variants: {
       colors: ["Natural Blonde Bamboo", "Caramel Smoked Bamboo", "Weathered Driftwood"]

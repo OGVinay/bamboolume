@@ -1,5 +1,5 @@
 /**
- * BAMBOOLUME Checkout Flow Engine (Routes directly to Official Shopify & CJ Checkout)
+ * BAMBOOLUME Checkout Flow Engine (Routes directly to Official BAMBOOLUME Shopify Checkout)
  */
 
 class CheckoutManager {
@@ -28,7 +28,7 @@ class CheckoutManager {
     });
     document.getElementById('back-to-step-1')?.addEventListener('click', () => this.goToStep(1));
 
-    // Official Shopify & CJ Dropshipping Checkout Trigger
+    // Official BAMBOOLUME Shopify Checkout Trigger
     document.getElementById('shopify-checkout-btn')?.addEventListener('click', () => {
       if (!window.cart || window.cart.cart.length === 0) {
         window.showToast('Your cart is empty!', 'info');

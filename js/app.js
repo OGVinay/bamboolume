@@ -141,41 +141,10 @@ class App {
 
   /* ================= DAY-TO-NIGHT GARDEN SIMULATOR ================= */
   initSimulatorVideo() {
-    const viewport = document.getElementById('sim-viewport');
     const video = document.getElementById('sim-video');
-    const dropzone = document.getElementById('sim-dropzone-overlay');
+    if (!video) return;
 
-    if (!viewport || !video) return;
-
-    // Drag & Drop MP4 Video onto the simulator viewport
-    ['dragenter', 'dragover'].forEach(name => {
-      viewport.addEventListener(name, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropzone?.classList.remove('hidden');
-      });
-    });
-
-    ['dragleave', 'drop'].forEach(name => {
-      viewport.addEventListener(name, (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropzone?.classList.add('hidden');
-      });
-    });
-
-    viewport.addEventListener('drop', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const files = e.dataTransfer?.files;
-      if (files && files[0] && (files[0].type.startsWith('video/') || files[0].name.toLowerCase().endsWith('.mp4'))) {
-        this.loadVideoFile(files[0]);
-      } else {
-        this.showToast('Please drop a valid .mp4 video file', 'error');
-      }
-    });
-
-    // Ensure video begins playing seamlessly (muted autoplay)
+    // Ensure curated twilight video begins playing seamlessly (muted autoplay)
     video.muted = true;
     video.play().catch(() => {});
   }
@@ -196,11 +165,10 @@ class App {
       btnDay?.classList.add('active');
       btnNight?.classList.remove('active');
 
-      if (badge) badge.innerHTML = `<i data-lucide="sun" style="color: var(--bamboo-gold);"></i> <span>Midday Solar Absorption Active</span>`;
-      if (title) title.textContent = 'High-Conversion Monocrystalline Harvest';
-      if (desc) desc.textContent = 'During daytime hours, the integrated Grade A monocrystalline solar cell rapidly absorbs daylight, fully charging the internal LiFePO4 battery in just 5–6 hours of sunlight.';
+      if (badge) badge.innerHTML = `<i data-lucide="sun" style="color: var(--bamboo-gold);"></i> <span>Midday Solar Charging Active</span>`;
+      if (title) title.textContent = 'Daylight Polycrystalline Solar Harvest';
+      if (desc) desc.textContent = 'During daytime hours, the top-mounted polycrystalline solar collector absorbs sunlight, recharging the replaceable Ni-MH solar cell in 6–8 hours of direct sun.';
       
-      // Speed up slightly for charging demonstration
       if (video) video.playbackRate = 1.0;
     } else {
       viewport?.classList.remove('mode-day');
@@ -209,8 +177,8 @@ class App {
       btnDay?.classList.remove('active');
 
       if (badge) badge.innerHTML = `<i data-lucide="moon" style="color: var(--bamboo-gold);"></i> <span>Enchanted Twilight Mode (Active)</span>`;
-      if (title) title.textContent = 'Automated Twilight Optical Sensor';
-      if (desc) desc.textContent = 'As dusk settles below 15 Lux, the optical twilight sensor automatically ignites the 2200K amber LED candle, casting a peaceful flickering flame glow across your garden.';
+      if (title) title.textContent = 'Automated Twilight Light Sensor';
+      if (desc) desc.textContent = 'As dusk settles, the built-in optical sensor automatically turns on the warm amber LED for 6–10 hours of relaxing patio & garden glow.';
 
       if (video) video.playbackRate = 1.0;
     }
@@ -289,36 +257,6 @@ class App {
         document.webkitExitFullscreen();
       }
     }
-  }
-
-  handleCustomVideoUpload(event) {
-    const file = event.target.files?.[0];
-    if (file) {
-      this.loadVideoFile(file);
-    }
-  }
-
-  loadVideoFile(file) {
-    const video = document.getElementById('sim-video');
-    const titleEl = document.getElementById('sim-vid-title');
-    if (!video || !file) return;
-
-    const url = URL.createObjectURL(file);
-    video.src = url;
-    video.load();
-    video.play().catch(() => {
-      video.muted = true;
-      video.play().catch(() => {});
-    });
-
-    if (titleEl) titleEl.textContent = `Custom: ${file.name.slice(0, 32)}...`;
-    document.querySelectorAll('.sim-vid-tab').forEach(t => t.classList.remove('active'));
-
-    const playBtn = document.getElementById('sim-vid-play-btn');
-    if (playBtn) playBtn.innerHTML = `<i data-lucide="pause"></i>`;
-    if (window.lucide) window.lucide.createIcons();
-
-    this.showToast(`Loaded "${file.name}" into Twilight Simulator!`, 'success');
   }
 
   /* ================= WISHLIST ENGINE ================= */
@@ -567,6 +505,11 @@ class App {
               ${this.renderStockPillMarkup(stockInfo)}
             </div>
 
+            <div class="product-card-dimensions-pill" id="product-card-dims-${product.id}">
+              <i data-lucide="ruler" style="width: 12px; height: 12px; color: var(--bamboo-green);"></i>
+              <span>${activeSize ? `${activeSize.dimension} • ${activeSize.weight}` : `${product.dimensionsText} • ${product.weightText}`}</span>
+            </div>
+
             <!-- Size Selector Pills on Card -->
             ${hasSizes ? `
               <div class="product-card-sizes">
@@ -626,6 +569,10 @@ class App {
                 <i data-lucide="eye" style="width: 16px; height: 16px;"></i>
               </button>
             </div>
+            <div class="product-card-shipping-note">
+              <i data-lucide="truck" style="width: 12px; height: 12px; color: var(--bamboo-green); flex-shrink: 0;"></i>
+              <span>Free Insured Shipping: Dispatches 2–3 business days (Est. 7–12 business days) • 48h Damage Replacement</span>
+            </div>
           </div>
         </article>
       `;
@@ -654,9 +601,13 @@ class App {
 
     if (imgEl) imgEl.src = size.image;
     const stockRowEl = document.getElementById(`product-card-stock-${productId}`);
+    const dimsEl = document.getElementById(`product-card-dims-${productId}`);
     const cardAddBtn = document.getElementById(`product-card-add-${productId}`);
     const stockInfo = this.getProductStockInfo(product, sizeId);
     if (stockRowEl) stockRowEl.innerHTML = this.renderStockPillMarkup(stockInfo);
+    if (dimsEl) {
+      dimsEl.innerHTML = `<i data-lucide="ruler" style="width: 12px; height: 12px; color: var(--bamboo-green);"></i><span>${size.dimension} • ${size.weight}</span>`;
+    }
     if (cardAddBtn) {
       cardAddBtn.disabled = !stockInfo.inStock;
       cardAddBtn.style.opacity = stockInfo.inStock ? '' : '0.55';
@@ -790,16 +741,16 @@ class App {
 
   getGalleryTag(imgSrc, matchSize, idx) {
     if (matchSize) return matchSize.label;
-    if (imgSrc.includes('patio_primary')) return 'Patio Lifestyle';
-    if (imgSrc.includes('dining_canopy')) return 'Dining Canopy';
-    if (imgSrc.includes('kadomatsu_pathway_primary')) return 'Pathway Primary';
-    if (imgSrc.includes('kadomatsu_lawn_border')) return 'Lawn & Border';
+    if (imgSrc.includes('patio_primary')) return 'Tree Scale View';
+    if (imgSrc.includes('dining_canopy')) return 'Table Scale View';
+    if (imgSrc.includes('kadomatsu_pathway_primary')) return 'Pathway Scale';
+    if (imgSrc.includes('kadomatsu_lawn_border')) return 'Garden Border';
     if (imgSrc.includes('kadomatsu_trio')) return 'Trio Cluster';
-    if (imgSrc.includes('terrace_shadow_primary')) return 'Shadow Projection';
-    if (imgSrc.includes('terrace_dining_patio')) return 'Patio Dining';
-    if (imgSrc.includes('floor_tower_primary')) return 'Freestanding Tower';
-    if (imgSrc.includes('floor_tower_dining_patio')) return 'Patio Sanctuary';
-    if (imgSrc.includes('floor_tower_dimensions')) return 'Dimensions Diagram';
+    if (imgSrc.includes('terrace_shadow_primary')) return 'Chair & Table Scale';
+    if (imgSrc.includes('terrace_dining_patio')) return 'Patio Table Scale';
+    if (imgSrc.includes('floor_tower_primary')) return 'Chair Scale View';
+    if (imgSrc.includes('floor_tower_dining_patio')) return 'Dining Table Scale';
+    if (imgSrc.includes('floor_tower_dimensions')) return 'Dimensions Chart';
     if (imgSrc.includes('floor_tower_night')) return 'Night Ambiance';
     if (imgSrc.includes('hanging_lantern')) return 'Garden Scene';
     return idx === 0 ? 'Featured' : 'Detail';
@@ -863,13 +814,13 @@ class App {
           </div>
 
           <div class="modal-product-info">
-            <span class="product-cat-tag">${product.category.toUpperCase()} • 100% MOSO BAMBOO</span>
+            <span class="product-cat-tag">${product.category.toUpperCase()} • BOTANICAL SOLAR LIGHTING</span>
             <h2>${product.name}</h2>
 
             <div class="product-rating-row" style="margin-bottom: 0.8rem;">
               <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
               <strong style="margin-left: 0.3rem;">${ratingInfo.average} Rating</strong>
-              <span>(${ratingInfo.count || product.reviewsCount} customer reviews) • Handcrafted</span>
+              <span>(${ratingInfo.count || product.reviewsCount} verified reviews)</span>
             </div>
 
             <div class="modal-price-strip">
@@ -949,21 +900,50 @@ class App {
             </p>
 
             <!-- PayPal Pay in 4 Callout -->
-            <div class="paypal-pay-later-banner" style="margin-bottom: 1.2rem;" id="modal-paylater-banner">
+            <div class="paypal-pay-later-banner" style="margin-bottom: 1rem;" id="modal-paylater-banner">
               <i data-lucide="clock" style="color: #0070BA;"></i>
               <span>Pay in 4 interest-free payments of <strong id="modal-paylater-val">$${payLaterVal}</strong> with <span class="pp-brand">PayPal</span></span>
             </div>
 
+            <!-- Dimensions, Weight & Verified Specs Matrix -->
+            <div class="modal-dims-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem;">
+              <div style="background: var(--warm-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.65rem 0.8rem;">
+                <div style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--bamboo-green); letter-spacing: 0.4px;">Exact Dimensions</div>
+                <strong id="modal-dim-val" style="font-size: 0.85rem; color: var(--deep-forest);">${activeSize ? activeSize.dimension : product.dimensionsText}</strong>
+              </div>
+              <div style="background: var(--warm-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.65rem 0.8rem;">
+                <div style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--bamboo-green); letter-spacing: 0.4px;">Unit Weight</div>
+                <strong id="modal-weight-val" style="font-size: 0.85rem; color: var(--deep-forest);">${activeSize ? activeSize.weight : product.weightText}</strong>
+              </div>
+            </div>
+            ${product.scaleNote ? `
+              <div style="font-size: 0.8rem; color: var(--text-secondary); background: rgba(72, 107, 69, 0.08); border-left: 3px solid var(--bamboo-green); padding: 0.55rem 0.75rem; border-radius: 4px; margin-bottom: 1rem;">
+                <strong>Scale Reference:</strong> ${product.scaleNote}
+              </div>
+            ` : ''}
+
             <!-- Solar Specifications Matrix -->
             <div class="modal-solar-matrix">
-              <h5>Technical Solar Specifications</h5>
+              <h5>Verified Dimensions, Materials &amp; Solar Specs</h5>
               <ul class="modal-specs-list">
                 ${product.specs.map(s => `<li>${s}</li>`).join('')}
               </ul>
             </div>
 
+            <!-- Clear Delivery Timeline & 48-Hour Damage Guarantee -->
+            <div class="modal-shipping-guarantee-box" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 10px; padding: 0.85rem 1rem; margin: 1rem 0; font-size: 0.82rem; color: var(--charcoal); display: flex; flex-direction: column; gap: 0.45rem;">
+              <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i data-lucide="truck" style="width: 16px; height: 16px; color: var(--bamboo-green); flex-shrink: 0; margin-top: 2px;"></i>
+                <span><strong>Free Insured Shipping:</strong> Dispatches in 2–3 business days; estimated delivery in 7–12 business days. <a href="shipping-policy.html" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Shipping Policy</a></span>
+              </div>
+              <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                <i data-lucide="shield-check" style="width: 16px; height: 16px; color: #065f46; flex-shrink: 0; margin-top: 2px;"></i>
+                <span><strong>Arrived damaged?</strong> Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: #065f46; text-decoration: underline; font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.</span>
+              </div>
+            </div>
+
             <!-- Actions: Add to Cart + Instant Checkout -->
-            <div style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.5rem;">
+            <div style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem;">
               <button class="btn-primary-gold" onclick="window.app.addModalItemToCart('${product.id}')" style="justify-content: center; padding: 0.9rem;">
                 <i data-lucide="shopping-bag"></i> Add to Garden Basket
               </button>
@@ -1027,6 +1007,10 @@ class App {
     }
     if (payLaterVal) payLaterVal.textContent = `$${(comboDetails.discountedTotal / 4).toFixed(2)}`;
     if (descVal) descVal.textContent = size.desc;
+    const modalDimVal = document.getElementById('modal-dim-val');
+    const modalWeightVal = document.getElementById('modal-weight-val');
+    if (modalDimVal) modalDimVal.textContent = size.dimension;
+    if (modalWeightVal && size.weight) modalWeightVal.textContent = size.weight;
 
     // Update prices on modal combo cards
     if (product.comboOffers) {
@@ -1082,7 +1066,7 @@ class App {
         const orig = activeSize ? activeSize.originalPrice : product.originalPrice;
         if (orig) {
           oldPriceVal.textContent = `$${Number(orig).toFixed(2)}`;
-          oldPriceEl.style.display = 'inline';
+          oldPriceVal.style.display = 'inline';
         } else {
           oldPriceVal.style.display = 'none';
         }
@@ -1164,11 +1148,11 @@ class App {
       this.closeProductModal();
 
       if (window.shopifyIntegration) {
-        this.showToast('Redirecting to Shopify & CJ checkout...', 'info');
+        this.showToast('Opening secure BAMBOOLUME Checkout...', 'info');
         window.shopifyIntegration.buyNow(id, sizeId, comboQty);
       } else if (window.checkoutManager) {
         window.checkoutManager.openCheckout(2);
-        this.showToast('Opening Shopify Checkout...', 'info');
+        this.showToast('Opening BAMBOOLUME Checkout...', 'info');
       }
     }
   }
@@ -1246,32 +1230,32 @@ class App {
   openInfoModal(topicKey) {
     const infoPages = {
       packaging: {
-        title: 'Carbon-Neutral Botanical Packaging',
-        body: '<p>Every BAMBOOLUME lantern ships in molded recycled kraft pulp inserts and plastic-free botanical starch tape. Multi-lantern bundles are consolidated whenever possible to reduce transit emissions.</p>'
+        title: 'Protective Multi-Layer Packaging',
+        body: '<p>Every BAMBOOLUME lantern ships in cushioned corrugated cartons engineered to protect woven lanterns during transit. Multi-lantern bundles are consolidated whenever possible to reduce packaging waste.<br><br><strong>Arrived damaged?</strong> Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.</p>'
       },
       warranty: {
-        title: '2-Year Solar Performance Warranty',
-        body: '<p>Your lantern electronics, monocrystalline solar cap, dusk-to-dawn optical sensor, and LiFePO4 battery cell are covered for 2 full years from delivery against manufacturing or solar-charging defects.</p>'
+        title: '1-Year Solar Performance Warranty',
+        body: '<p>Your lantern solar lid, twilight sensor, and LED module are covered for 1 full year from delivery against manufacturing or charging defects. Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> with your order number for assistance. See our <a href="refund-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Full Refund &amp; Replacement Policy →</a></p>'
       },
       shipping: {
         title: 'Shipping & 30-Day Returns Policy',
-        body: '<p><strong>Worldwide Tracked Delivery:</strong> Orders placed via Shopify Checkout are automatically synced to fulfillment with carrier tracking emailed upon dispatch.<br><br><strong>Returns &amp; Replacements:</strong> Contact support within 30 days of delivery for damaged-in-transit replacements or eligible returns.</p>'
+        body: '<p><strong>Free Insured Shipping:</strong> Orders dispatch within 2–3 business days; estimated delivery is 7–12 business days with live tracking emailed on dispatch.<br><br><strong>48-Hour Damage Guarantee:</strong> Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.<br><br><a href="shipping-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Shipping Policy →</a> &nbsp;|&nbsp; <a href="refund-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Return Policy →</a></p>'
       },
       maintenance: {
-        title: 'Weatherproofing & Bamboo Care',
-        body: '<p>Wipe the top monocrystalline solar lid every 4–6 weeks with a damp cloth to keep charging efficiency optimal. Brush seasoned Moso bamboo weaves lightly with a dry cloth; all lanterns are IP65 rain-sealed for outdoor mounting.</p>'
+        title: 'Weatherproofing & Lantern Care',
+        body: '<p>Wipe the top polycrystalline solar lid every 4–6 weeks with a damp cloth to keep charging efficiency optimal. Brush woven weaves lightly with a dry cloth; during extreme storms or freezing blizzards, bring lightweight woven lanterns under shelter to extend lifespan.</p>'
       },
       battery: {
-        title: 'LiFePO4 Battery Care Guide',
-        body: '<p>Place lanterns outdoors in direct or diffuse daylight for 6–8 hours during initial setup. Each replaceable LiFePO4 cell is rated for 2,500+ nightly discharge cycles and accesses cleanly with a standard screwdriver.</p>'
+        title: 'Battery Care & Replacement Guide',
+        body: '<p>Ensure the power switch under the top lid is ON, then place lanterns in direct sunlight for 6–8 hours during initial setup for 6–10 hours of evening glow. When needed over time, replace with a standard rechargeable <strong>1.2V 600mAh Ni-MH AA</strong> battery accessible under the solar cap.</p>'
       },
       terms: {
         title: 'Terms of Service',
-        body: '<p>All orders, pricing, taxes, shipping calculations, and payments are securely processed at checkout through our official Shopify store (<code>auv1g7-nc.myshopify.com</code>).</p>'
+        body: '<p>All orders, pricing, taxes, shipping calculations, and payments are securely processed via BAMBOOLUME Checkout (<code>checkout.bamboolume.com</code>). Support: <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.<br><br><a href="terms-of-service.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Terms of Service →</a></p>'
       },
       sustainability: {
-        title: 'Sustainable Bamboo Harvest Report',
-        body: '<p>BAMBOOLUME sources seasoned Moso bamboo culms that regenerate naturally from root networks without chemical pesticides, paired with zero-grid solar LED lighting.</p>'
+        title: 'Outdoor Craft & Solar Lighting',
+        body: '<p>BAMBOOLUME crafts low-impact zero-grid garden lighting combining warm-toned LED fixtures with replaceable rechargeable batteries so units stay out of landfills for years.</p>'
       }
     };
 
