@@ -68,9 +68,15 @@ class CartManager {
     this.updateCartUI();
   }
 
-  isPromoEligible(amount = null) {
+  isPromoAllowedForCartSize(totalUnits = null) {
+    const units = totalUnits !== null ? Number(totalUnits) : this.getTotalLampUnits();
+    return units > 0 && units < 6;
+  }
+
+  isPromoEligible(amount = null, totalUnits = null) {
     const rule = this.appliedPromo ? (this.getPromoRule(this.appliedPromo.code) || this.appliedPromo) : null;
     if (!rule || !rule.discount) return false;
+    if (!this.isPromoAllowedForCartSize(totalUnits)) return false;
     const minOrder = Number(rule.minOrder || 0);
     const targetAmount = amount !== null ? amount : this.getTotals().afterBundleSubtotal;
     return targetAmount >= minOrder;
@@ -307,6 +313,17 @@ class CartManager {
       return;
     }
 
+    const totalUnits = this.getTotalLampUnits();
+    if (!this.isPromoAllowedForCartSize(totalUnits)) {
+      const tier = this.getHospitalityTier(totalUnits);
+      window.showToast(
+        `${rule.code} applies only to Residential & Home Patio orders (1–5 lamps). Your ${totalUnits}-lamp cart already unlocks ${tier ? tier.discountPct : 15}% B2B bulk savings!`,
+        'info'
+      );
+      if (input) input.value = '';
+      return;
+    }
+
     const { afterBundleSubtotal } = this.getTotals();
     if (afterBundleSubtotal < rule.minOrder) {
       const needed = (rule.minOrder - afterBundleSubtotal).toFixed(2);
@@ -366,7 +383,8 @@ class CartManager {
 
     const activeRule = this.appliedPromo ? (this.getPromoRule(this.appliedPromo.code) || this.appliedPromo) : null;
     const promoMinOrder = Number(activeRule?.minOrder || 0);
-    const promoEligible = Boolean(activeRule && activeRule.discount && afterBundleSubtotal >= promoMinOrder);
+    const promoSizeAllowed = this.isPromoAllowedForCartSize(totalLampUnits);
+    const promoEligible = Boolean(activeRule && activeRule.discount && promoSizeAllowed && afterBundleSubtotal >= promoMinOrder);
     const promoDiscount = promoEligible
       ? Number((afterBundleSubtotal * activeRule.discount).toFixed(2))
       : 0;
@@ -501,10 +519,15 @@ class CartManager {
     // Promo UI
     const promoStatus = document.getElementById('promo-status');
     const promoName = document.getElementById('promo-name');
+    const removePromoBtn = document.getElementById('remove-promo-btn');
     if (promoStatus && promoName) {
+      if (removePromoBtn) removePromoBtn.classList.toggle('hidden', !this.appliedPromo);
       if (this.appliedPromo) {
         promoStatus.classList.remove('hidden');
-        if (promoEligible) {
+        if (!this.isPromoAllowedForCartSize(itemCount)) {
+          promoStatus.style.color = '#b45309';
+          promoName.textContent = `${this.appliedPromo.code} applies only to Home Patio orders (1–5 units) — disabled on 6+ B2B bulk tiers`;
+        } else if (promoEligible) {
           promoStatus.style.color = 'var(--bamboo-green)';
           promoName.textContent = `${this.appliedPromo.code} Applied (${this.appliedPromo.label})`;
         } else {
@@ -512,6 +535,10 @@ class CartManager {
           promoStatus.style.color = '#b45309';
           promoName.textContent = `${this.appliedPromo.code} Needs $${promoMinOrder}+ Order (Add $${shortfall} more)`;
         }
+      } else if (itemCount >= 6) {
+        promoStatus.classList.remove('hidden');
+        promoStatus.style.color = 'var(--text-secondary)';
+        promoName.textContent = 'Coupons (NATURE10 / SOLAR15) apply to 1–5 unit Home Patio orders only (B2B 6+ tiers use bulk savings)';
       } else {
         promoStatus.classList.add('hidden');
       }

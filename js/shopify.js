@@ -270,7 +270,7 @@ class ShopifyIntegration {
       parts = `${variantResolution}:${quantity}`;
     }
     let url = `https://${this.checkoutDomain}/cart/${parts}`;
-    const discountCode = this.getActiveDiscountCode();
+    const discountCode = Number(quantity) < 6 ? this.getActiveDiscountCode() : null;
     if (discountCode) {
       url += `?discount=${encodeURIComponent(discountCode)}`;
     }
