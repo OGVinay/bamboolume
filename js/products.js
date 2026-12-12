@@ -1,15 +1,24 @@
 /**
- * BAMBOOLUME Hospitality & Trade Bulk Pricing Packs
- * Tier 1 (6–11 units): 15% OFF • Tier 2 (12+ units): 25% OFF + Free Priority Shipping
+ * BAMBOOLUME Home Patio & Hospitality Bulk Pricing Packs
+ * 4-Pack Home Patio (4–5 units): 12% OFF
+ * Tier 1 Venue Starter (6–11 units): 15% OFF • Tier 2 Full Terrace (12+ units): 25% OFF + Free Priority Shipping
  */
 const HOSPITALITY_BULK_PACKS = [
   {
     qty: 1,
     tierName: "Single Unit",
-    title: "1 Lamp (Home Patio)",
+    title: "1 Lamp (Single Unit)",
     subtitle: "Standard price",
     discountPct: 0,
     badge: ""
+  },
+  {
+    qty: 4,
+    tierName: "Home Patio Pack",
+    title: "4-Pack (Home Patio)",
+    subtitle: "Save 12%",
+    discountPct: 12,
+    badge: "Home Patio Combo"
   },
   {
     qty: 6,

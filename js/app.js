@@ -33,16 +33,19 @@ class App {
     const cleanQty = Math.max(1, parseInt(qty, 10) || 1);
     const matchedPack = product.comboOffers?.find(c => c.qty === cleanQty);
     let discountPct = 0;
-    let label = '1 Lamp (Home Patio)';
+    let label = '1 Lamp (Single Unit)';
     if (cleanQty >= 12) {
       discountPct = 25;
       label = cleanQty === 12 ? '12-Pack (Full Terrace / Venue)' : `${cleanQty} Lamps (Full Terrace 25% OFF)`;
     } else if (cleanQty >= 6) {
       discountPct = 15;
       label = cleanQty === 6 ? '6-Pack (Small Lounge / Pergola)' : `${cleanQty} Lamps (Venue Starter 15% OFF)`;
+    } else if (cleanQty >= 4) {
+      discountPct = 12;
+      label = cleanQty === 4 ? '4-Pack (Home Patio)' : `${cleanQty} Lamps (Home Patio 12% OFF)`;
     } else if (matchedPack) {
       discountPct = matchedPack.discountPct || 0;
-      label = matchedPack.title || '1 Lamp (Home Patio)';
+      label = matchedPack.title || '1 Lamp (Single Unit)';
     } else if (cleanQty > 1) {
       label = `${cleanQty} Lamps`;
     }
@@ -1054,7 +1057,7 @@ class App {
                 </summary>
                 <div class="accordion-body">
                   <p style="font-size: 0.84rem; margin-bottom: 0.5rem;"><strong>Free Insured Shipping:</strong> Dispatches in 2–3 business days; estimated tracked US, UK &amp; EU delivery in 7–12 business days. <a href="/shipping-policy.html" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Full Shipping Policy</a></p>
-                  <p style="font-size: 0.84rem; margin-bottom: 0.5rem;"><strong>Hospitality Bulk Tiers:</strong> Save <strong>15%</strong> on 6–11 units or <strong>25% + Free Priority Shipping</strong> on 12+ units automatically at checkout. <a href="/pages/hospitality" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Request 20+ Custom Quote →</a></p>
+                  <p style="font-size: 0.84rem; margin-bottom: 0.5rem;"><strong>Home Patio &amp; Hospitality Tiers:</strong> Save <strong>12%</strong> on 4–5 units (Home Patio Combo), <strong>15%</strong> on 6–11 units, or <strong>25% + Free Priority Shipping</strong> on 12+ units automatically at checkout. <a href="/pages/hospitality" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Request 20+ Custom Quote →</a></p>
                   <p style="font-size: 0.84rem; margin-bottom: 0;"><strong>48-Hour Transit Damage Guarantee:</strong> Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: #065f46; text-decoration: underline; font-weight: 600;">support@bamboolume.com</a> and we ship a free replacement—no return needed.</p>
                 </div>
               </details>

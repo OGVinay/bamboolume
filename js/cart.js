@@ -167,6 +167,14 @@ class CartManager {
         badge: 'Most Popular for Cafes'
       };
     }
+    if (totalUnits >= 4) {
+      return {
+        qty: 4,
+        discountPct: 12,
+        label: 'Home Patio Pack (4–5)',
+        badge: 'Home Patio Combo'
+      };
+    }
     return null;
   }
 
@@ -399,16 +407,20 @@ class CartManager {
       let pct = 0;
       let isTier2 = false;
       if (itemCount === 0) {
-        msg = 'Buy <strong>6+ lamps</strong> for <strong>15% OFF</strong> or <strong>12+ lamps</strong> for <strong>25% OFF + Free Priority Shipping</strong>';
+        msg = 'Buy <strong>4+ lamps</strong> for <strong>12% OFF (Home Patio)</strong>, <strong>6+</strong> for <strong>15% OFF</strong>, or <strong>12+</strong> for <strong>25% OFF</strong>';
         pct = 0;
+      } else if (itemCount < 4) {
+        const needed = 4 - itemCount;
+        msg = `Add <strong>${needed} more lamp${needed === 1 ? '' : 's'}</strong> to unlock <strong>12% Home Patio Combo Savings</strong>`;
+        pct = Math.round((itemCount / 4) * 33);
       } else if (itemCount < 6) {
         const needed = 6 - itemCount;
-        msg = `Add <strong>${needed} more lamp${needed === 1 ? '' : 's'}</strong> to unlock <strong>15% Hospitality Tier Savings</strong>`;
-        pct = Math.round((itemCount / 6) * 100);
+        msg = `✓ <strong>12% Home Patio Combo</strong> unlocked! Add <strong>${needed} more</strong> for <strong>15% Venue Starter Savings</strong>`;
+        pct = 33 + Math.round(((itemCount - 4) / 2) * 33);
       } else if (itemCount < 12) {
         const needed = 12 - itemCount;
         msg = `✓ <strong>15% Venue Starter Savings</strong> unlocked! Add <strong>${needed} more</strong> for <strong>25% Full Terrace Savings</strong>`;
-        pct = Math.round((itemCount / 12) * 100);
+        pct = 66 + Math.round(((itemCount - 6) / 6) * 34);
       } else {
         msg = '🏆 <strong>25% Full Terrace Pack Savings + Free Priority Shipping</strong> unlocked!';
         pct = 100;
@@ -420,6 +432,7 @@ class CartManager {
           <div class="cart-progress-fill ${isTier2 ? 'tier-max' : ''}" style="width: ${pct}%;"></div>
         </div>
         <div class="cart-progress-milestones">
+          <span class="${itemCount >= 4 ? 'reached' : ''}">4 Lamps: 12% OFF</span>
           <span class="${itemCount >= 6 ? 'reached' : ''}">6 Lamps: 15% OFF</span>
           <span class="${itemCount >= 12 ? 'reached' : ''}">12+ Lamps: 25% OFF</span>
         </div>
@@ -459,7 +472,7 @@ class CartManager {
                   ` : `
                     <span style="color: #92400e; font-weight: 600; background: rgba(245,158,11,0.12); padding: 0.12rem 0.45rem; border-radius: 4px; border: 1px dashed rgba(245,158,11,0.35); font-size: 0.7rem; display: inline-flex; align-items: center; gap: 0.25rem;">
                       <i data-lucide="tag" style="width: 10px; height: 10px;"></i>
-                      6+ Lamps: 15% OFF • 12+: 25% OFF
+                      4+ Lamps: 12% OFF • 6+: 15% • 12+: 25%
                     </span>
                   `}
                 </div>
