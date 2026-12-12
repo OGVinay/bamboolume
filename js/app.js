@@ -30,17 +30,32 @@ class App {
         originalUnit = s.originalPrice || s.price;
       }
     }
-    const combo = product.comboOffers?.find(c => c.qty === qty) || { qty: 1, discountPct: 0, label: 'Single (1x)' };
-    const discountPct = combo.discountPct || 0;
-    const regularTotal = Number((basePrice * qty).toFixed(2));
+    const cleanQty = Math.max(1, parseInt(qty, 10) || 1);
+    const matchedPack = product.comboOffers?.find(c => c.qty === cleanQty);
+    let discountPct = 0;
+    let label = '1 Lamp (Home Patio)';
+    if (cleanQty >= 12) {
+      discountPct = 25;
+      label = cleanQty === 12 ? '12-Pack (Full Terrace / Venue)' : `${cleanQty} Lamps (Full Terrace 25% OFF)`;
+    } else if (cleanQty >= 6) {
+      discountPct = 15;
+      label = cleanQty === 6 ? '6-Pack (Small Lounge / Pergola)' : `${cleanQty} Lamps (Venue Starter 15% OFF)`;
+    } else if (matchedPack) {
+      discountPct = matchedPack.discountPct || 0;
+      label = matchedPack.title || '1 Lamp (Home Patio)';
+    } else if (cleanQty > 1) {
+      label = `${cleanQty} Lamps`;
+    }
+
+    const regularTotal = Number((basePrice * cleanQty).toFixed(2));
     const discountedTotal = Number((regularTotal * (1 - discountPct / 100)).toFixed(2));
     const savedAmount = Number((regularTotal - discountedTotal).toFixed(2));
-    const perUnit = (discountedTotal / qty).toFixed(2);
+    const perUnit = (discountedTotal / cleanQty).toFixed(2);
 
     return {
-      qty,
+      qty: cleanQty,
       discountPct,
-      label: combo.label,
+      label,
       basePrice,
       regularTotal,
       discountedTotal,
@@ -525,40 +540,63 @@ class App {
               </div>
             ` : ''}
 
-            <!-- Combo Multi-Pack Selector (Up to Combo of 5) -->
+            <!-- Hospitality & Bulk Tier Selector (Directly above Add to Cart) -->
             ${hasCombos ? `
-              <div class="product-card-combos" id="product-card-combos-${product.id}">
-                <span class="combo-pill-label">
-                  <i data-lucide="sparkles" style="width: 11px; height: 11px; color: var(--bamboo-gold);"></i> Combo Offer (Bundle Up to 5):
-                </span>
-                <div class="combo-pills-row">
-                  ${product.comboOffers.map(c => `
-                    <button type="button" class="card-combo-pill ${c.qty === activeComboQty ? 'active' : ''}" 
-                      onclick="window.app.selectCardCombo('${product.id}', ${c.qty}, event)">
-                      ${c.qty}x ${c.discountPct > 0 ? `<span class="pill-badge-save">${c.discountPct}% OFF</span>` : ''}
-                    </button>
-                  `).join('')}
+              <div class="bulk-pack-box" id="product-card-combos-${product.id}">
+                <div class="bulk-pack-header">
+                  <span class="bulk-pack-title"><i data-lucide="sparkles" style="width: 12px; height: 12px; color: var(--bamboo-gold);"></i> Buy Single or Save with Hospitality &amp; Bulk Packs</span>
+                  <div class="bulk-qty-inline">
+                    <label for="card-qty-input-${product.id}">Qty:</label>
+                    <input type="number" min="1" max="200" value="${activeComboQty}" id="card-qty-input-${product.id}" class="bulk-qty-input"
+                      onclick="event.stopPropagation()"
+                      onchange="window.app.selectCardCombo('${product.id}', Math.max(1, parseInt(this.value, 10) || 1), event)">
+                  </div>
+                </div>
+                <div class="bulk-radio-cards">
+                  ${product.comboOffers.map(c => {
+                    const tier = this.getComboDetails(product, c.qty, activeSizeId);
+                    const isChecked = c.qty === activeComboQty;
+                    return `
+                      <label class="bulk-radio-card ${isChecked ? 'active' : ''}" data-pack-qty="${c.qty}"
+                        onclick="window.app.selectCardCombo('${product.id}', ${c.qty}, event)">
+                        <input type="radio" name="card-pack-${product.id}" value="${c.qty}" ${isChecked ? 'checked' : ''}>
+                        <div class="bulk-radio-main">
+                          <div class="bulk-radio-top">
+                            <strong>${c.title}</strong>
+                            ${c.badge ? `<span class="bulk-tier-badge ${c.qty === 12 ? 'best' : ''}">${c.badge}</span>` : ''}
+                          </div>
+                          <div class="bulk-radio-sub">
+                            <span>${c.subtitle} ($${tier.perUnit}/ea)</span>
+                            <strong>$${Number(tier.discountedTotal).toFixed(2)}</strong>
+                          </div>
+                        </div>
+                      </label>
+                    `;
+                  }).join('')}
                 </div>
                 <div id="card-savings-${product.id}">
                   ${comboDetails.savedAmount > 0 ? `
                     <span class="card-savings-tag">
-                      ✓ Saved $${Number(comboDetails.savedAmount).toFixed(2)} (${comboDetails.discountPct}% Volume Discount)
+                      ✓ Saved $${Number(comboDetails.savedAmount).toFixed(2)} (${comboDetails.discountPct}% Hospitality Savings)
                     </span>
                   ` : ''}
                 </div>
+                <a href="/pages/hospitality" class="bulk-custom-quote-link" onclick="event.stopPropagation()">
+                  Ordering 20+ units for a hotel or restaurant? Request a custom quote →
+                </a>
               </div>
             ` : ''}
 
             <p class="product-desc-snippet">${product.description}</p>
 
-            <div class="product-card-paylater" id="product-card-paylater-${product.id}">
-              <i data-lucide="shield-check" style="width: 14px; height: 14px; color: #0070BA;"></i>
-              <span>Pay in 4: <strong>$${payLaterVal}</strong> with PayPal</span>
-            </div>
-
             <div class="product-price-row">
               <span class="product-price" id="product-card-price-${product.id}">$${Number(displayPrice).toFixed(2)}</span>
               <span class="product-price-old" id="product-card-oldprice-${product.id}" style="${displayOrigPrice ? 'display: inline;' : 'display: none;'}">$${displayOrigPrice ? Number(displayOrigPrice).toFixed(2) : ''}</span>
+            </div>
+
+            <div class="product-card-paylater" id="product-card-paylater-${product.id}">
+              <i data-lucide="shield-check" style="width: 14px; height: 14px; color: #0070BA;"></i>
+              <span>Pay in 4: <strong>$${payLaterVal}</strong> with PayPal</span>
             </div>
 
             <div class="product-actions">
@@ -636,7 +674,7 @@ class App {
       if (comboDetails.savedAmount > 0) {
         savingsEl.innerHTML = `
           <span class="card-savings-tag">
-            ✓ Saved $${Number(comboDetails.savedAmount).toFixed(2)} (${comboDetails.discountPct}% Volume Discount)
+            ✓ Saved $${Number(comboDetails.savedAmount).toFixed(2)} (${comboDetails.discountPct}% Hospitality Savings)
           </span>
         `;
       } else {
@@ -644,12 +682,22 @@ class App {
       }
     }
 
-    // Toggle active pill button
+    // Update radio card prices on the card
     const card = document.querySelector(`.product-card[data-id="${productId}"]`);
     if (card) {
       card.querySelectorAll('.card-size-pill').forEach(btn => {
         btn.classList.toggle('active', btn.textContent.trim().startsWith(size.label));
       });
+      if (product.comboOffers) {
+        product.comboOffers.forEach(c => {
+          const tier = this.getComboDetails(product, c.qty, sizeId);
+          const rCard = card.querySelector(`.bulk-radio-card[data-pack-qty="${c.qty}"]`);
+          if (rCard) {
+            const subEl = rCard.querySelector('.bulk-radio-sub');
+            if (subEl) subEl.innerHTML = `<span>${c.subtitle} ($${tier.perUnit}/ea)</span><strong>$${Number(tier.discountedTotal).toFixed(2)}</strong>`;
+          }
+        });
+      }
     }
 
     if (window.lucide) window.lucide.createIcons();
@@ -657,17 +705,20 @@ class App {
 
   selectCardCombo(productId, qty, event) {
     if (event) event.stopPropagation();
-    this.selectedCardCombos[productId] = qty;
+    const cleanQty = Math.max(1, parseInt(qty, 10) || 1);
+    this.selectedCardCombos[productId] = cleanQty;
     const product = this.getProductById(productId);
     if (!product) return;
 
     const activeSizeId = this.selectedCardSizes[productId] || (product.variants?.sizes ? product.variants.sizes[0].id : null);
-    const comboDetails = this.getComboDetails(product, qty, activeSizeId);
+    const comboDetails = this.getComboDetails(product, cleanQty, activeSizeId);
 
     const priceEl = document.getElementById(`product-card-price-${productId}`);
     const oldPriceEl = document.getElementById(`product-card-oldprice-${productId}`);
     const payLaterEl = document.getElementById(`product-card-paylater-${productId}`);
     const savingsEl = document.getElementById(`card-savings-${productId}`);
+    const qtyInput = document.getElementById(`card-qty-input-${productId}`);
+    if (qtyInput && Number(qtyInput.value) !== cleanQty) qtyInput.value = cleanQty;
 
     if (priceEl) priceEl.textContent = `$${Number(comboDetails.discountedTotal).toFixed(2)}`;
     if (oldPriceEl) {
@@ -678,7 +729,7 @@ class App {
         const activeSize = product.variants?.sizes?.find(s => s.id === activeSizeId);
         const orig = activeSize ? activeSize.originalPrice : product.originalPrice;
         if (orig) {
-          oldPriceEl.textContent = `$${Number(orig).toFixed(2)}`;
+          oldPriceEl.textContent = `$${Number(orig * cleanQty).toFixed(2)}`;
           oldPriceEl.style.display = 'inline';
         } else {
           oldPriceEl.style.display = 'none';
@@ -695,7 +746,7 @@ class App {
       if (comboDetails.savedAmount > 0) {
         savingsEl.innerHTML = `
           <span class="card-savings-tag">
-            ✓ Saved $${Number(comboDetails.savedAmount).toFixed(2)} (${comboDetails.discountPct}% Volume Discount)
+            ✓ Saved $${Number(comboDetails.savedAmount).toFixed(2)} (${comboDetails.discountPct}% Hospitality Savings)
           </span>
         `;
       } else {
@@ -703,11 +754,14 @@ class App {
       }
     }
 
-    // Toggle active combo pill button
+    // Toggle active radio card
     const card = document.querySelector(`.product-card[data-id="${productId}"]`);
     if (card) {
-      card.querySelectorAll('.card-combo-pill').forEach(btn => {
-        btn.classList.toggle('active', btn.textContent.trim().startsWith(`${qty}x`));
+      card.querySelectorAll('.bulk-radio-card').forEach(rc => {
+        const isMatch = Number(rc.getAttribute('data-pack-qty')) === cleanQty;
+        rc.classList.toggle('active', isMatch);
+        const radio = rc.querySelector('input[type="radio"]');
+        if (radio) radio.checked = isMatch;
       });
     }
 
@@ -854,40 +908,9 @@ class App {
               </div>
             ` : ''}
 
-            <!-- Combo Multi-Pack Offers (Up to Combo of 5) -->
-            ${hasCombos ? `
-              <div class="modal-combo-section">
-                <div class="modal-combo-header">
-                  <div class="modal-combo-title">
-                    <i data-lucide="sparkles" style="color: var(--bamboo-gold);"></i>
-                    <span>EXCLUSIVE MULTI-PACK COMBOS (SAVE UP TO 20%)</span>
-                  </div>
-                  <span class="modal-combo-banner-badge">Volume Discount</span>
-                </div>
-                <div class="modal-combo-grid">
-                  ${product.comboOffers.map(c => {
-                    const tier = this.getComboDetails(product, c.qty, this.modalSelectedSizeId);
-                    return `
-                      <div class="modal-combo-card ${c.qty === this.modalSelectedComboQty ? 'active' : ''}" 
-                        id="modal-combo-card-${c.qty}"
-                        onclick="window.app.selectModalCombo(${c.qty})">
-                        ${c.qty === 5 ? '<span class="modal-combo-best-badge">BEST VALUE</span>' : ''}
-                        <strong class="modal-combo-qty">${c.label.split(' ')[0]}</strong>
-                        <div class="modal-combo-price">$${Number(tier.discountedTotal).toFixed(2)}</div>
-                        <span class="modal-combo-perunit">$${tier.perUnit}/ea</span>
-                        ${tier.savedAmount > 0 ? `
-                          <span class="modal-combo-save-pill">Save $${Number(tier.savedAmount).toFixed(2)}</span>
-                        ` : '<span style="font-size: 0.62rem; color: var(--text-muted); margin-top: 0.25rem;">Standard</span>'}
-                      </div>
-                    `;
-                  }).join('')}
-                </div>
-              </div>
-            ` : ''}
-
             <!-- Finish Selector -->
             ${product.variants?.colors ? `
-              <div style="margin-bottom: 1.2rem;">
+              <div style="margin-bottom: 1rem;">
                 <label style="font-size: 0.8rem; font-weight: 700; color: var(--charcoal); display: block; margin-bottom: 0.4rem;">SELECT BAMBOO FINISH</label>
                 <select id="modal-variant-select" class="custom-select" style="width: 100%;">
                   ${product.variants.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
@@ -895,7 +918,89 @@ class App {
               </div>
             ` : ''}
 
-            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1rem; line-height: 1.6;">
+            <!-- Above-the-Fold 4-Icon Trust & Spec Bar -->
+            <div class="trust-spec-strip" style="margin-bottom: 1rem;">
+              <div class="trust-spec-item">
+                <i data-lucide="cloud-rain"></i>
+                <div>
+                  <strong>IP65 Weatherproof Resin</strong>
+                  <span>Won't rot, crack, or fade</span>
+                </div>
+              </div>
+              <div class="trust-spec-item">
+                <i data-lucide="zap-off"></i>
+                <div>
+                  <strong>Zero Hardwiring</strong>
+                  <span>Solar Dusk-to-Dawn / Cordless</span>
+                </div>
+              </div>
+              <div class="trust-spec-item">
+                <i data-lucide="sun"></i>
+                <div>
+                  <strong>Warm 2700K Glow</strong>
+                  <span>Architectural ambient diffusion</span>
+                </div>
+              </div>
+              <div class="trust-spec-item">
+                <i data-lucide="globe"></i>
+                <div>
+                  <strong>Tracked US, UK &amp; EU Delivery</strong>
+                  <span>2–3 day dispatch • 7–12 day ETA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Bulk Tier Selector (Directly above Add to Cart) -->
+            ${hasCombos ? `
+              <div class="bulk-pack-box modal-bulk-pack-box" id="modal-buy-box">
+                <div class="bulk-pack-header">
+                  <span class="bulk-pack-title"><i data-lucide="sparkles" style="width: 13px; height: 13px; color: var(--bamboo-gold);"></i> Buy Single or Save with Hospitality &amp; Bulk Packs</span>
+                  <div class="bulk-qty-inline">
+                    <label for="modal-qty-input">Qty:</label>
+                    <input type="number" min="1" max="200" value="${this.modalSelectedComboQty}" id="modal-qty-input" class="bulk-qty-input"
+                      onchange="window.app.selectModalCombo(Math.max(1, parseInt(this.value, 10) || 1))">
+                  </div>
+                </div>
+                <div class="bulk-radio-cards">
+                  ${product.comboOffers.map(c => {
+                    const tier = this.getComboDetails(product, c.qty, this.modalSelectedSizeId);
+                    const isChecked = c.qty === this.modalSelectedComboQty;
+                    return `
+                      <label class="bulk-radio-card ${isChecked ? 'active' : ''}" id="modal-combo-card-${c.qty}" data-pack-qty="${c.qty}"
+                        onclick="window.app.selectModalCombo(${c.qty})">
+                        <input type="radio" name="modal-pack-select" value="${c.qty}" ${isChecked ? 'checked' : ''}>
+                        <div class="bulk-radio-main">
+                          <div class="bulk-radio-top">
+                            <strong>${c.title}</strong>
+                            ${c.badge ? `<span class="bulk-tier-badge ${c.qty === 12 ? 'best' : ''}">${c.badge}</span>` : ''}
+                          </div>
+                          <div class="bulk-radio-sub">
+                            <span>${c.subtitle} ($${tier.perUnit}/ea)</span>
+                            <strong class="modal-combo-price">$${Number(tier.discountedTotal).toFixed(2)}</strong>
+                          </div>
+                        </div>
+                      </label>
+                    `;
+                  }).join('')}
+                </div>
+                <a href="/pages/hospitality" class="bulk-custom-quote-link">
+                  Ordering 20+ units for a hotel or restaurant? Request a custom quote →
+                </a>
+              </div>
+            ` : ''}
+
+            <!-- Actions: Add to Cart + Instant Checkout -->
+            <div style="display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.15rem;" id="modal-main-atc-wrap">
+              <button class="btn-primary-gold" onclick="window.app.addModalItemToCart('${product.id}')" style="justify-content: center; padding: 0.95rem;">
+                <i data-lucide="shopping-bag"></i> Add to Cart
+              </button>
+              <button class="btn-paypal" onclick="window.app.buyNowWithPayPal('${product.id}')" style="justify-content: center; padding: 0.85rem;">
+                <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
+                <span>Instant Shopify Checkout</span>
+              </button>
+            </div>
+
+            <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 1rem; line-height: 1.6;">
               ${product.description}
             </p>
 
@@ -905,52 +1010,54 @@ class App {
               <span>Pay in 4 interest-free payments of <strong id="modal-paylater-val">$${payLaterVal}</strong> with <span class="pp-brand">PayPal</span></span>
             </div>
 
-            <!-- Dimensions, Weight & Verified Specs Matrix -->
-            <div class="modal-dims-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 1rem;">
-              <div style="background: var(--warm-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.65rem 0.8rem;">
-                <div style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--bamboo-green); letter-spacing: 0.4px;">Exact Dimensions</div>
-                <strong id="modal-dim-val" style="font-size: 0.85rem; color: var(--deep-forest);">${activeSize ? activeSize.dimension : product.dimensionsText}</strong>
-              </div>
-              <div style="background: var(--warm-cream); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.65rem 0.8rem;">
-                <div style="font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: var(--bamboo-green); letter-spacing: 0.4px;">Unit Weight</div>
-                <strong id="modal-weight-val" style="font-size: 0.85rem; color: var(--deep-forest);">${activeSize ? activeSize.weight : product.weightText}</strong>
-              </div>
-            </div>
-            ${product.scaleNote ? `
-              <div style="font-size: 0.8rem; color: var(--text-secondary); background: rgba(72, 107, 69, 0.08); border-left: 3px solid var(--bamboo-green); padding: 0.55rem 0.75rem; border-radius: 4px; margin-bottom: 1rem;">
-                <strong>Scale Reference:</strong> ${product.scaleNote}
-              </div>
-            ` : ''}
+            <!-- Collapsible Spec & Shipping Accordions -->
+            <div class="product-accordions-wrap">
+              <details class="product-accordion" open>
+                <summary>
+                  <span><i data-lucide="ruler" style="width: 15px; height: 15px;"></i> Dimensions &amp; Materials</span>
+                  <i data-lucide="chevron-down" class="acc-arrow" style="width: 16px; height: 16px;"></i>
+                </summary>
+                <div class="accordion-body">
+                  <div class="modal-dims-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.75rem;">
+                    <div style="background: var(--pure-white); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.6rem 0.75rem;">
+                      <div style="font-size: 0.66rem; font-weight: 700; text-transform: uppercase; color: var(--bamboo-green);">Exact Dimensions</div>
+                      <strong id="modal-dim-val" style="font-size: 0.84rem; color: var(--deep-forest);">${activeSize ? activeSize.dimension : product.dimensionsText}</strong>
+                    </div>
+                    <div style="background: var(--pure-white); border: 1px solid var(--border-color); border-radius: 8px; padding: 0.6rem 0.75rem;">
+                      <div style="font-size: 0.66rem; font-weight: 700; text-transform: uppercase; color: var(--bamboo-green);">Unit Weight</div>
+                      <strong id="modal-weight-val" style="font-size: 0.84rem; color: var(--deep-forest);">${activeSize ? activeSize.weight : product.weightText}</strong>
+                    </div>
+                  </div>
+                  ${product.scaleNote ? `<p style="font-size: 0.82rem; margin-bottom: 0.5rem;"><strong>Scale Reference:</strong> ${product.scaleNote}</p>` : ''}
+                  <ul class="modal-specs-list">
+                    ${product.specs.slice(0, 3).map(s => `<li>${s}</li>`).join('')}
+                  </ul>
+                </div>
+              </details>
 
-            <!-- Solar Specifications Matrix -->
-            <div class="modal-solar-matrix">
-              <h5>Verified Dimensions, Materials &amp; Solar Specs</h5>
-              <ul class="modal-specs-list">
-                ${product.specs.map(s => `<li>${s}</li>`).join('')}
-              </ul>
-            </div>
+              <details class="product-accordion">
+                <summary>
+                  <span><i data-lucide="battery-charging" style="width: 15px; height: 15px;"></i> Weather &amp; Battery Specs</span>
+                  <i data-lucide="chevron-down" class="acc-arrow" style="width: 16px; height: 16px;"></i>
+                </summary>
+                <div class="accordion-body">
+                  <ul class="modal-specs-list">
+                    ${product.specs.slice(3).map(s => `<li>${s}</li>`).join('')}
+                  </ul>
+                </div>
+              </details>
 
-            <!-- Clear Delivery Timeline & 48-Hour Damage Guarantee -->
-            <div class="modal-shipping-guarantee-box" style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.28); border-radius: 10px; padding: 0.85rem 1rem; margin: 1rem 0; font-size: 0.82rem; color: var(--charcoal); display: flex; flex-direction: column; gap: 0.45rem;">
-              <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
-                <i data-lucide="truck" style="width: 16px; height: 16px; color: var(--bamboo-green); flex-shrink: 0; margin-top: 2px;"></i>
-                <span><strong>Free Insured Shipping:</strong> Dispatches in 2–3 business days; estimated delivery in 7–12 business days. <a href="shipping-policy.html" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Shipping Policy</a></span>
-              </div>
-              <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
-                <i data-lucide="shield-check" style="width: 16px; height: 16px; color: #065f46; flex-shrink: 0; margin-top: 2px;"></i>
-                <span><strong>Arrived damaged?</strong> Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: #065f46; text-decoration: underline; font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.</span>
-              </div>
-            </div>
-
-            <!-- Actions: Add to Cart + Instant Checkout -->
-            <div style="display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1rem;">
-              <button class="btn-primary-gold" onclick="window.app.addModalItemToCart('${product.id}')" style="justify-content: center; padding: 0.9rem;">
-                <i data-lucide="shopping-bag"></i> Add to Garden Basket
-              </button>
-              <button class="btn-paypal" onclick="window.app.buyNowWithPayPal('${product.id}')" style="justify-content: center; padding: 0.85rem;">
-                <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
-                <span>Instant Shopify Checkout</span>
-              </button>
+              <details class="product-accordion">
+                <summary>
+                  <span><i data-lucide="truck" style="width: 15px; height: 15px;"></i> Shipping &amp; Bulk Orders</span>
+                  <i data-lucide="chevron-down" class="acc-arrow" style="width: 16px; height: 16px;"></i>
+                </summary>
+                <div class="accordion-body">
+                  <p style="font-size: 0.84rem; margin-bottom: 0.5rem;"><strong>Free Insured Shipping:</strong> Dispatches in 2–3 business days; estimated tracked US, UK &amp; EU delivery in 7–12 business days. <a href="/shipping-policy.html" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Full Shipping Policy</a></p>
+                  <p style="font-size: 0.84rem; margin-bottom: 0.5rem;"><strong>Hospitality Bulk Tiers:</strong> Save <strong>15%</strong> on 6–11 units or <strong>25% + Free Priority Shipping</strong> on 12+ units automatically at checkout. <a href="/pages/hospitality" style="color: var(--bamboo-green); text-decoration: underline; font-weight: 600;">Request 20+ Custom Quote →</a></p>
+                  <p style="font-size: 0.84rem; margin-bottom: 0;"><strong>48-Hour Transit Damage Guarantee:</strong> Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: #065f46; text-decoration: underline; font-weight: 600;">support@bamboolume.com</a> and we ship a free replacement—no return needed.</p>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -964,6 +1071,7 @@ class App {
 
       overlay.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      this.setupModalStickyBar(product, comboDetails);
       if (window.lucide) window.lucide.createIcons();
     }
   }
@@ -1012,21 +1120,18 @@ class App {
     if (modalDimVal) modalDimVal.textContent = size.dimension;
     if (modalWeightVal && size.weight) modalWeightVal.textContent = size.weight;
 
-    // Update prices on modal combo cards
+    // Update prices on modal bulk radio cards
     if (product.comboOffers) {
       product.comboOffers.forEach(c => {
         const tier = this.getComboDetails(product, c.qty, sizeId);
         const card = document.getElementById(`modal-combo-card-${c.qty}`);
         if (card) {
-          const pEl = card.querySelector('.modal-combo-price');
-          const uEl = card.querySelector('.modal-combo-perunit');
-          const sEl = card.querySelector('.modal-combo-save-pill');
-          if (pEl) pEl.textContent = `$${Number(tier.discountedTotal).toFixed(2)}`;
-          if (uEl) uEl.textContent = `$${tier.perUnit}/ea`;
-          if (sEl && tier.savedAmount > 0) sEl.textContent = `Save $${Number(tier.savedAmount).toFixed(2)}`;
+          const subEl = card.querySelector('.bulk-radio-sub');
+          if (subEl) subEl.innerHTML = `<span>${c.subtitle} ($${tier.perUnit}/ea)</span><strong class="modal-combo-price">$${Number(tier.discountedTotal).toFixed(2)}</strong>`;
         }
       });
     }
+    this.updateModalStickyBar(product, comboDetails);
 
     // Update active state on size cards
     document.querySelectorAll('.modal-size-card').forEach(c => {
@@ -1047,14 +1152,17 @@ class App {
     const product = this.getProductById(this.modalActiveProductId);
     if (!product || !product.comboOffers) return;
 
-    this.modalSelectedComboQty = qty;
-    this.selectedCardCombos[product.id] = qty;
+    const cleanQty = Math.max(1, parseInt(qty, 10) || 1);
+    this.modalSelectedComboQty = cleanQty;
+    this.selectedCardCombos[product.id] = cleanQty;
 
-    const comboDetails = this.getComboDetails(product, qty, this.modalSelectedSizeId);
+    const comboDetails = this.getComboDetails(product, cleanQty, this.modalSelectedSizeId);
 
     const priceVal = document.getElementById('modal-price-val');
     const oldPriceVal = document.getElementById('modal-oldprice-val');
     const payLaterVal = document.getElementById('modal-paylater-val');
+    const modalQtyInput = document.getElementById('modal-qty-input');
+    if (modalQtyInput && Number(modalQtyInput.value) !== cleanQty) modalQtyInput.value = cleanQty;
 
     if (priceVal) priceVal.textContent = `$${Number(comboDetails.discountedTotal).toFixed(2)}`;
     if (oldPriceVal) {
@@ -1065,7 +1173,7 @@ class App {
         const activeSize = product.variants?.sizes?.find(s => s.id === this.modalSelectedSizeId);
         const orig = activeSize ? activeSize.originalPrice : product.originalPrice;
         if (orig) {
-          oldPriceVal.textContent = `$${Number(orig).toFixed(2)}`;
+          oldPriceVal.textContent = `$${Number(orig * cleanQty).toFixed(2)}`;
           oldPriceVal.style.display = 'inline';
         } else {
           oldPriceVal.style.display = 'none';
@@ -1074,13 +1182,55 @@ class App {
     }
     if (payLaterVal) payLaterVal.textContent = `$${(comboDetails.discountedTotal / 4).toFixed(2)}`;
 
-    // Update active class on combo cards
-    document.querySelectorAll('.modal-combo-card').forEach(c => {
-      c.classList.toggle('active', c.id === `modal-combo-card-${qty}`);
+    // Update active class on modal radio cards
+    document.querySelectorAll('.modal-bulk-pack-box .bulk-radio-card').forEach(rc => {
+      const isMatch = Number(rc.getAttribute('data-pack-qty')) === cleanQty;
+      rc.classList.toggle('active', isMatch);
+      const radio = rc.querySelector('input[type="radio"]');
+      if (radio) radio.checked = isMatch;
     });
 
+    this.updateModalStickyBar(product, comboDetails);
+
     // Also sync catalog card if visible
-    this.selectCardCombo(product.id, qty);
+    this.selectCardCombo(product.id, cleanQty);
+  }
+
+  setupModalStickyBar(product, comboDetails) {
+    const modalEl = document.querySelector('#product-modal-overlay .product-modal');
+    const atcWrap = document.getElementById('modal-main-atc-wrap');
+    const stickyBar = document.getElementById('mobile-sticky-atc-bar');
+    if (!modalEl || !atcWrap || !stickyBar) return;
+
+    this.updateModalStickyBar(product, comboDetails);
+
+    if (this._modalScrollHandler) {
+      modalEl.removeEventListener('scroll', this._modalScrollHandler);
+    }
+    this._modalScrollHandler = () => {
+      if (document.getElementById('product-modal-overlay')?.classList.contains('hidden')) {
+        stickyBar.classList.add('hidden');
+        return;
+      }
+      const atcRect = atcWrap.getBoundingClientRect();
+      const modalRect = modalEl.getBoundingClientRect();
+      const scrolledPast = atcRect.bottom < modalRect.top + 60;
+      stickyBar.classList.toggle('hidden', !scrolledPast);
+    };
+    modalEl.addEventListener('scroll', this._modalScrollHandler, { passive: true });
+    stickyBar.classList.add('hidden');
+  }
+
+  updateModalStickyBar(product, comboDetails) {
+    const packLabelEl = document.getElementById('sticky-pack-label');
+    const priceEl = document.getElementById('sticky-pack-price');
+    const btnEl = document.getElementById('sticky-atc-btn');
+    if (!packLabelEl || !priceEl || !btnEl || !product) return;
+
+    const pctSuffix = comboDetails.discountPct > 0 ? ` (${comboDetails.discountPct}% OFF)` : '';
+    packLabelEl.textContent = `${comboDetails.label}${pctSuffix}`;
+    priceEl.textContent = `$${Number(comboDetails.discountedTotal).toFixed(2)}`;
+    btnEl.onclick = () => this.addModalItemToCart(product.id);
   }
 
   onModalThumbClick(imgSrc, sizeId) {
@@ -1159,6 +1309,7 @@ class App {
 
   closeProductModal() {
     document.getElementById('product-modal-overlay')?.classList.add('hidden');
+    document.getElementById('mobile-sticky-atc-bar')?.classList.add('hidden');
     document.body.style.overflow = '';
   }
 

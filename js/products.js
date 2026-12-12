@@ -1,14 +1,34 @@
 /**
- * BAMBOOLUME Combo Volume Discount Offers (Up to Combo of 5)
- * Available on signature models (except Kyoto Kadomatsu which features authentic modular culms)
+ * BAMBOOLUME Hospitality & Trade Bulk Pricing Packs
+ * Tier 1 (6–11 units): 15% OFF • Tier 2 (12+ units): 25% OFF + Free Priority Shipping
  */
-const STANDARD_COMBO_OFFERS = [
-  { qty: 1, label: "Single (1x)", discountPct: 0, tag: "Standard Price" },
-  { qty: 2, label: "Duo Combo (2x)", discountPct: 10, tag: "Save 10%" },
-  { qty: 3, label: "Trio Combo (3x)", discountPct: 13, tag: "Save 13%" },
-  { qty: 4, label: "Garden Quad (4x)", discountPct: 16, tag: "Save 16%" },
-  { qty: 5, label: "Estate Set (5x)", discountPct: 20, tag: "Save 20% • Best Value" }
+const HOSPITALITY_BULK_PACKS = [
+  {
+    qty: 1,
+    tierName: "Single Unit",
+    title: "1 Lamp (Home Patio)",
+    subtitle: "Standard price",
+    discountPct: 0,
+    badge: ""
+  },
+  {
+    qty: 6,
+    tierName: "Venue Starter Pack",
+    title: "6-Pack (Small Lounge / Pergola)",
+    subtitle: "Save 15%",
+    discountPct: 15,
+    badge: "Most Popular for Cafes"
+  },
+  {
+    qty: 12,
+    tierName: "Full Terrace Pack",
+    title: "12-Pack (Full Terrace / Venue)",
+    subtitle: "Save 25%",
+    discountPct: 25,
+    badge: "Best Value • Free Priority Shipping"
+  }
 ];
+const STANDARD_COMBO_OFFERS = HOSPITALITY_BULK_PACKS;
 
 const PRODUCTS_DATA = [
   {
@@ -174,7 +194,8 @@ const PRODUCTS_DATA = [
           desc: "All 3 staggered heights (11.8\", 15.7\" & 19.7\" × 3.7\" Dia; 6.68 kg / 14.7 lbs combined) — saves 15% as a cluster."
         }
       ]
-    }
+    },
+    comboOffers: HOSPITALITY_BULK_PACKS
   },
   {
     id: "lantern-3",

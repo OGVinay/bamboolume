@@ -6,7 +6,7 @@
   <title>BAMBOOLUME — Illuminate Naturally | Outdoor Bamboo Solar Lanterns</title>
   <meta name="description" content="Weather-resistant woven outdoor bamboo-style solar lanterns with warm amber twilight glow, insured 7–12 day delivery, and 48-hour damage replacement protection.">
   <link rel="icon" type="image/png" href="./assets/bamboolume_emblem.png">
-  <link rel="stylesheet" href="styles.css?v=20261203a">
+  <link rel="stylesheet" href="styles.css?v=20261212a">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Canvas Confetti -->
@@ -19,10 +19,10 @@
     <div class="announcement-container">
       <div class="announcement-promo">
         <i data-lucide="leaf" style="width: 14px; height: 14px; color: var(--bamboo-gold);"></i>
-        <span>Free Insured Shipping (Dispatches 2–3 Days • Est. 7–12 Business Days) • <strong>NATURE10</strong> (10% Off $200+) • <strong>SOLAR15</strong> (15% Off $300+)</span>
+        <span>B2B &amp; Venue Tiers: <strong>15% OFF (6–11 Units)</strong> • <strong>25% OFF (12+ Units)</strong> • Codes <strong>NATURE10</strong> / <strong>SOLAR15</strong></span>
       </div>
       <div class="announcement-links">
-        <span>48-Hour Damage Guarantee</span>
+        <a href="/pages/hospitality" style="color: var(--bamboo-gold); font-weight: 700;">Hospitality &amp; Bulk Packs</a>
         <span>•</span>
         <a href="track-order.html">Track Order</a>
         <span>•</span>
@@ -46,8 +46,8 @@
       <!-- Navigation Links -->
       <nav class="nav-links">
         <a href="#collection-section" class="nav-link active">Lanterns</a>
+        <a href="/pages/hospitality" class="nav-link">Hospitality &amp; Bulk Packs</a>
         <a href="#simulator-section" class="nav-link">Twilight Demo</a>
-        <a href="#craftsmanship-section" class="nav-link">Quality & Care</a>
         <a href="track-order.html" class="nav-link">Track Order</a>
         <a href="contact.html" class="nav-link">Contact</a>
       </nav>
@@ -133,6 +133,10 @@
           <a href="#collection-section" class="mobile-nav-link" data-mobile-link>
             <i data-lucide="compass"></i>
             <span>Lanterns Collection</span>
+          </a>
+          <a href="/pages/hospitality" class="mobile-nav-link" data-mobile-link>
+            <i data-lucide="building-2"></i>
+            <span>Hospitality &amp; Bulk Packs</span>
           </a>
           <a href="#simulator-section" class="mobile-nav-link" data-mobile-link>
             <i data-lucide="moon"></i>
@@ -395,6 +399,43 @@
     </div>
   </section>
 
+  <!-- 5B. BUILT FOR HOMES & OPEN-AIR VENUES SPLIT SECTION -->
+  <section class="venues-split-section" id="homes-venues-section">
+    <div class="venues-split-container">
+      <div class="venues-split-header">
+        <span class="craft-pill">Residential &amp; Commercial Lighting</span>
+        <h2>Built for Homes &amp; Open-Air Venues</h2>
+        <p>Whether lighting a private evening patio or an entire commercial terrace, every Bamboolume unit installs cord-free in minutes.</p>
+      </div>
+
+      <div class="venues-split-grid">
+        <a href="#collection-section" class="venue-split-card">
+          <div class="venue-split-media">
+            <img src="./assets/bamboo_hanging_patio_primary.jpg" alt="Outdoor solar lanterns illuminating a home backyard patio" loading="lazy">
+            <span class="venue-split-tag">Homeowners</span>
+          </div>
+          <div class="venue-split-body">
+            <h3>For Backyards &amp; Patios</h3>
+            <p>Transform porches, garden walkways, pergolas, and backyard dining tables with effortless dusk-to-dawn warm 2700K candlelight—zero wiring or electrician fees.</p>
+            <span class="venue-split-cta">Explore Home Collection →</span>
+          </div>
+        </a>
+
+        <a href="/pages/hospitality" class="venue-split-card venue-card-b2b">
+          <div class="venue-split-media">
+            <img src="./assets/bamboo_floor_tower_dining_patio.jpg" alt="Outdoor terrace dining illuminated by Bamboolume solar floor lanterns" loading="lazy">
+            <span class="venue-split-tag gold">B2B Hospitality • 15%–25% OFF</span>
+          </div>
+          <div class="venue-split-body">
+            <h3>For Rooftop Bars, Cafes &amp; Resorts</h3>
+            <p>Unlock automatic <strong>15% OFF (6–11 units)</strong> and <strong>25% OFF + Free Priority Shipping (12+ units)</strong> across weatherproof resin bamboo lamps—or request custom 20+ trade pricing.</p>
+            <span class="venue-split-cta">View Hospitality &amp; Bulk Pricing →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. PRODUCT CATALOG & FILTERS -->
   <section class="catalog-section" id="collection-section">
     <div class="catalog-container">
@@ -447,6 +488,8 @@
         </div>
         <button class="drawer-close-btn" id="close-cart-btn"><i data-lucide="x"></i></button>
       </div>
+      <!-- Dynamic Bulk Savings Progress Bar -->
+      <div class="cart-bulk-progress-wrap" id="cart-bulk-progress"></div>
       <!-- Cart Items Body -->
       <div class="cart-body" id="cart-items-container">
         <!-- Dynamically rendered -->
@@ -530,6 +573,17 @@
       <div class="modal-body" id="modal-content-container">
         <!-- Rendered dynamically by js/app.js -->
       </div>
+    </div>
+    <!-- Sticky Mobile Add-to-Cart Bar -->
+    <div class="mobile-sticky-atc-bar hidden" id="mobile-sticky-atc-bar">
+      <div class="sticky-atc-info">
+        <span class="sticky-atc-pack" id="sticky-pack-label">1 Lamp</span>
+        <strong class="sticky-atc-price" id="sticky-pack-price">$67.99</strong>
+      </div>
+      <button type="button" class="btn-primary-gold sticky-atc-btn" id="sticky-atc-btn">
+        <i data-lucide="shopping-bag" style="width: 15px; height: 15px;"></i>
+        <span>Add to Cart</span>
+      </button>
     </div>
   </div>
 
@@ -1071,8 +1125,9 @@
       </div>
 
       <div class="footer-col">
-        <h4>Solar Lanterns</h4>
+        <h4>Solar Lanterns &amp; Trade</h4>
         <ul>
+          <li><a href="/pages/hospitality" style="color: var(--bamboo-gold); font-weight: 700;">Hospitality &amp; Bulk Packs (15%–25% Off)</a></li>
           <li><a href="#collection-section">The Zen Pavilion (Hanging)</a></li>
           <li><a href="#collection-section">The Kyoto Kadomatsu (Pathway)</a></li>
           <li><a href="#collection-section">The Riviera Honeycomb (Tabletop)</a></li>
@@ -1111,6 +1166,7 @@
     <div class="footer-bottom">
       <div>© 2026 BAMBOOLUME Botanical Solar Lighting. All rights reserved.</div>
       <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="/pages/hospitality">Hospitality &amp; Bulk Packs</a>
         <a href="shipping-policy.html">Shipping Policy</a>
         <a href="refund-policy.html">Refund &amp; Damage Policy</a>
         <a href="privacy-policy.html">Privacy Policy</a>
@@ -1121,13 +1177,13 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/products.js?v=20261203a"></script>
-  <script src="js/reviews.js?v=20261203a"></script>
-  <script src="js/auth.js?v=20261203a"></script>
-  <script src="js/shopify.js?v=20261203a"></script>
-  <script src="js/cart.js?v=20261203a"></script>
-  <script src="js/checkout.js?v=20261203a"></script>
-  <script src="js/orders.js?v=20261203a"></script>
-  <script src="js/app.js?v=20261203a"></script>
+  <script src="js/products.js?v=20261212a"></script>
+  <script src="js/reviews.js?v=20261212a"></script>
+  <script src="js/auth.js?v=20261212a"></script>
+  <script src="js/shopify.js?v=20261212a"></script>
+  <script src="js/cart.js?v=20261212a"></script>
+  <script src="js/checkout.js?v=20261212a"></script>
+  <script src="js/orders.js?v=20261212a"></script>
+  <script src="js/app.js?v=20261212a"></script>
 </body>
 </html>

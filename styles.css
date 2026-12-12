@@ -3756,3 +3756,544 @@ button, input, select {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   B2B HOSPITALITY BULK TIERS, TRUST STRIP, ACCORDIONS & SPLIT SHOWCASE
+   ========================================================================== */
+.bulk-pack-box {
+  background: rgba(247, 243, 233, 0.72);
+  border: 1.5px solid var(--muted-gold);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.bulk-pack-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.bulk-pack-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--deep-forest);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.bulk-qty-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--deep-forest);
+}
+
+.bulk-qty-input {
+  width: 54px;
+  padding: 0.2rem 0.35rem;
+  border: 1px solid var(--muted-gold);
+  border-radius: var(--radius-sm);
+  background: var(--pure-white);
+  color: var(--deep-forest);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bulk-radio-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bulk-radio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--pure-white);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.bulk-radio-card:hover {
+  border-color: var(--bamboo-gold);
+  background: #fffcf5;
+}
+
+.bulk-radio-card.active {
+  border-color: var(--deep-forest);
+  background: rgba(214, 166, 83, 0.14);
+  box-shadow: 0 0 0 1px var(--bamboo-gold);
+}
+
+.bulk-radio-card input[type="radio"] {
+  margin-top: 0.2rem;
+  accent-color: var(--deep-forest);
+  cursor: pointer;
+}
+
+.bulk-radio-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.bulk-radio-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.bulk-radio-top strong {
+  font-size: 0.8rem;
+  color: var(--deep-forest);
+}
+
+.bulk-tier-badge {
+  font-size: 0.63rem;
+  font-weight: 800;
+  background: rgba(16, 185, 129, 0.14);
+  color: #065f46;
+  padding: 0.12rem 0.42rem;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.bulk-tier-badge.best {
+  background: var(--deep-forest);
+  color: var(--bamboo-gold);
+}
+
+.bulk-radio-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.18rem;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.bulk-radio-sub strong {
+  color: var(--deep-forest);
+  font-size: 0.84rem;
+}
+
+.bulk-custom-quote-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--bamboo-green);
+  text-decoration: underline;
+}
+
+.bulk-custom-quote-link:hover {
+  color: var(--deep-forest);
+}
+
+/* 4-Icon Horizontal Trust & Spec Strip */
+.trust-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.55rem;
+  background: var(--warm-cream);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.7rem;
+}
+
+.trust-spec-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.73rem;
+  line-height: 1.3;
+}
+
+.trust-spec-item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--bamboo-green);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.trust-spec-item strong {
+  display: block;
+  color: var(--deep-forest);
+  font-size: 0.74rem;
+}
+
+.trust-spec-item span {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+@media (max-width: 768px) {
+  .trust-spec-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Collapsible Spec & Shipping Accordions */
+.product-accordions-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.product-accordion {
+  background: var(--warm-cream);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.product-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--deep-forest);
+}
+
+.product-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-accordion summary span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.product-accordion[open] .acc-arrow {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  padding: 0 0.95rem 0.9rem 0.95rem;
+  border-top: 1px solid rgba(198, 154, 85, 0.22);
+  padding-top: 0.75rem;
+}
+
+/* Cart Drawer Bulk Progress Bar */
+.cart-bulk-progress-wrap {
+  background: var(--warm-cream);
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cart-progress-text {
+  font-size: 0.78rem;
+  color: var(--deep-forest);
+  margin-bottom: 0.45rem;
+  line-height: 1.35;
+}
+
+.cart-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(16, 42, 32, 0.12);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.cart-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bamboo-green), var(--bamboo-gold));
+  border-radius: var(--radius-full);
+  transition: width 0.35s ease;
+}
+
+.cart-progress-fill.tier-max {
+  background: linear-gradient(90deg, #059669, #10b981);
+}
+
+.cart-progress-milestones {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.cart-progress-milestones .reached {
+  color: #065f46;
+  font-weight: 800;
+}
+
+/* Homepage Built for Homes & Open-Air Venues Split Section */
+.venues-split-section {
+  background: var(--pure-white);
+  padding: 4rem 1.5rem;
+  border-bottom: 1px solid rgba(198, 154, 85, 0.3);
+}
+
+.venues-split-container {
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.venues-split-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 2.25rem auto;
+}
+
+.venues-split-header h2 {
+  font-size: 2.2rem;
+  color: var(--deep-forest);
+  margin-bottom: 0.5rem;
+}
+
+.venues-split-header p {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.venues-split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.venue-split-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--warm-cream);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.venue-split-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--bamboo-gold);
+}
+
+.venue-card-b2b {
+  border-color: var(--bamboo-gold);
+}
+
+.venue-split-media {
+  position: relative;
+  height: 250px;
+  overflow: hidden;
+}
+
+.venue-split-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.venue-split-card:hover .venue-split-media img {
+  transform: scale(1.04);
+}
+
+.venue-split-tag {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(16, 42, 32, 0.9);
+  color: var(--warm-cream);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-full);
+}
+
+.venue-split-tag.gold {
+  background: var(--bamboo-gold);
+  color: var(--deep-forest);
+}
+
+.venue-split-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.venue-split-body h3 {
+  font-size: 1.45rem;
+  color: var(--deep-forest);
+  margin-bottom: 0.5rem;
+}
+
+.venue-split-body p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+
+.venue-split-cta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--bamboo-green);
+}
+
+@media (max-width: 768px) {
+  .venues-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .venues-split-header h2 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Hospitality Trade Page Grid & Form */
+.hospitality-tiers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.15rem;
+  margin-top: 1.25rem;
+}
+
+.hospitality-tier-card {
+  background: var(--warm-cream);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hospitality-tier-card.featured {
+  border-color: var(--bamboo-gold);
+  background: rgba(214, 166, 83, 0.14);
+  box-shadow: var(--shadow-md);
+}
+
+.tier-pill-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: rgba(72, 107, 69, 0.15);
+  color: var(--bamboo-green);
+}
+
+.tier-pill-badge.gold {
+  background: var(--deep-forest);
+  color: var(--bamboo-gold);
+}
+
+.hospitality-tier-card h3 {
+  font-size: 1.35rem;
+  color: var(--deep-forest);
+}
+
+.tier-discount-big {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #065f46;
+}
+
+.hospitality-tier-card p {
+  font-size: 0.86rem;
+  margin-bottom: 0.5rem;
+  flex: 1;
+}
+
+.hq-models-checklist {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.45rem;
+}
+
+.hq-model-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--pure-white);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+
+.hq-model-check input {
+  accent-color: var(--deep-forest);
+}
+
+@media (max-width: 900px) {
+  .hospitality-tiers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sticky Mobile Add-to-Cart Bar inside Product Modal */
+.mobile-sticky-atc-bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-atc-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2600;
+    background: var(--deep-forest);
+    color: var(--warm-cream);
+    border-top: 2px solid var(--bamboo-gold);
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+  }
+  .sticky-atc-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sticky-atc-pack {
+    font-size: 0.72rem;
+    color: var(--soft-sage);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sticky-atc-price {
+    font-size: 1.05rem;
+    color: var(--bamboo-gold);
+  }
+  .sticky-atc-btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.84rem;
+    flex-shrink: 0;
+  }
+}

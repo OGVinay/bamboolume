@@ -145,18 +145,33 @@ class CartManager {
   getComboOffersForProduct(productId) {
     const product = (window.PRODUCTS_DATA || []).find(p => p.id === productId);
     if (!product || !Array.isArray(product.comboOffers) || product.comboOffers.length === 0) {
-      return null;
+      return window.PRODUCTS_DATA?.[0]?.comboOffers || null;
     }
     return product.comboOffers;
   }
 
+  getHospitalityTier(totalUnits) {
+    if (totalUnits >= 12) {
+      return {
+        qty: 12,
+        discountPct: 25,
+        label: 'Full Terrace Pack (12+)',
+        badge: 'Best Value • Free Priority Shipping'
+      };
+    }
+    if (totalUnits >= 6) {
+      return {
+        qty: 6,
+        discountPct: 15,
+        label: 'Venue Starter Pack (6–11)',
+        badge: 'Most Popular for Cafes'
+      };
+    }
+    return null;
+  }
+
   getBundleTier(offers, totalUnits) {
-    if (!offers || totalUnits < 2) return null;
-    // Quantities over 5 share the Combo of 5 discount percentage
-    const qualifying = offers
-      .filter(o => o.qty <= totalUnits && o.discountPct > 0)
-      .sort((a, b) => b.qty - a.qty);
-    return qualifying[0] || null;
+    return this.getHospitalityTier(totalUnits);
   }
 
   getItemUnitMetrics(item) {
@@ -180,11 +195,12 @@ class CartManager {
     return counts;
   }
 
+  getTotalLampUnits() {
+    return this.cart.reduce((sum, item) => sum + this.getItemUnitMetrics(item).units, 0);
+  }
+
   getProductBundleTier(productId) {
-    const offers = this.getComboOffersForProduct(productId);
-    if (!offers) return null;
-    const counts = this.getProductUnitCounts();
-    return this.getBundleTier(offers, counts[productId] || 0);
+    return this.getHospitalityTier(this.getTotalLampUnits());
   }
 
   getProductBundlePct(productId) {
@@ -233,9 +249,9 @@ class CartManager {
     }
 
     this.saveCart();
-    const newTier = this.getProductBundleTier(product.id);
+    const newTier = this.getHospitalityTier(this.getTotalLampUnits());
     if (newTier && newTier.discountPct > prevTierPct) {
-      window.showToast(`Added "${displayName}" — Combo Offer (${newTier.label}: ${newTier.discountPct}% OFF) applied!`, 'success');
+      window.showToast(`Added "${displayName}" — ${newTier.label} (${newTier.discountPct}% OFF) unlocked!`, 'success');
     } else {
       window.showToast(`Added "${displayName}" to cart!`, 'success');
     }
@@ -250,9 +266,9 @@ class CartManager {
         this.cart.splice(index, 1);
       }
       this.saveCart();
-      const newTier = this.getProductBundleTier(productId);
+      const newTier = this.getHospitalityTier(this.getTotalLampUnits());
       if (change > 0 && newTier && newTier.discountPct > prevTierPct) {
-        window.showToast(`Combo Offer unlocked: ${newTier.label} (${newTier.discountPct}% OFF)!`, 'success');
+        window.showToast(`Hospitality Tier unlocked: ${newTier.label} (${newTier.discountPct}% OFF)!`, 'success');
       }
     }
   }
@@ -306,6 +322,8 @@ class CartManager {
 
   getTotals() {
     const productCounts = this.getProductUnitCounts();
+    const totalLampUnits = this.getTotalLampUnits();
+    const cartTier = this.getHospitalityTier(totalLampUnits);
     let subtotal = 0;
     let bundleDiscount = 0;
     let itemCount = 0;
@@ -313,8 +331,7 @@ class CartManager {
     const itemBreakdowns = this.cart.map(item => {
       const { units, lineRegularTotal } = this.getItemUnitMetrics(item);
       const totalForProduct = productCounts[item.id] || units;
-      const offers = this.getComboOffersForProduct(item.id);
-      const tier = offers ? this.getBundleTier(offers, totalForProduct) : null;
+      const tier = cartTier;
       const bundlePct = tier ? tier.discountPct : 0;
       const lineDiscount = Number((lineRegularTotal * (bundlePct / 100)).toFixed(2));
       const lineNetTotal = Number((lineRegularTotal - lineDiscount).toFixed(2));
@@ -326,6 +343,7 @@ class CartManager {
       return {
         units,
         totalForProduct,
+        totalCartUnits: totalLampUnits,
         tier,
         bundlePct,
         lineRegularTotal,
@@ -374,6 +392,40 @@ class CartManager {
     if (cartCountEl) cartCountEl.textContent = itemCount;
     if (cartDrawerCountEl) cartDrawerCountEl.textContent = `(${itemCount})`;
 
+    // Dynamic Hospitality & Bulk Tier Progress Bar at top of Cart Drawer
+    const progressWrap = document.getElementById('cart-bulk-progress');
+    if (progressWrap) {
+      let msg = '';
+      let pct = 0;
+      let isTier2 = false;
+      if (itemCount === 0) {
+        msg = 'Buy <strong>6+ lamps</strong> for <strong>15% OFF</strong> or <strong>12+ lamps</strong> for <strong>25% OFF + Free Priority Shipping</strong>';
+        pct = 0;
+      } else if (itemCount < 6) {
+        const needed = 6 - itemCount;
+        msg = `Add <strong>${needed} more lamp${needed === 1 ? '' : 's'}</strong> to unlock <strong>15% Hospitality Tier Savings</strong>`;
+        pct = Math.round((itemCount / 6) * 100);
+      } else if (itemCount < 12) {
+        const needed = 12 - itemCount;
+        msg = `✓ <strong>15% Venue Starter Savings</strong> unlocked! Add <strong>${needed} more</strong> for <strong>25% Full Terrace Savings</strong>`;
+        pct = Math.round((itemCount / 12) * 100);
+      } else {
+        msg = '🏆 <strong>25% Full Terrace Pack Savings + Free Priority Shipping</strong> unlocked!';
+        pct = 100;
+        isTier2 = true;
+      }
+      progressWrap.innerHTML = `
+        <div class="cart-progress-text">${msg}</div>
+        <div class="cart-progress-track">
+          <div class="cart-progress-fill ${isTier2 ? 'tier-max' : ''}" style="width: ${pct}%;"></div>
+        </div>
+        <div class="cart-progress-milestones">
+          <span class="${itemCount >= 6 ? 'reached' : ''}">6 Lamps: 15% OFF</span>
+          <span class="${itemCount >= 12 ? 'reached' : ''}">12+ Lamps: 25% OFF</span>
+        </div>
+      `;
+    }
+
     // Render Cart Items
     const container = document.getElementById('cart-items-container');
     const emptyView = document.getElementById('cart-empty-view');
@@ -390,8 +442,6 @@ class CartManager {
       if (container) {
         container.innerHTML = this.cart.map((item, index) => {
           const b = itemBreakdowns[index];
-          const offers = this.getComboOffersForProduct(item.id);
-          const hasComboOffers = Boolean(offers && offers.some(o => o.discountPct > 0));
           return `
           <div class="cart-item">
             <img src="${item.image}" alt="${item.name}" class="cart-item-img">
@@ -404,14 +454,14 @@ class CartManager {
                   ${b && b.bundlePct > 0 ? `
                     <span style="color: #065f46; font-weight: 700; background: rgba(16,185,129,0.18); padding: 0.15rem 0.5rem; border-radius: 4px; border: 1px solid rgba(16,185,129,0.3); font-size: 0.72rem; display: inline-flex; align-items: center; gap: 0.25rem;">
                       <i data-lucide="sparkles" style="width: 11px; height: 11px;"></i>
-                      Combo Offer (${b.tier ? b.tier.label : `${b.totalForProduct}×`}): ${b.bundlePct}% OFF (Saved $${b.lineDiscount.toFixed(2)})
+                      ${b.tier ? b.tier.label : 'Hospitality Tier'}: ${b.bundlePct}% OFF (Saved $${b.lineDiscount.toFixed(2)})
                     </span>
-                  ` : (hasComboOffers ? `
+                  ` : `
                     <span style="color: #92400e; font-weight: 600; background: rgba(245,158,11,0.12); padding: 0.12rem 0.45rem; border-radius: 4px; border: 1px dashed rgba(245,158,11,0.35); font-size: 0.7rem; display: inline-flex; align-items: center; gap: 0.25rem;">
                       <i data-lucide="tag" style="width: 10px; height: 10px;"></i>
-                      Combo Offer: Buy 2+ to save up to 20% OFF
+                      6+ Lamps: 15% OFF • 12+: 25% OFF
                     </span>
-                  ` : '')}
+                  `}
                 </div>
               </div>
               <div class="cart-item-price">
@@ -465,9 +515,14 @@ class CartManager {
 
     if (subtotalEl) subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
 
-    // Show Combo Offer Savings row if combo discount is active
+    // Show Hospitality Volume Savings row if bulk discount is active
+    const comboLabelEl = document.getElementById('summary-combo-label');
     if (comboRow && comboDiscountEl) {
       if (bundleDiscount > 0) {
+        const tierObj = this.getHospitalityTier(itemCount);
+        if (comboLabelEl && tierObj) {
+          comboLabelEl.innerHTML = `<i data-lucide="sparkles" style="width: 13px; height: 13px;"></i> ${tierObj.label} (${tierObj.discountPct}% OFF)`;
+        }
         comboRow.classList.remove('hidden');
         comboDiscountEl.textContent = `-$${bundleDiscount.toFixed(2)}`;
       } else {
