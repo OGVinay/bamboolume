@@ -196,7 +196,7 @@ class App {
 
       if (badge) badge.innerHTML = `<i data-lucide="moon" style="color: var(--bamboo-gold);"></i> <span>Enchanted Twilight Mode (Active)</span>`;
       if (title) title.textContent = 'Automated Twilight Light Sensor';
-      if (desc) desc.textContent = 'As dusk settles, the built-in optical sensor automatically turns on the warm amber LED for 6–10 hours of relaxing patio & garden glow.';
+      if (desc) desc.textContent = 'As dusk settles, the built-in optical sensor automatically turns on the warm 2700K LED for 6–10 hours of relaxing patio & garden glow.';
 
       if (video) video.playbackRate = 1.0;
     }
@@ -209,8 +209,10 @@ class App {
     const titleEl = document.getElementById('sim-vid-title');
     if (!video) return;
 
+    video.pause();
+    const sourceEl = document.getElementById('sim-video-source');
+    if (sourceEl) sourceEl.src = src;
     video.src = src;
-    video.load();
     video.play().catch(() => {
       video.muted = true;
       video.play().catch(() => {});
@@ -314,9 +316,13 @@ class App {
     const el = document.getElementById('wishlist-count');
     const drawerCount = document.getElementById('wishlist-drawer-count');
     const mobileCount = document.getElementById('mobile-wishlist-count');
+    const wishlistBtn = document.getElementById('wishlist-btn');
     if (el) {
       el.textContent = this.wishlist.length;
       el.classList.toggle('hidden', this.wishlist.length === 0);
+    }
+    if (wishlistBtn) {
+      wishlistBtn.setAttribute('aria-label', this.wishlist.length > 0 ? `View Wishlist (${this.wishlist.length})` : 'View Wishlist');
     }
     if (drawerCount) {
       drawerCount.textContent = `(${this.wishlist.length})`;
@@ -1016,7 +1022,7 @@ class App {
             <!-- Collapsible Spec & Shipping Accordions -->
             <div class="product-accordions-wrap">
               <details class="product-accordion" open>
-                <summary>
+                <summary aria-expanded="true">
                   <span><i data-lucide="ruler" style="width: 15px; height: 15px;"></i> Dimensions &amp; Materials</span>
                   <i data-lucide="chevron-down" class="acc-arrow" style="width: 16px; height: 16px;"></i>
                 </summary>
@@ -1039,7 +1045,7 @@ class App {
               </details>
 
               <details class="product-accordion">
-                <summary>
+                <summary aria-expanded="false">
                   <span><i data-lucide="battery-charging" style="width: 15px; height: 15px;"></i> Weather &amp; Battery Specs</span>
                   <i data-lucide="chevron-down" class="acc-arrow" style="width: 16px; height: 16px;"></i>
                 </summary>
@@ -1051,7 +1057,7 @@ class App {
               </details>
 
               <details class="product-accordion">
-                <summary>
+                <summary aria-expanded="false">
                   <span><i data-lucide="truck" style="width: 15px; height: 15px;"></i> Shipping &amp; Bulk Orders</span>
                   <i data-lucide="chevron-down" class="acc-arrow" style="width: 16px; height: 16px;"></i>
                 </summary>
@@ -1074,6 +1080,12 @@ class App {
 
       overlay.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      modalBody.querySelectorAll('.product-accordion').forEach(detailsEl => {
+        detailsEl.addEventListener('toggle', () => {
+          const sum = detailsEl.querySelector('summary');
+          if (sum) sum.setAttribute('aria-expanded', detailsEl.open ? 'true' : 'false');
+        });
+      });
       this.setupModalStickyBar(product, comboDetails);
       if (window.lucide) window.lucide.createIcons();
     }
@@ -1464,6 +1476,15 @@ class App {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.getElementById('search-autocomplete-dropdown')?.classList.add('hidden');
+        this.closeFaqModal();
+        this.closeInfoModal();
+        this.closeProductModal();
+        window.cart?.closeCartDrawer?.();
+        this.closeWishlistDrawer();
+        window.ordersManager?.closeOrdersDrawer?.();
+        window.checkoutManager?.closeCheckout?.();
+        window.authManager?.closeAuthModal?.();
+        window.reviewsManager?.closeReviewModal?.();
       }
     });
 

@@ -70,7 +70,12 @@ class CartManager {
 
   isPromoAllowedForCartSize(totalUnits = null) {
     const units = totalUnits !== null ? Number(totalUnits) : this.getTotalLampUnits();
-    return units > 0 && units < 6;
+    const hasTrio = this.cart.some(item => String(item.selectedSize || '').toLowerCase().includes('complete trio'));
+    return units > 0 && units < 6 && !hasTrio;
+  }
+
+  hasCompleteTrioInCart() {
+    return this.cart.some(item => String(item.selectedSize || '').toLowerCase().includes('complete trio'));
   }
 
   isPromoEligible(amount = null, totalUnits = null) {
@@ -91,7 +96,13 @@ class CartManager {
       if (!product) return;
       let freshPrice = Number(product.price);
       if (item.selectedSize && product.variants && Array.isArray(product.variants.sizes)) {
-        const matchedSize = product.variants.sizes.find(s => s.label === item.selectedSize);
+        const sizeKey = String(item.selectedSize).trim();
+        const matchedSize = product.variants.sizes.find(s =>
+          s.label === sizeKey ||
+          `${s.label} (${s.dimension})` === sizeKey ||
+          sizeKey.startsWith(`${s.label} (`) ||
+          s.id === sizeKey
+        );
         if (matchedSize && matchedSize.price !== undefined) {
           freshPrice = Number(matchedSize.price);
         }
@@ -314,6 +325,14 @@ class CartManager {
     }
 
     const totalUnits = this.getTotalLampUnits();
+    if (this.hasCompleteTrioInCart()) {
+      window.showToast(
+        `${rule.code} cannot stack with the Complete Trio Set (already includes 15% bundle savings).`,
+        'info'
+      );
+      if (input) input.value = '';
+      return;
+    }
     if (!this.isPromoAllowedForCartSize(totalUnits)) {
       const tier = this.getHospitalityTier(totalUnits);
       window.showToast(
@@ -524,7 +543,10 @@ class CartManager {
       if (removePromoBtn) removePromoBtn.classList.toggle('hidden', !this.appliedPromo);
       if (this.appliedPromo) {
         promoStatus.classList.remove('hidden');
-        if (!this.isPromoAllowedForCartSize(itemCount)) {
+        if (this.hasCompleteTrioInCart()) {
+          promoStatus.style.color = '#b45309';
+          promoName.textContent = `${this.appliedPromo.code} cannot stack with Complete Trio Set (already 15% OFF)`;
+        } else if (!this.isPromoAllowedForCartSize(itemCount)) {
           promoStatus.style.color = '#b45309';
           promoName.textContent = `${this.appliedPromo.code} applies only to Home Patio orders (1–5 units) — disabled on 6+ B2B bulk tiers`;
         } else if (promoEligible) {
@@ -589,7 +611,7 @@ class CartManager {
             if (bundleDiscount > 0 && promoDiscount > 0) {
               discountLabelEl.textContent = 'Combo & Promo Discount';
             } else if (bundleDiscount > 0) {
-              discountLabelEl.textContent = 'Combo Offer Discount';
+              discountLabelEl.textContent = 'Volume Pack Savings';
             } else {
               discountLabelEl.textContent = 'Promo Discount';
             }

@@ -70,8 +70,8 @@ const PRODUCTS_DATA = [
       "Weight: Small 370 g (13.1 oz / 0.82 lbs) | Large 510 g (18.0 oz / 1.12 lbs)",
       "Material: All-Weather Woven Bamboo-Look Rattan Shade with Natural Jute Hanging Rope",
       "Solar Panel & Battery: Polycrystalline Silicon Solar Lid with Replaceable 1.2V 600mAh Ni-MH AA Cell",
-      "Light & Runtime: Warm Amber LED (~2200K–2700K) • Auto Dusk Sensor • 6–10 Hours after 6–8 Hours Sun",
-      "Weather Rating: IP44–IP65 Rain & Sprinkler Safe Outdoor Housing"
+      "Light & Runtime: Warm 2700K Ambient LED • Auto Dusk Sensor • 6–10 Hours after 6–8 Hours Sun",
+      "Weather Rating: IP65 Rain & Sprinkler Safe Outdoor Housing"
     ],
     solarSpecs: {
       panel: "Integrated Polycrystalline Solar Cap",
@@ -142,7 +142,7 @@ const PRODUCTS_DATA = [
       "Weight: Small 1.56 kg (3.44 lbs) | Medium 2.06 kg (4.54 lbs) | Large 3.06 kg (6.75 lbs) | Trio 6.68 kg (14.7 lbs)",
       "Material: Heavy-Duty Waterproof Bamboo-Textured Resin & Fiberglass Housing (Won't Split or Rot)",
       "Solar Panel & Battery: Integrated Silicon Solar Collector with Rechargeable Ni-MH / Li-ion Cell",
-      "Light & Runtime: Internal Warm LED Glow • Auto Dusk Sensor • 6–10 Hours after 6–8 Hours Sun",
+      "Light & Runtime: Internal Warm 2700K LED Glow • Auto Dusk Sensor • 6–10 Hours after 6–8 Hours Sun",
       "Weather Rating: IP65 Outdoor Landscape Waterproof Construction"
     ],
     solarSpecs: {
@@ -234,8 +234,8 @@ const PRODUCTS_DATA = [
       "Weight: 350 g (12.3 oz / 0.77 lbs) — Easy to carry or hang by its twisted rope handle",
       "Material: Durable Weather-Resistant Imitation Bamboo Weave (ABS Polymer) with Twisted Rope Handle",
       "Solar Panel & Battery: Integrated Polycrystalline Solar Panel with Replaceable 1.2V 600mAh Ni-MH AA Battery",
-      "Light & Runtime: High-Warm-Glow LED • Auto Dusk-to-Dawn Switch • 4–8 Hours after 6–8 Hours Sun",
-      "Weather Rating: IP44–IP65 Splash & Outdoor Rain Resistant"
+      "Light & Runtime: Warm 2700K LED • Auto Dusk-to-Dawn Switch • 4–8 Hours after 6–8 Hours Sun",
+      "Weather Rating: IP65 Splash & Outdoor Rain Resistant"
     ],
     solarSpecs: {
       panel: "Integrated Polycrystalline Solar Panel",
@@ -278,8 +278,8 @@ const PRODUCTS_DATA = [
       "Weight: 750 g (1.65 lbs) — Lightweight & portable with stable 3-point stance",
       "Material: Vertical Woven Reed-Style Slats on Powder-Coated Matte Black Metal Tripod Frame",
       "Solar Panel & Battery: Top-Mounted Polycrystalline Solar Disc with Replaceable 1.2V 600mAh Ni-MH AA Cell",
-      "Light & Runtime: Warm Ambient LED with Auto Dusk Sensor • 6–8 Hours Glow after 6–8 Hours Sun",
-      "Weather Rating: IP44–IP65 Outdoor Patio & Deck Weather-Resistant"
+      "Light & Runtime: Warm 2700K Ambient LED with Auto Dusk Sensor • 6–8 Hours Glow after 6–8 Hours Sun",
+      "Weather Rating: IP65 Outdoor Patio & Deck Weather-Resistant"
     ],
     solarSpecs: {
       panel: "Top-Mounted Polycrystalline Solar Disc",

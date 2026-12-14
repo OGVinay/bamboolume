@@ -133,7 +133,9 @@ class ShopifyIntegration {
       }
       if (customer.address) params.append('checkout[shipping_address][address1]', customer.address);
       if (customer.city) params.append('checkout[shipping_address][city]', customer.city);
+      if (customer.state) params.append('checkout[shipping_address][province]', customer.state);
       if (customer.zip) params.append('checkout[shipping_address][zip]', customer.zip);
+      if (customer.country) params.append('checkout[shipping_address][country]', customer.country);
     }
 
     const qs = params.toString();
@@ -145,21 +147,13 @@ class ShopifyIntegration {
   }
 
   /**
-   * Launch Shopify Checkout in a new tab so Bamboolume stays open behind it
+   * Navigate cleanly to Shopify Checkout without double-tab fallback triggers
    */
   openCheckoutUrl(url) {
     if (!url) return;
     window.cart?.closeCartDrawer?.();
     window.checkoutManager?.closeCheckout?.();
-    // Omit 'noopener' from windowFeatures so browsers return the WindowProxy instead of null
-    const popup = window.open(url, '_blank');
-    if (popup) {
-      try {
-        popup.opener = null;
-      } catch (_) {}
-    } else {
-      window.location.href = url;
-    }
+    window.location.href = url;
   }
 
   /**
@@ -270,7 +264,8 @@ class ShopifyIntegration {
       parts = `${variantResolution}:${quantity}`;
     }
     let url = `https://${this.checkoutDomain}/cart/${parts}`;
-    const discountCode = Number(quantity) < 6 ? this.getActiveDiscountCode() : null;
+    const isTrio = String(sizeId || '').toLowerCase().includes('trio');
+    const discountCode = Number(quantity) < 6 && !isTrio ? this.getActiveDiscountCode() : null;
     if (discountCode) {
       url += `?discount=${encodeURIComponent(discountCode)}`;
     }

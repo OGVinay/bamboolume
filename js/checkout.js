@@ -39,7 +39,9 @@ class CheckoutManager {
         email: document.getElementById('cust-email')?.value || '',
         address: document.getElementById('cust-addr')?.value || '',
         city: document.getElementById('cust-city')?.value || '',
-        zip: document.getElementById('cust-zip')?.value || ''
+        state: document.getElementById('cust-state')?.value || '',
+        zip: document.getElementById('cust-zip')?.value || '',
+        country: document.getElementById('cust-country')?.value || ''
       };
       if (window.shopifyIntegration) {
         window.shopifyIntegration.proceedToCheckout(window.cart.cart, customer);

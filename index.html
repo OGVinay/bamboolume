@@ -6,7 +6,7 @@
   <title>BAMBOOLUME — Illuminate Naturally | Outdoor Bamboo Solar Lanterns</title>
   <meta name="description" content="Weather-resistant woven outdoor bamboo-style solar lanterns with warm amber twilight glow, insured 7–12 day delivery, and 48-hour damage replacement protection.">
   <link rel="icon" type="image/png" href="./assets/bamboolume_emblem.png">
-  <link rel="stylesheet" href="styles.css?v=20261212c">
+  <link rel="stylesheet" href="styles.css?v=20261214a">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <!-- Canvas Confetti -->
@@ -69,7 +69,7 @@
           <i data-lucide="sun"></i>
         </button>
 
-        <button class="nav-icon-btn nav-btn-desktop-only" id="wishlist-btn" title="View Wishlist">
+        <button class="nav-icon-btn nav-btn-desktop-only" id="wishlist-btn" title="View Wishlist" aria-label="View Wishlist">
           <i data-lucide="heart"></i>
           <span class="nav-badge-pill hidden" id="wishlist-count">0</span>
         </button>
@@ -209,8 +209,8 @@
             <span class="stat-label">Evening Glow Runtime</span>
           </div>
           <div class="hero-stat-item">
-            <span class="stat-value">IP44–IP65</span>
-            <span class="stat-label">Outdoor Weather-Safe</span>
+            <span class="stat-value">IP65</span>
+            <span class="stat-label">Outdoor Weatherproof</span>
           </div>
           <div class="hero-stat-item">
             <span class="stat-value">7–12 Days</span>
@@ -293,7 +293,7 @@
           </div>
           <h3 id="sim-state-title">Automated Twilight Sensor</h3>
           <p id="sim-state-desc">
-            Equipped with intelligent optical photocells, Bamboolume lanterns automatically ignite at sunset, emitting a relaxing 2200K amber glow with gentle flame-flicker dynamics.
+            Equipped with intelligent optical photocells, Bamboolume lanterns automatically ignite at sunset, emitting a relaxing Warm 2700K glow with gentle architectural shadows.
           </p>
 
           <!-- Lighting Environment Mode Toggle -->
@@ -442,7 +442,7 @@
       <div class="catalog-header">
         <div class="catalog-title">
           <h2>The Handcrafted Collection</h2>
-          <p>Explore our 4 signature handcrafted outdoor solar lanterns — sculpted and woven from mature organic Moso bamboo.</p>
+          <p>Explore our 4 signature outdoor solar lanterns — crafted in weatherproof woven resin bamboo and sculpted botanical finishes.</p>
         </div>
 
         <div class="catalog-toolbar-row">
@@ -525,7 +525,7 @@
           </div>
           <div class="summary-row hidden" id="summary-combo-row">
             <span id="summary-combo-label" style="display: inline-flex; align-items: center; gap: 0.3rem; color: #065f46; font-weight: 600;">
-              <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i> Combo Offer Savings
+              <i data-lucide="sparkles" style="width: 13px; height: 13px;"></i> Volume Pack Savings
             </span>
             <span style="color: #10b981; font-weight: 700;" id="summary-combo-discount">-$0.00</span>
           </div>
@@ -630,6 +630,23 @@
             <div class="form-group span-2">
               <label>Delivery Street Address</label>
               <input type="text" id="cust-addr" placeholder="House / Flat No., Street, Area" required>
+            </div>
+            <div class="form-group">
+              <label>Country / Region</label>
+              <select id="cust-country" class="custom-select" style="width: 100%;" required>
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Australia">Australia</option>
+                <option value="Germany">Germany (EU)</option>
+                <option value="France">France (EU)</option>
+                <option value="India">India</option>
+                <option value="">Other Country (Select at Shopify Checkout)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>State / Province</label>
+              <input type="text" id="cust-state" placeholder="e.g. TX, CA, Ontario">
             </div>
             <div class="form-group">
               <label>City</label>
@@ -1113,7 +1130,7 @@
           </div>
         </div>
         <p>
-          Sustainable outdoor solar lanterns handcrafted from mature organic Moso bamboo. Eco-friendly ambient lighting for gardens, verandas, patios, and outdoor living.
+          Sustainable outdoor solar lanterns crafted in weatherproof woven resin bamboo. Eco-friendly Warm 2700K ambient lighting for gardens, verandas, patios, and hospitality venues.
         </p>
         <div class="footer-payment-badges">
           <span class="pay-badge-pill" style="background: rgba(214,166,83,0.15); color: var(--bamboo-gold); border-color: var(--bamboo-gold);">
@@ -1177,13 +1194,13 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="js/products.js?v=20261212c"></script>
-  <script src="js/reviews.js?v=20261212c"></script>
-  <script src="js/auth.js?v=20261212c"></script>
-  <script src="js/shopify.js?v=20261212c"></script>
-  <script src="js/cart.js?v=20261212c"></script>
-  <script src="js/checkout.js?v=20261212c"></script>
-  <script src="js/orders.js?v=20261212c"></script>
-  <script src="js/app.js?v=20261212c"></script>
+  <script src="js/products.js?v=20261214a"></script>
+  <script src="js/reviews.js?v=20261214a"></script>
+  <script src="js/auth.js?v=20261214a"></script>
+  <script src="js/shopify.js?v=20261214a"></script>
+  <script src="js/cart.js?v=20261214a"></script>
+  <script src="js/checkout.js?v=20261214a"></script>
+  <script src="js/orders.js?v=20261214a"></script>
+  <script src="js/app.js?v=20261214a"></script>
 </body>
 </html>
