@@ -6,7 +6,7 @@
  */
 (function () {
   window.BAMBOOLUME_TRACKING = Object.assign({
-    ga4Id: '',
+    ga4Id: 'G-NWF1102N0X',
     metaPixelId: '',
     tiktokPixelId: ''
   }, window.BAMBOOLUME_TRACKING || {});
