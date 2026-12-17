@@ -109,8 +109,36 @@ class App {
     this.renderProducts();
     this.syncShopifyStock();
     this.updateWishlistCount();
+    this.handleUrlProductParam();
 
     if (window.lucide) window.lucide.createIcons();
+  }
+
+  handleUrlProductParam() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const target = params.get('product');
+      if (!target) return;
+      const matched = this.products.find(p => p.id === target || p.slug === target);
+      if (matched) {
+        this.openProductModal(matched.id);
+      }
+    } catch (_) {}
+  }
+
+  copyProductLink(productId) {
+    const product = this.getProductById(productId);
+    if (!product) return;
+    const shareUrl = `${window.location.origin}${product.url || `/?product=${product.id}`}`;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        this.showToast('Product link copied!', 'success');
+      }).catch(() => {
+        this.showToast(shareUrl, 'info');
+      });
+    } else {
+      this.showToast(shareUrl, 'info');
+    }
   }
 
   /* ================= THEME TOGGLE ================= */
@@ -160,7 +188,16 @@ class App {
   /* ================= DAY-TO-NIGHT GARDEN SIMULATOR ================= */
   initSimulatorVideo() {
     const video = document.getElementById('sim-video');
+    const viewport = document.getElementById('sim-viewport');
     if (!video) return;
+
+    video.addEventListener('error', () => {
+      viewport?.classList.add('video-fallback');
+    });
+
+    video.addEventListener('loadeddata', () => {
+      viewport?.classList.remove('video-fallback');
+    });
 
     // Ensure curated twilight video begins playing seamlessly (muted autoplay)
     video.muted = true;
@@ -176,6 +213,7 @@ class App {
     const badge = document.getElementById('sim-state-badge');
     const title = document.getElementById('sim-state-title');
     const desc = document.getElementById('sim-state-desc');
+    const playBtn = document.getElementById('sim-vid-play-btn');
 
     if (mode === 'day') {
       viewport?.classList.remove('mode-night');
@@ -186,8 +224,15 @@ class App {
       if (badge) badge.innerHTML = `<i data-lucide="sun" style="color: var(--bamboo-gold);"></i> <span>Midday Solar Charging Active</span>`;
       if (title) title.textContent = 'Daylight Polycrystalline Solar Harvest';
       if (desc) desc.textContent = 'During daytime hours, the top-mounted polycrystalline solar collector absorbs sunlight, recharging the replaceable Ni-MH solar cell in 6–8 hours of direct sun.';
-      
-      if (video) video.playbackRate = 1.0;
+
+      if (video) {
+        video.playbackRate = 1.0;
+        if (video.readyState >= 1) {
+          video.currentTime = 0.2;
+        }
+        video.pause();
+        if (playBtn) playBtn.innerHTML = `<i data-lucide="play"></i>`;
+      }
     } else {
       viewport?.classList.remove('mode-day');
       viewport?.classList.add('mode-night');
@@ -198,7 +243,14 @@ class App {
       if (title) title.textContent = 'Automated Twilight Light Sensor';
       if (desc) desc.textContent = 'As dusk settles, the built-in optical sensor automatically turns on the warm 2700K LED for 6–10 hours of relaxing patio & garden glow.';
 
-      if (video) video.playbackRate = 1.0;
+      if (video) {
+        video.playbackRate = 1.0;
+        if (video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 3) {
+          video.currentTime = Math.min(video.duration * 0.45, video.duration - 1);
+        }
+        video.play().catch(() => {});
+        if (playBtn) playBtn.innerHTML = `<i data-lucide="pause"></i>`;
+      }
     }
 
     if (window.lucide) window.lucide.createIcons();
@@ -206,13 +258,16 @@ class App {
 
   switchSimulatorVideo(src, title, btnElement) {
     const video = document.getElementById('sim-video');
+    const viewport = document.getElementById('sim-viewport');
     const titleEl = document.getElementById('sim-vid-title');
     if (!video) return;
 
+    viewport?.classList.remove('video-fallback');
     video.pause();
     const sourceEl = document.getElementById('sim-video-source');
     if (sourceEl) sourceEl.src = src;
     video.src = src;
+    video.load();
     video.play().catch(() => {
       video.muted = true;
       video.play().catch(() => {});
@@ -517,7 +572,7 @@ class App {
 
           <div class="product-details">
             <span class="product-cat-tag">${product.category.replace('-', ' ')}</span>
-            <h3 class="product-title" onclick="window.app.openProductModal('${product.id}')" style="cursor: pointer;">${product.name}</h3>
+            <h3 class="product-title"><a href="${product.url || `#product-${product.id}`}" style="color: inherit; text-decoration: none;">${product.name}</a></h3>
 
             <div class="product-card-rating">
               <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
@@ -880,6 +935,17 @@ class App {
             <span class="product-cat-tag">${product.category.toUpperCase()} • BOTANICAL SOLAR LIGHTING</span>
             <h2>${product.name}</h2>
 
+            <div class="pdp-share-row" style="margin-top: 0.25rem; margin-bottom: 0.65rem;">
+              <a href="${product.url || `/?product=${product.id}`}" class="pdp-share-btn" style="text-decoration: none;">
+                <i data-lucide="external-link" style="width: 13px; height: 13px;"></i>
+                <span>Open Full Product Page</span>
+              </a>
+              <button type="button" class="pdp-share-btn" onclick="window.app.copyProductLink('${product.id}')">
+                <i data-lucide="link" style="width: 13px; height: 13px;"></i>
+                <span>Copy Link</span>
+              </button>
+            </div>
+
             <div class="product-rating-row" style="margin-bottom: 0.8rem;">
               <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
               <strong style="margin-left: 0.3rem;">${ratingInfo.average} Rating</strong>
@@ -1005,7 +1071,7 @@ class App {
               </button>
               <button class="btn-paypal" onclick="window.app.buyNowWithPayPal('${product.id}')" style="justify-content: center; padding: 0.85rem;">
                 <i data-lucide="zap" style="width: 16px; height: 16px;"></i>
-                <span>Instant Shopify Checkout</span>
+                <span>Buy Now — Express Checkout</span>
               </button>
             </div>
 
@@ -1401,11 +1467,11 @@ class App {
       },
       warranty: {
         title: '1-Year Solar Performance Warranty',
-        body: '<p>Your lantern solar lid, twilight sensor, and LED module are covered for 1 full year from delivery against manufacturing or charging defects. Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> with your order number for assistance. See our <a href="refund-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Full Refund &amp; Replacement Policy →</a></p>'
+        body: '<p>Your lantern solar lid, twilight sensor, and LED module are covered for 1 full year from delivery against manufacturing or charging defects. Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> with your order number for assistance. See our <a href="/refund-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Full Refund &amp; Replacement Policy →</a></p>'
       },
       shipping: {
         title: 'Shipping & 30-Day Returns Policy',
-        body: '<p><strong>Free Insured Shipping:</strong> Orders dispatch within 2–3 business days; estimated delivery is 7–12 business days with live tracking emailed on dispatch.<br><br><strong>48-Hour Damage Guarantee:</strong> Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.<br><br><a href="shipping-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Shipping Policy →</a> &nbsp;|&nbsp; <a href="refund-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Return Policy →</a></p>'
+        body: '<p><strong>Free Insured Shipping:</strong> Orders dispatch within 2–3 business days; estimated delivery is 7–12 business days with live tracking emailed on dispatch.<br><br><strong>48-Hour Damage Guarantee:</strong> Arrived damaged? Send a photo within 48 hours of delivery to <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a> and we will ship a free replacement—no need to return the broken item.<br><br><a href="/shipping-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Shipping Policy →</a> &nbsp;|&nbsp; <a href="/refund-policy.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Return Policy →</a></p>'
       },
       maintenance: {
         title: 'Weatherproofing & Lantern Care',
@@ -1417,7 +1483,7 @@ class App {
       },
       terms: {
         title: 'Terms of Service',
-        body: '<p>All orders, pricing, taxes, shipping calculations, and payments are securely processed via BAMBOOLUME Checkout (<code>checkout.bamboolume.com</code>). Support: <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.<br><br><a href="terms-of-service.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Terms of Service →</a></p>'
+        body: '<p>All orders, pricing, taxes, shipping calculations, and payments are securely processed via BAMBOOLUME Checkout (<code>checkout.bamboolume.com</code>). Support: <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.<br><br><a href="/terms-of-service.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Read Full Terms of Service →</a></p>'
       },
       sustainability: {
         title: 'Outdoor Craft & Solar Lighting',

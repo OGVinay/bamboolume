@@ -27,7 +27,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Warm evening glow under our backyard oak tree',
           comment: 'Hung three of the Small Cylinder (22 cm / 8.7") lanterns along our patio branch. At 370 g they are light enough for thinner limbs and the woven look holds up great in Pacific Northwest drizzle.',
-          photo: './assets/bamboo_hanging_patio_primary.jpg',
+          photo: '/assets/bamboo_hanging_patio_primary.jpg',
           verified: true,
           date: 'Nov 12, 2026',
           helpful: 14
@@ -39,7 +39,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Zero wiring for our pergola dinner table',
           comment: 'Ordered the 4-Pack Home Patio set for a long outdoor dinner table. Make sure the top switch is flipped ON before hanging in full sun—ours ran from dusk past midnight after a sunny afternoon.',
-          photo: './assets/bamboo_hanging_dining_canopy.jpg',
+          photo: '/assets/bamboo_hanging_dining_canopy.jpg',
           verified: true,
           date: 'Nov 08, 2026',
           helpful: 11
@@ -86,7 +86,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Sturdy weight and authentic Japanese garden look',
           comment: 'Ordered the Trio (30 cm, 40 cm, 50 cm). These actually have solid heft (over 3–6 lbs each), so wind never knocks them over along our stepping stones.',
-          photo: './assets/bamboo_kadomatsu_pathway_primary.jpg',
+          photo: '/assets/bamboo_kadomatsu_pathway_primary.jpg',
           verified: true,
           date: 'Nov 14, 2026',
           helpful: 16
@@ -98,7 +98,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Looks natural tucked among ferns and mulch',
           comment: 'The diagonal top cut lets warm amber light spill out cleanly over the path border without glaring in your eyes. Huge upgrade over plastic stake lights.',
-          photo: './assets/bamboo_kadomatsu_lawn_border.jpg',
+          photo: '/assets/bamboo_kadomatsu_lawn_border.jpg',
           verified: true,
           date: 'Nov 06, 2026',
           helpful: 10
@@ -110,7 +110,7 @@ class ReviewsManager {
           rating: 4,
           title: 'Trio set sizes match the product measurements',
           comment: 'Very happy with the staggered 11.8", 15.7", and 19.7" heights. On cloudy winter days you get around 5–6 hours of glow, and closer to 8–9 hours after full sun.',
-          photo: './assets/bamboo_kadomatsu_trio.jpg',
+          photo: '/assets/bamboo_kadomatsu_trio.jpg',
           verified: true,
           date: 'Oct 29, 2026',
           helpful: 8
@@ -135,7 +135,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Honeycomb light pattern across our dinner tablecloth',
           comment: 'At 7.1" tall and 5.7" wide it sits right in the middle of our bistro table without blocking anyone\'s view. Guests ask about them every single evening.',
-          photo: './assets/bamboo_terrace_dining_patio.jpg',
+          photo: '/assets/bamboo_terrace_dining_patio.jpg',
           verified: true,
           date: 'Nov 15, 2026',
           helpful: 18
@@ -147,7 +147,7 @@ class ReviewsManager {
           rating: 5,
           title: 'All-weather woven look that won\'t mold in humidity',
           comment: 'We leave two of these on our lanai table in Florida humidity. Because the weave is weather-resistant rather than raw untreated reeds, it stays clean and warp-free.',
-          photo: './assets/bamboo_terrace_shadow_primary.jpg',
+          photo: '/assets/bamboo_terrace_shadow_primary.jpg',
           verified: true,
           date: 'Nov 09, 2026',
           helpful: 12
@@ -170,7 +170,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Pair them up for seaside or deck ambiance',
           comment: 'Picked up a pair of lanterns for our evening deck. Rope handle makes them easy to hang or move onto side tables when friends come over.',
-          photo: './assets/bamboo_terrace_tabletop.jpg',
+          photo: '/assets/bamboo_terrace_tabletop.jpg',
           verified: true,
           date: 'Oct 22, 2026',
           helpful: 9
@@ -184,7 +184,7 @@ class ReviewsManager {
           rating: 5,
           title: 'The radial shadow beams on our patio deck look incredible',
           comment: 'Stands right around 23 inches tall next to our outdoor dining chairs and stucco pillar. Projects clean architectural spokes across the stone pavers at twilight.',
-          photo: './assets/bamboo_floor_tower_primary.jpg',
+          photo: '/assets/bamboo_floor_tower_primary.jpg',
           verified: true,
           date: 'Nov 16, 2026',
           helpful: 19
@@ -196,7 +196,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Ordered 4 for around our patio dining set',
           comment: 'The 12% off 4-Pack Home Patio combo made framing the whole patio affordable. They cast dramatic warm shadow lines without tripping hazards or extension cords.',
-          photo: './assets/bamboo_floor_tower_dining_patio.jpg',
+          photo: '/assets/bamboo_floor_tower_dining_patio.jpg',
           verified: true,
           date: 'Nov 10, 2026',
           helpful: 14
@@ -208,7 +208,7 @@ class ReviewsManager {
           rating: 5,
           title: 'Exact 58 cm height matches the dimension chart',
           comment: 'Checked height and base width before ordering so it would fit our deck corner—spot-on at 58 cm × 22 cm. Fast support response when I had a tracking question.',
-          photo: './assets/bamboo_floor_tower_night.jpg',
+          photo: '/assets/bamboo_floor_tower_night.jpg',
           verified: true,
           date: 'Nov 02, 2026',
           helpful: 9

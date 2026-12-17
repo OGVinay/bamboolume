@@ -123,6 +123,9 @@ class CartManager {
     if (Array.isArray(this.cart)) {
       this.cart.forEach(item => {
         if (item.comboInfo) item.comboInfo = null;
+        if (typeof item.image === 'string' && item.image.startsWith('./assets/')) {
+          item.image = item.image.replace('./assets/', '/assets/');
+        }
       });
     }
     this.syncCartPricesWithCatalog();

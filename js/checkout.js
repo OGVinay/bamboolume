@@ -13,8 +13,30 @@ class CheckoutManager {
   }
 
   bindEvents() {
-    // Open/Close triggers
-    document.getElementById('proceed-checkout-btn')?.addEventListener('click', () => this.openCheckout());
+    // Primary Checkout CTA routes directly to Official BAMBOOLUME Shopify Checkout (no redundant modal hop)
+    const proceedBtn = document.getElementById('proceed-checkout-btn');
+    proceedBtn?.addEventListener('click', async () => {
+      if (!window.cart || window.cart.cart.length === 0) {
+        window.showToast('Your cart is empty!', 'info');
+        return;
+      }
+      if (window.shopifyIntegration) {
+        const originalHtml = proceedBtn.innerHTML;
+        proceedBtn.disabled = true;
+        proceedBtn.innerHTML = '<span>Connecting to Secure Checkout...</span>';
+        try {
+          await window.shopifyIntegration.proceedToCheckout(window.cart.cart);
+        } finally {
+          setTimeout(() => {
+            proceedBtn.disabled = false;
+            proceedBtn.innerHTML = originalHtml;
+            if (window.lucide) window.lucide.createIcons();
+          }, 3000);
+        }
+      } else {
+        this.openCheckout();
+      }
+    });
     document.getElementById('close-checkout-btn')?.addEventListener('click', () => this.closeCheckout());
 
     // Step navigation

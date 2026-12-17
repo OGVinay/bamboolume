@@ -42,6 +42,8 @@ const STANDARD_COMBO_OFFERS = HOSPITALITY_BULK_PACKS;
 const PRODUCTS_DATA = [
   {
     id: "lantern-1",
+    slug: "zen-pavilion-hanging-solar-lantern",
+    url: "/products/zen-pavilion-hanging-solar-lantern.html",
     name: "The Zen Pavilion Hanging Solar Lantern",
     category: "hanging",
     price: 67.99,
@@ -53,13 +55,13 @@ const PRODUCTS_DATA = [
     inStock: true,
     stockCount: 18,
     isFeatured: true,
-    image: "./assets/bamboo_hanging_patio_primary.jpg",
+    image: "/assets/bamboo_hanging_patio_primary.jpg",
     gallery: [
-      "./assets/bamboo_hanging_patio_primary.jpg",
-      "./assets/bamboo_hanging_dining_canopy.jpg",
-      "./assets/bamboo_hanging_small_22cm.jpg",
-      "./assets/bamboo_hanging_large_24cm.jpg",
-      "./assets/bamboo_hanging_lantern.jpg"
+      "/assets/bamboo_hanging_patio_primary.jpg",
+      "/assets/bamboo_hanging_dining_canopy.jpg",
+      "/assets/bamboo_hanging_small_22cm.jpg",
+      "/assets/bamboo_hanging_large_24cm.jpg",
+      "/assets/bamboo_hanging_lantern.jpg"
     ],
     dimensionsText: "Small: 22 cm × 16 cm (8.7\" × 6.3\") • Large: 24 cm × 20 cm (9.4\" × 7.9\")",
     weightText: "370 g (0.82 lbs) / 510 g (1.12 lbs)",
@@ -92,7 +94,7 @@ const PRODUCTS_DATA = [
           weight: "370 g (0.82 lbs)",
           price: 67.99,
           originalPrice: 89.99,
-          image: "./assets/bamboo_hanging_small_22cm.jpg",
+          image: "/assets/bamboo_hanging_small_22cm.jpg",
           desc: "Compact cylindrical weave — 22 cm H × 16 cm Dia (8.7\" × 6.3\"), 370 g (0.82 lbs). Ideal for tree branches, porch hooks, and balcony railings."
         },
         {
@@ -104,7 +106,7 @@ const PRODUCTS_DATA = [
           weight: "510 g (1.12 lbs)",
           price: 109.99,
           originalPrice: 139.99,
-          image: "./assets/bamboo_hanging_large_24cm.jpg",
+          image: "/assets/bamboo_hanging_large_24cm.jpg",
           desc: "Fuller teardrop basket weave — 24 cm H × 20 cm Dia (9.4\" × 7.9\"), 510 g (1.12 lbs). Statement silhouette for gazebos and patio eaves."
         }
       ]
@@ -113,6 +115,8 @@ const PRODUCTS_DATA = [
   },
   {
     id: "lantern-2",
+    slug: "kyoto-kadomatsu-bamboo-stalk-solar",
+    url: "/products/kyoto-kadomatsu-bamboo-stalk-solar.html",
     name: "The Kyoto Kadomatsu Bamboo Stalk Solar",
     category: "pathway",
     price: 117.99,
@@ -124,14 +128,14 @@ const PRODUCTS_DATA = [
     inStock: true,
     stockCount: 28,
     isFeatured: true,
-    image: "./assets/bamboo_kadomatsu_pathway_primary.jpg",
+    image: "/assets/bamboo_kadomatsu_pathway_primary.jpg",
     gallery: [
-      "./assets/bamboo_kadomatsu_pathway_primary.jpg",
-      "./assets/bamboo_kadomatsu_lawn_border.jpg",
-      "./assets/bamboo_kadomatsu_trio.jpg",
-      "./assets/bamboo_stalk_small_30cm.jpg",
-      "./assets/bamboo_stalk_medium_40cm.jpg",
-      "./assets/bamboo_stalk_large_50cm.jpg"
+      "/assets/bamboo_kadomatsu_pathway_primary.jpg",
+      "/assets/bamboo_kadomatsu_lawn_border.jpg",
+      "/assets/bamboo_kadomatsu_trio.jpg",
+      "/assets/bamboo_stalk_small_30cm.jpg",
+      "/assets/bamboo_stalk_medium_40cm.jpg",
+      "/assets/bamboo_stalk_large_50cm.jpg"
     ],
     dimensionsText: "30 cm (11.8\"), 40 cm (15.7\"), or 50 cm (19.7\") H × 9.5 cm (3.7\") Dia",
     weightText: "1.56 kg (3.4 lbs) to 3.06 kg (6.7 lbs)",
@@ -163,7 +167,7 @@ const PRODUCTS_DATA = [
           weight: "1.56 kg (3.44 lbs)",
           price: 117.99,
           originalPrice: 149.99,
-          image: "./assets/bamboo_stalk_small_30cm.jpg",
+          image: "/assets/bamboo_stalk_small_30cm.jpg",
           desc: "Compact 30 cm H × 9.5 cm Dia (11.8\" × 3.7\"), 1.56 kg (3.44 lbs). Great for stone steps, planters, and low borders."
         },
         {
@@ -175,7 +179,7 @@ const PRODUCTS_DATA = [
           weight: "2.06 kg (4.54 lbs)",
           price: 143.99,
           originalPrice: 179.99,
-          image: "./assets/bamboo_stalk_medium_40cm.jpg",
+          image: "/assets/bamboo_stalk_medium_40cm.jpg",
           desc: "Balanced 40 cm H × 9.5 cm Dia (15.7\" × 3.7\"), 2.06 kg (4.54 lbs). Ideal for garden walkways and shrub beds."
         },
         {
@@ -187,7 +191,7 @@ const PRODUCTS_DATA = [
           weight: "3.06 kg (6.75 lbs)",
           price: 188.99,
           originalPrice: 229.99,
-          image: "./assets/bamboo_stalk_large_50cm.jpg",
+          image: "/assets/bamboo_stalk_large_50cm.jpg",
           desc: "Tall 50 cm H × 9.5 cm Dia (19.7\" × 3.7\"), 3.06 kg (6.75 lbs). Architectural focal light for entrances and garden corners."
         },
         {
@@ -199,7 +203,7 @@ const PRODUCTS_DATA = [
           weight: "6.68 kg (14.7 lbs) set",
           price: 383.32,
           originalPrice: 450.97,
-          image: "./assets/bamboo_kadomatsu_trio.jpg",
+          image: "/assets/bamboo_kadomatsu_trio.jpg",
           desc: "All 3 staggered heights (11.8\", 15.7\" & 19.7\" × 3.7\" Dia; 6.68 kg / 14.7 lbs combined) — saves 15% as a cluster."
         }
       ]
@@ -208,6 +212,8 @@ const PRODUCTS_DATA = [
   },
   {
     id: "lantern-3",
+    slug: "riviera-terrace-honeycomb-tabletop-lantern",
+    url: "/products/riviera-terrace-honeycomb-tabletop-lantern.html",
     name: "The Riviera Terrace Honeycomb Tabletop Solar Lantern",
     category: "tabletop",
     price: 64.99,
@@ -219,11 +225,11 @@ const PRODUCTS_DATA = [
     inStock: true,
     stockCount: 9,
     isFeatured: true,
-    image: "./assets/bamboo_terrace_shadow_primary.jpg",
+    image: "/assets/bamboo_terrace_shadow_primary.jpg",
     gallery: [
-      "./assets/bamboo_terrace_shadow_primary.jpg",
-      "./assets/bamboo_terrace_dining_patio.jpg",
-      "./assets/bamboo_terrace_tabletop.jpg"
+      "/assets/bamboo_terrace_shadow_primary.jpg",
+      "/assets/bamboo_terrace_dining_patio.jpg",
+      "/assets/bamboo_terrace_tabletop.jpg"
     ],
     dimensionsText: "18 cm H × 14.5 cm Dia (7.1\" × 5.7\")",
     weightText: "350 g (12.3 oz / 0.77 lbs)",
@@ -251,6 +257,8 @@ const PRODUCTS_DATA = [
   },
   {
     id: "lantern-4",
+    slug: "taketora-patio-tripod-solar-floor-lantern",
+    url: "/products/taketora-patio-tripod-solar-floor-lantern.html",
     name: "The Taketora Patio Tripod Solar Floor Lantern",
     category: "floor",
     price: 96.99,
@@ -262,12 +270,12 @@ const PRODUCTS_DATA = [
     inStock: true,
     stockCount: 14,
     isFeatured: true,
-    image: "./assets/bamboo_floor_tower_primary.jpg",
+    image: "/assets/bamboo_floor_tower_primary.jpg",
     gallery: [
-      "./assets/bamboo_floor_tower_primary.jpg",
-      "./assets/bamboo_floor_tower_dining_patio.jpg",
-      "./assets/bamboo_floor_tower_night.jpg",
-      "./assets/bamboo_floor_tower_dimensions.jpg"
+      "/assets/bamboo_floor_tower_primary.jpg",
+      "/assets/bamboo_floor_tower_dining_patio.jpg",
+      "/assets/bamboo_floor_tower_night.jpg",
+      "/assets/bamboo_floor_tower_dimensions.jpg"
     ],
     dimensionsText: "58 cm H × 22 cm Base × 12 cm Top (22.8\" × 8.7\" × 4.7\")",
     weightText: "750 g (1.65 lbs)",

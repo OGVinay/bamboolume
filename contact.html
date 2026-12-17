@@ -6,7 +6,7 @@
   <title>Contact Us | BAMBOOLUME Botanical Solar Lighting</title>
   <meta name="description" content="Contact BAMBOOLUME customer support at support@bamboolume.com. Support hours, business mailing & return address, and order assistance.">
   <link rel="icon" type="image/png" href="./assets/bamboolume_emblem.png">
-  <link rel="stylesheet" href="styles.css?v=20261214a">
+  <link rel="stylesheet" href="styles.css?v=20261217a">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -141,7 +141,12 @@
             </button>
 
             <div id="contact-confirm-box" class="hidden" style="margin-top: 1rem; background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35); border-radius: 8px; padding: 0.85rem; font-size: 0.85rem; color: #065f46;">
-              <strong>Ready to send:</strong> If your mail app did not open automatically, please email <a href="mailto:support@bamboolume.com" style="font-weight: 700; text-decoration: underline; color: #065f46;">support@bamboolume.com</a> directly — our team responds within 1 business day.
+              <strong>Ready to send:</strong> Choose how you'd like to send your message to <strong>support@bamboolume.com</strong> (we reply within 1 business day):
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.65rem;">
+                <button type="button" id="contact-copy-btn" class="btn-secondary-forest" style="color: #065f46; border-color: #065f46; padding: 0.38rem 0.7rem; font-size: 0.78rem;">Copy Message</button>
+                <a id="contact-gmail-link" href="https://mail.google.com/mail/?view=cm&to=support@bamboolume.com" target="_blank" rel="noopener noreferrer" class="btn-primary-gold" style="padding: 0.38rem 0.7rem; font-size: 0.78rem;">Send via Gmail ↗</a>
+                <a id="contact-mailto-link" href="mailto:support@bamboolume.com" class="btn-secondary-forest" style="color: #065f46; border-color: #065f46; padding: 0.38rem 0.7rem; font-size: 0.78rem;">Open Email App ↗</a>
+              </div>
             </div>
           </form>
         </div>
@@ -151,9 +156,10 @@
 
   <footer class="footer">
     <div class="footer-bottom" style="padding-top: 0; border-top: none;">
-      <div>© 2026 BAMBOOLUME Botanical Solar Lighting • <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-gold);">support@bamboolume.com</a></div>
+      <div>© 2026 BAMBOOLUME Botanical Solar Lighting • <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-gold);">support@bamboolume.com</a> • <a href="https://www.instagram.com/bamboolume/" target="_blank" rel="noopener noreferrer" style="color: var(--bamboo-gold);">@bamboolume</a></div>
       <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
         <a href="index.html">Storefront</a>
+        <a href="about.html">About Us</a>
         <a href="/pages/hospitality">Hospitality &amp; Bulk Packs</a>
         <a href="shipping-policy.html">Shipping Policy</a>
         <a href="refund-policy.html">Refund Policy</a>
@@ -175,10 +181,22 @@
       const topic = document.getElementById('c-topic')?.value || 'Support Inquiry';
       const order = document.getElementById('c-order')?.value.trim() || 'N/A';
       const msg = document.getElementById('c-message')?.value.trim() || '';
-      const subject = encodeURIComponent(`[BAMBOOLUME] ${topic} (Order: ${order})`);
-      const body = encodeURIComponent(`Name: ${name}\nReply Email: ${email}\nOrder #: ${order}\n\n${msg}`);
+      const subjectRaw = `[BAMBOOLUME] ${topic} (Order: ${order})`;
+      const bodyRaw = `Name: ${name}\nReply Email: ${email}\nOrder #: ${order}\n\n${msg}`;
+      const mailtoHref = `mailto:support@bamboolume.com?subject=${encodeURIComponent(subjectRaw)}&body=${encodeURIComponent(bodyRaw)}`;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('support@bamboolume.com')}&su=${encodeURIComponent(subjectRaw)}&body=${encodeURIComponent(bodyRaw)}`;
+      const mailLink = document.getElementById('contact-mailto-link');
+      const gmailLink = document.getElementById('contact-gmail-link');
+      const copyBtn = document.getElementById('contact-copy-btn');
+      if (mailLink) mailLink.href = mailtoHref;
+      if (gmailLink) gmailLink.href = gmailHref;
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          navigator.clipboard?.writeText(bodyRaw);
+          copyBtn.textContent = 'Copied ✓';
+        };
+      }
       document.getElementById('contact-confirm-box')?.classList.remove('hidden');
-      window.location.href = `mailto:support@bamboolume.com?subject=${subject}&body=${body}`;
     });
   </script>
 </body>

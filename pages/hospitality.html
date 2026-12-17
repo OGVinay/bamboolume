@@ -6,7 +6,7 @@
   <title>Hospitality &amp; Trade Bulk Pricing | BAMBOOLUME</title>
   <meta name="description" content="B2B Hospitality & Trade Bulk Pricing for cafes, rooftop bars, hotels, and resorts. Save 15% on 6–11 units or 25% on 12+ units automatically, or request a 20+ custom quote.">
   <link rel="icon" type="image/png" href="/assets/bamboolume_emblem.png">
-  <link rel="stylesheet" href="/styles.css?v=20261214a">
+  <link rel="stylesheet" href="/styles.css?v=20261217a">
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -237,8 +237,11 @@
                 <button type="button" id="hq-copy-btn" class="btn-secondary-forest" style="color: #065f46; border-color: #065f46; padding: 0.4rem 0.75rem; font-size: 0.78rem;">
                   Copy Inquiry Details
                 </button>
-                <a id="hq-mailto-fallback" href="mailto:support@bamboolume.com" class="btn-primary-gold" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;">
-                  Open Email Draft ↗
+                <a id="hq-gmail-link" href="https://mail.google.com/mail/?view=cm&to=support@bamboolume.com" target="_blank" rel="noopener noreferrer" class="btn-primary-gold" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;">
+                  Send via Gmail ↗
+                </a>
+                <a id="hq-mailto-fallback" href="mailto:support@bamboolume.com" class="btn-secondary-forest" style="color: #065f46; border-color: #065f46; padding: 0.4rem 0.75rem; font-size: 0.78rem;">
+                  Open Email App ↗
                 </a>
               </div>
             </div>
@@ -250,12 +253,15 @@
 
   <footer class="footer">
     <div class="footer-bottom" style="padding-top: 0; border-top: none;">
-      <div>© 2026 BAMBOOLUME Botanical Solar Lighting • <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-gold);">support@bamboolume.com</a></div>
+      <div>© 2026 BAMBOOLUME Botanical Solar Lighting • <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-gold);">support@bamboolume.com</a> • <a href="https://www.instagram.com/bamboolume/" target="_blank" rel="noopener noreferrer" style="color: var(--bamboo-gold);">@bamboolume</a></div>
       <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
         <a href="/index.html">Storefront</a>
+        <a href="/about.html">About Us</a>
         <a href="/pages/hospitality">Hospitality &amp; Bulk Packs</a>
         <a href="/shipping-policy.html">Shipping Policy</a>
         <a href="/refund-policy.html">Refund Policy</a>
+        <a href="/privacy-policy.html">Privacy Policy</a>
+        <a href="/terms-of-service.html">Terms of Service</a>
         <a href="/contact.html">Contact Us</a>
       </div>
     </div>
@@ -289,7 +295,9 @@
         `Target Delivery Date: ${targetDate}\n` +
         `Notes: ${notes}`;
 
-      const mailtoHref = `mailto:support@bamboolume.com?subject=${encodeURIComponent(`[B2B Quote] ${venue} (${qty} units)`)}&body=${encodeURIComponent(bodyPlain)}`;
+      const subjectText = `[B2B Quote] ${venue} (${qty} units)`;
+      const mailtoHref = `mailto:support@bamboolume.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyPlain)}`;
+      const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('support@bamboolume.com')}&su=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyPlain)}`;
 
       try {
         const stored = JSON.parse(localStorage.getItem('bamboolume_hospitality_quotes_v1') || '[]');
@@ -300,12 +308,14 @@
       const summaryEl = document.getElementById('hq-summary-text');
       const successPanel = document.getElementById('hq-success-panel');
       const fallbackLink = document.getElementById('hq-mailto-fallback');
+      const gmailLink = document.getElementById('hq-gmail-link');
       const copyBtn = document.getElementById('hq-copy-btn');
 
       if (summaryEl) {
         summaryEl.textContent = `${venue} • ${qty} units (${modelsText}) • Target: ${targetDate} (${cityCountry}). Our trade desk responds within 1 business day from support@bamboolume.com.`;
       }
       if (fallbackLink) fallbackLink.href = mailtoHref;
+      if (gmailLink) gmailLink.href = gmailHref;
       if (copyBtn) {
         copyBtn.onclick = () => {
           navigator.clipboard?.writeText(bodyPlain);
@@ -313,7 +323,6 @@
         };
       }
       successPanel?.classList.remove('hidden');
-      window.location.href = mailtoHref;
     });
   </script>
 </body>

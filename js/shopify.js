@@ -343,10 +343,10 @@ class ShopifyIntegration {
   }
 
   /**
-   * Redirect to Shopify Checkout in a new tab
+   * Redirect to Shopify Checkout
    */
   async proceedToCheckout(cartItems, customer = null) {
-    if (window.showToast) window.showToast('Opening Shopify Checkout in a new tab...', 'info');
+    if (window.showToast) window.showToast('Redirecting to Secure Checkout...', 'info');
     
     // First try direct permalink with prefilled address
     const permalink = this.buildCartPermalink(cartItems, customer);

@@ -69,7 +69,7 @@ class OrdersManager {
       window.showToast('Please enter your tracking number or order #', 'info');
       return;
     }
-    window.location.href = `track-order.html?track=${encodeURIComponent(code)}`;
+    window.location.href = `/track-order.html?track=${encodeURIComponent(code)}`;
   }
 
   renderOrdersList() {
@@ -87,7 +87,7 @@ class OrdersManager {
         </div>
         <div style="margin-top: 0.65rem; font-size: 0.78rem; color: var(--text-secondary); display: flex; justify-content: space-between; align-items: center;">
           <span>Dispatches in 2–3 business days</span>
-          <a href="track-order.html" style="color: var(--bamboo-green); font-weight: 700; text-decoration: underline;">Full Tracking Page →</a>
+          <a href="/track-order.html" style="color: var(--bamboo-green); font-weight: 700; text-decoration: underline;">Full Tracking Page →</a>
         </div>
       </form>
     `;
@@ -98,7 +98,7 @@ class OrdersManager {
         <div class="cart-empty">
           <div class="cart-empty-icon"><i data-lucide="package-open"></i></div>
           <h4>Track Your BAMBOOLUME Delivery</h4>
-          <p>Enter the tracking number from your shipping confirmation email above, or visit our <a href="track-order.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Order Tracking Portal</a>. Need help? Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.</p>
+          <p>Enter the tracking number from your shipping confirmation email above, or visit our <a href="/track-order.html" style="color: var(--bamboo-green); font-weight: 600; text-decoration: underline;">Order Tracking Portal</a>. Need help? Email <a href="mailto:support@bamboolume.com" style="color: var(--bamboo-green); font-weight: 600;">support@bamboolume.com</a>.</p>
         </div>
       `;
       if (window.lucide) window.lucide.createIcons();
@@ -150,7 +150,7 @@ class OrdersManager {
               <div class="track-dot"><i data-lucide="truck" style="width: 12px; height: 12px;"></i></div>
               <div class="track-info">
                 <strong>In Transit (Insured Tracked Delivery)</strong>
-                <span>Estimated delivery 7–12 business days • <a href="track-order.html" style="color: var(--bamboo-green); text-decoration: underline;">View Live Tracking</a></span>
+                <span>Estimated delivery 7–12 business days • <a href="/track-order.html" style="color: var(--bamboo-green); text-decoration: underline;">View Live Tracking</a></span>
               </div>
             </div>
 
