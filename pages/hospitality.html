@@ -267,6 +267,7 @@
     </div>
   </footer>
 
+  <script src="/js/analytics.js?v=20261217b"></script>
   <script>
     if (window.lucide) window.lucide.createIcons();
     const savedTheme = localStorage.getItem('bamboolume_theme') || 'light';
@@ -323,6 +324,7 @@
         };
       }
       successPanel?.classList.remove('hidden');
+      window.bamboolumeAnalytics?.trackLead?.('hospitality_quote', { quantity_tier: qty, venue_location: cityCountry });
     });
   </script>
 </body>

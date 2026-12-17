@@ -169,6 +169,7 @@
     </div>
   </footer>
 
+  <script src="/js/analytics.js?v=20261217b"></script>
   <script>
     if (window.lucide) window.lucide.createIcons();
     const savedTheme = localStorage.getItem('bamboolume_theme') || 'light';
@@ -197,6 +198,7 @@
         };
       }
       document.getElementById('contact-confirm-box')?.classList.remove('hidden');
+      window.bamboolumeAnalytics?.trackLead?.('contact_support', { topic });
     });
   </script>
 </body>

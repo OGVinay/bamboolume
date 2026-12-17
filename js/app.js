@@ -1153,6 +1153,7 @@ class App {
         });
       });
       this.setupModalStickyBar(product, comboDetails);
+      window.bamboolumeAnalytics?.trackViewItem?.(product, activeSize ? activeSize.label : '', currentPrice);
       if (window.lucide) window.lucide.createIcons();
     }
   }

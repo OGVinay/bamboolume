@@ -116,12 +116,16 @@ class ShopifyIntegration {
 
     let checkoutUrl = `https://${this.checkoutDomain}/cart/${parts.join(',')}`;
 
-    // Add optional prefilled checkout fields & active discount code
+    // Add optional prefilled checkout fields, active discount code & UTM attribution
     const params = new URLSearchParams();
     const discountCode = this.getActiveDiscountCode();
     if (discountCode) {
       params.append('discount', discountCode);
     }
+    const utmAttrs = window.bamboolumeAnalytics?.getCheckoutAttributes?.() || [];
+    utmAttrs.forEach(({ key, value }) => {
+      if (value) params.append(`attributes[${key}]`, value);
+    });
     if (customer) {
       if (customer.email) params.append('checkout[email]', customer.email);
       if (customer.name) {
@@ -264,11 +268,25 @@ class ShopifyIntegration {
       parts = `${variantResolution}:${quantity}`;
     }
     let url = `https://${this.checkoutDomain}/cart/${parts}`;
+    const params = new URLSearchParams();
     const isTrio = String(sizeId || '').toLowerCase().includes('trio');
     const discountCode = Number(quantity) < 6 && !isTrio ? this.getActiveDiscountCode() : null;
     if (discountCode) {
-      url += `?discount=${encodeURIComponent(discountCode)}`;
+      params.append('discount', discountCode);
     }
+    const utmAttrs = window.bamboolumeAnalytics?.getCheckoutAttributes?.() || [];
+    utmAttrs.forEach(({ key, value }) => {
+      if (value) params.append(`attributes[${key}]`, value);
+    });
+    const qs = params.toString();
+    if (qs) url += `?${qs}`;
+
+    const prod = (window.PRODUCTS_DATA || []).find(p => p.id === productId);
+    window.bamboolumeAnalytics?.trackBeginCheckout?.(
+      [{ id: productId, name: prod?.name || productId, price: prod?.price || 0, quantity: Number(quantity) || 1, selectedSize: sizeId }],
+      (prod?.price || 0) * (Number(quantity) || 1),
+      discountCode
+    );
     this.openCheckoutUrl(url);
   }
 
@@ -316,7 +334,12 @@ class ShopifyIntegration {
 
     try {
       const discountCode = this.getActiveDiscountCode();
-      const cartInput = discountCode ? { lines, discountCodes: [discountCode] } : { lines };
+      const customAttributes = window.bamboolumeAnalytics?.getCheckoutAttributes?.() || [];
+      const cartInput = {
+        lines,
+        ...(discountCode ? { discountCodes: [discountCode] } : {}),
+        ...(customAttributes.length ? { attributes: customAttributes } : {})
+      };
 
       const response = await fetch(this.graphqlEndpoint, {
         method: 'POST',
@@ -347,6 +370,8 @@ class ShopifyIntegration {
    */
   async proceedToCheckout(cartItems, customer = null) {
     if (window.showToast) window.showToast('Redirecting to Secure Checkout...', 'info');
+    const totalVal = window.cart?.getTotals?.().total ?? 0;
+    window.bamboolumeAnalytics?.trackBeginCheckout?.(cartItems, totalVal, this.getActiveDiscountCode());
     
     // First try direct permalink with prefilled address
     const permalink = this.buildCartPermalink(cartItems, customer);

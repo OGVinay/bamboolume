@@ -304,6 +304,7 @@ class ProductPageController {
 
     window.reviewsManager?.renderReviewsSection(p.id, 'pdp-reviews-container');
     this.updateStickyBar(combo);
+    window.bamboolumeAnalytics?.trackViewItem?.(p, activeSize ? activeSize.label : '', currentPrice);
   }
 
   renderRelatedProducts() {

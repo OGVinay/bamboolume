@@ -277,6 +277,10 @@ class CartManager {
     }
 
     this.saveCart();
+    const unitForEvent = comboInfo && comboInfo.qty > 1
+      ? Number(((comboInfo.discountedTotal || customPrice || product.price) / packQty).toFixed(2))
+      : unitPrice;
+    window.bamboolumeAnalytics?.trackAddToCart?.(product, addedUnits, unitForEvent, finalSize || '');
     const newTier = this.getHospitalityTier(this.getTotalLampUnits());
     if (newTier && newTier.discountPct > prevTierPct) {
       window.showToast(`Added "${displayName}" — ${newTier.label} (${newTier.discountPct}% OFF) unlocked!`, 'success');
