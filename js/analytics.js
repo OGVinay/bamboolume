@@ -8,7 +8,8 @@
   window.BAMBOOLUME_TRACKING = Object.assign({
     ga4Id: 'G-NWF1102N0X',
     metaPixelId: '',
-    tiktokPixelId: ''
+    tiktokPixelId: '',
+    pinterestTagId: '2613465795640'
   }, window.BAMBOOLUME_TRACKING || {});
 
   const FIRST_KEY = 'bamboolume_utm_first_v1';
@@ -131,6 +132,36 @@
         window.fbq('init', this.config.metaPixelId);
         window.fbq('track', 'PageView');
       }
+
+      // Pinterest Tag
+      if (this.config.pinterestTagId) {
+        if (!window.pintrk) {
+          !(function (e) {
+            if (!window.pintrk) {
+              window.pintrk = function () {
+                window.pintrk.queue.push(Array.prototype.slice.call(arguments));
+              };
+              var n = window.pintrk;
+              n.queue = [];
+              n.version = '3.0';
+              var t = document.createElement('script');
+              t.async = true;
+              t.src = e;
+              var r = document.getElementsByTagName('script')[0];
+              r.parentNode.insertBefore(t, r);
+            }
+          })('https://s.pinimg.com/ct/core.js');
+          window.pintrk('load', this.config.pinterestTagId);
+          window.pintrk('page');
+        }
+        if (!/\/products\//.test(window.location.pathname)) {
+          window.pintrk('track', 'pagevisit', { event_id: this.nextPinEventId('pv') });
+        }
+      }
+    }
+
+    nextPinEventId(prefix = 'bl') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     }
 
     trackViewItem(product, variantLabel = '', price = null) {
@@ -153,6 +184,16 @@
           value
         });
         window.ttq?.track('ViewContent', { content_id: product.id, content_name: product.name, currency: 'USD', value });
+        window.pintrk?.('track', 'pagevisit', {
+          event_id: this.nextPinEventId('pv_item'),
+          line_items: [{
+            product_name: product.name,
+            product_id: String(product.id),
+            product_category: product.category,
+            product_variant: variantLabel || undefined,
+            product_price: value
+          }]
+        });
       } catch (_) {}
     }
 
@@ -181,6 +222,20 @@
           value: totalVal
         });
         window.ttq?.track('AddToCart', { content_id: product.id, content_name: product.name, currency: 'USD', value: totalVal });
+        window.pintrk?.('track', 'addtocart', {
+          event_id: this.nextPinEventId('atc'),
+          value: totalVal,
+          order_quantity: Number(quantity),
+          currency: 'USD',
+          line_items: [{
+            product_name: product.name,
+            product_id: String(product.id),
+            product_category: product.category,
+            product_variant: variantLabel || undefined,
+            product_price: unitVal,
+            product_quantity: Number(quantity)
+          }]
+        });
       } catch (_) {}
     }
 
@@ -214,6 +269,7 @@
       try {
         window.gtag?.('event', 'generate_lead', { lead_source: source, ...details });
         window.fbq?.('track', 'Lead', { content_name: source });
+        window.pintrk?.('track', 'lead', { event_id: this.nextPinEventId('lead'), lead_type: source });
       } catch (_) {}
     }
   }
