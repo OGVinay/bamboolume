@@ -89,9 +89,9 @@ class App {
     if (!stockInfo.inStock) {
       return '<span class="stock-status-pill sold-out">SOLD OUT</span>';
     }
-    const label = typeof stockInfo.stockCount === 'number'
+    const label = stockInfo.isLiveCount && typeof stockInfo.stockCount === 'number' && stockInfo.stockCount <= 10
       ? `IN STOCK (${stockInfo.stockCount} LEFT)`
-      : 'IN STOCK';
+      : 'IN STOCK — SHIPS IN 2–3 DAYS';
     return `<span class="stock-status-pill in-stock">${label}</span>`;
   }
 
@@ -456,7 +456,7 @@ class App {
         <div class="wishlist-details">
           <h4 class="wishlist-item-title">${p.name}</h4>
           <div style="font-size: 0.78rem; color: var(--bamboo-green); margin-bottom: 0.3rem;">
-            ★ ${p.rating} • ${p.specs[1] || '14h Runtime'}
+            IP65 Resin Bamboo • 6–10h Dusk Glow
           </div>
           <div class="wishlist-item-price">$${Number(p.price).toFixed(2)}</div>
         </div>
@@ -543,7 +543,11 @@ class App {
     } else if (this.activeSort === 'price-desc') {
       filtered.sort((a, b) => b.price - a.price);
     } else if (this.activeSort === 'rating') {
-      filtered.sort((a, b) => b.rating - a.rating);
+      filtered.sort((a, b) => {
+        const ra = Number(window.reviewsManager?.getRatingSummary(a.id)?.average || a.rating || 0);
+        const rb = Number(window.reviewsManager?.getRatingSummary(b.id)?.average || b.rating || 0);
+        return rb - ra;
+      });
     } else if (this.activeSort === 'runtime') {
       filtered.sort((a, b) => {
         const getHours = str => parseInt(str?.match(/\d+/)?.[0] || '0');
@@ -574,12 +578,12 @@ class App {
       const comboDetails = this.getComboDetails(product, activeComboQty, activeSizeId);
 
       const displayPrice = comboDetails.discountedTotal;
-      const displayOrigPrice = comboDetails.discountPct > 0 
-        ? comboDetails.regularTotal 
-        : (activeSize ? activeSize.originalPrice : product.originalPrice);
+      const displayOrigPrice = comboDetails.discountPct > 0
+        ? comboDetails.regularTotal
+        : (activeSize && activeSize.id === 'trio' && activeSize.originalPrice ? activeSize.originalPrice : null);
       const displayImg = this.selectedCardSizes[product.id] && activeSize ? activeSize.image : product.image;
       const payLaterVal = (displayPrice / 4).toFixed(2);
-      const ratingInfo = window.reviewsManager ? window.reviewsManager.getRatingSummary(product.id) : { average: product.rating, count: product.reviewsCount };
+      const ratingInfo = window.reviewsManager ? window.reviewsManager.getRatingSummary(product.id) : { average: null, count: 0 };
       const stockInfo = this.getProductStockInfo(product, activeSizeId);
 
       return `
@@ -599,9 +603,13 @@ class App {
             <h3 class="product-title"><a href="${product.url || `#product-${product.id}`}" style="color: inherit; text-decoration: none;">${product.name}</a></h3>
 
             <div class="product-card-rating">
-              <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
-              <strong style="color: var(--deep-forest); font-size: 0.82rem;">${ratingInfo.average}</strong>
-              <span class="rating-count-sub">(${ratingInfo.count || product.reviewsCount} reviews)</span>
+              ${ratingInfo.count > 0 && ratingInfo.average ? `
+                <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
+                <strong style="color: var(--deep-forest); font-size: 0.82rem;">${ratingInfo.average}</strong>
+                <span class="rating-count-sub">(${ratingInfo.count} ${ratingInfo.count === 1 ? 'review' : 'reviews'})</span>
+              ` : `
+                <span class="rating-count-sub" style="color: var(--bamboo-green); font-weight: 600;">IP65 Weatherproof • Warm 2700K Glow</span>
+              `}
             </div>
 
             <div class="product-card-stock-row" id="product-card-stock-${product.id}">
@@ -745,7 +753,7 @@ class App {
       if (comboDetails.discountPct > 0) {
         oldPriceEl.textContent = `$${Number(comboDetails.regularTotal).toFixed(2)}`;
         oldPriceEl.style.display = 'inline';
-      } else if (size.originalPrice) {
+      } else if (size.id === 'trio' && size.originalPrice) {
         oldPriceEl.textContent = `$${Number(size.originalPrice).toFixed(2)}`;
         oldPriceEl.style.display = 'inline';
       } else {
@@ -815,7 +823,7 @@ class App {
         oldPriceEl.style.display = 'inline';
       } else {
         const activeSize = product.variants?.sizes?.find(s => s.id === activeSizeId);
-        const orig = activeSize ? activeSize.originalPrice : product.originalPrice;
+        const orig = activeSize && activeSize.id === 'trio' ? activeSize.originalPrice : null;
         if (orig) {
           oldPriceEl.textContent = `$${Number(orig * cleanQty).toFixed(2)}`;
           oldPriceEl.style.display = 'inline';
@@ -930,12 +938,12 @@ class App {
 
     const activeSize = hasSizes ? (product.variants.sizes.find(s => s.id === this.modalSelectedSizeId) || product.variants.sizes[0]) : null;
     const currentPrice = comboDetails.discountedTotal;
-    const currentOrigPrice = comboDetails.discountPct > 0 
-      ? comboDetails.regularTotal 
-      : (activeSize ? activeSize.originalPrice : product.originalPrice);
+    const currentOrigPrice = comboDetails.discountPct > 0
+      ? comboDetails.regularTotal
+      : (activeSize && activeSize.id === 'trio' && activeSize.originalPrice ? activeSize.originalPrice : null);
     const currentImage = this.selectedCardSizes[id] && activeSize ? activeSize.image : product.image;
     const payLaterVal = (currentPrice / 4).toFixed(2);
-    const ratingInfo = window.reviewsManager ? window.reviewsManager.getRatingSummary(product.id) : { average: product.rating, count: product.reviewsCount };
+    const ratingInfo = window.reviewsManager ? window.reviewsManager.getRatingSummary(product.id) : { average: null, count: 0 };
     const modalStockInfo = this.getProductStockInfo(product, this.modalSelectedSizeId);
 
     const modalBody = document.getElementById('modal-content-container');
@@ -971,9 +979,13 @@ class App {
             </div>
 
             <div class="product-rating-row" style="margin-bottom: 0.8rem;">
-              <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
-              <strong style="margin-left: 0.3rem;">${ratingInfo.average} Rating</strong>
-              <span>(${ratingInfo.count || product.reviewsCount} verified reviews)</span>
+              ${ratingInfo.count > 0 && ratingInfo.average ? `
+                <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
+                <strong style="margin-left: 0.3rem;">${ratingInfo.average} Rating</strong>
+                <span>(${ratingInfo.count} customer ${ratingInfo.count === 1 ? 'review' : 'reviews'})</span>
+              ` : `
+                <span style="color: var(--bamboo-green); font-weight: 600;">New Release • IP65 Weatherproof Resin Bamboo</span>
+              `}
             </div>
 
             <div class="modal-price-strip">
@@ -1214,9 +1226,11 @@ class App {
       if (comboDetails.discountPct > 0) {
         oldPriceVal.textContent = `$${Number(comboDetails.regularTotal).toFixed(2)}`;
         oldPriceVal.style.display = 'inline';
-      } else {
+      } else if (size.id === 'trio' && size.originalPrice) {
         oldPriceVal.textContent = `$${Number(size.originalPrice).toFixed(2)}`;
         oldPriceVal.style.display = 'inline';
+      } else {
+        oldPriceVal.style.display = 'none';
       }
     }
     if (payLaterVal) payLaterVal.textContent = `$${(comboDetails.discountedTotal / 4).toFixed(2)}`;
@@ -1277,7 +1291,7 @@ class App {
         oldPriceVal.style.display = 'inline';
       } else {
         const activeSize = product.variants?.sizes?.find(s => s.id === this.modalSelectedSizeId);
-        const orig = activeSize ? activeSize.originalPrice : product.originalPrice;
+        const orig = activeSize && activeSize.id === 'trio' ? activeSize.originalPrice : null;
         if (orig) {
           oldPriceVal.textContent = `$${Number(orig * cleanQty).toFixed(2)}`;
           oldPriceVal.style.display = 'inline';
@@ -1453,7 +1467,7 @@ class App {
         <img src="${p.image}" alt="${p.name}" class="search-result-thumb">
         <div class="search-result-info">
           <div class="search-result-name">${p.name}</div>
-          <div class="search-result-price">$${Number(p.price).toFixed(2)} • ★ ${p.rating}</div>
+          <div class="search-result-price">$${Number(p.price).toFixed(2)} • Warm 2700K Solar</div>
         </div>
         <button type="button" class="btn-primary-gold" onclick="event.stopPropagation(); window.app.addCardItemToCart('${p.id}');" style="padding: 0.35rem 0.65rem; font-size: 0.75rem;">
           + Add

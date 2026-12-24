@@ -52,9 +52,9 @@ class ProductPageController {
     if (!stockInfo.inStock) {
       return '<span class="stock-status-pill sold-out">SOLD OUT</span>';
     }
-    const label = typeof stockInfo.stockCount === 'number'
+    const label = stockInfo.isLiveCount && typeof stockInfo.stockCount === 'number' && stockInfo.stockCount <= 10
       ? `IN STOCK (${stockInfo.stockCount} LEFT)`
-      : 'IN STOCK';
+      : 'IN STOCK — SHIPS IN 2–3 DAYS';
     return `<span class="stock-status-pill in-stock">${label}</span>`;
   }
 
@@ -123,9 +123,11 @@ class ProductPageController {
     const activeSize = hasSizes ? (p.variants.sizes.find(s => s.id === this.selectedSizeId) || p.variants.sizes[0]) : null;
     const combo = this.getComboDetails(this.selectedComboQty, this.selectedSizeId);
     const currentPrice = combo.discountedTotal;
-    const currentOrig = combo.discountPct > 0 ? combo.regularTotal : (activeSize ? activeSize.originalPrice : p.originalPrice);
+    const currentOrig = combo.discountPct > 0
+      ? combo.regularTotal
+      : (activeSize && activeSize.id === 'trio' && activeSize.originalPrice ? activeSize.originalPrice : null);
     const currentImg = activeSize ? activeSize.image : p.image;
-    const ratingInfo = window.reviewsManager ? window.reviewsManager.getRatingSummary(p.id) : { average: p.rating, count: p.reviewsCount };
+    const ratingInfo = window.reviewsManager ? window.reviewsManager.getRatingSummary(p.id) : { average: null, count: 0 };
     const stockInfo = this.getStockInfo();
     const gallery = p.gallery || [p.image];
 
@@ -155,9 +157,13 @@ class ProductPageController {
           <h1 style="font-size: 2rem; margin: 0.25rem 0 0.5rem 0; color: var(--deep-forest);">${p.name}</h1>
 
           <div class="product-rating-row" style="margin-bottom: 0.65rem;">
-            <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
-            <strong style="margin-left: 0.3rem;">${ratingInfo.average} Rating</strong>
-            <span>(${ratingInfo.count || p.reviewsCount} verified reviews)</span>
+            ${ratingInfo.count > 0 && ratingInfo.average ? `
+              <span class="stars-gold">${'★'.repeat(Math.round(ratingInfo.average))}${'☆'.repeat(5 - Math.round(ratingInfo.average))}</span>
+              <strong style="margin-left: 0.3rem;">${ratingInfo.average} Rating</strong>
+              <span>(${ratingInfo.count} customer ${ratingInfo.count === 1 ? 'review' : 'reviews'})</span>
+            ` : `
+              <span style="color: var(--bamboo-green); font-weight: 600;">New Release • IP65 Weatherproof Resin Bamboo</span>
+            `}
           </div>
 
           <div class="pdp-share-row" style="margin-bottom: 0.9rem;">
@@ -388,7 +394,7 @@ class ProductPageController {
         oldEl.textContent = `$${Number(combo.regularTotal).toFixed(2)}`;
         oldEl.style.display = 'inline';
       } else {
-        const orig = activeSize ? activeSize.originalPrice : p.originalPrice;
+        const orig = activeSize && activeSize.id === 'trio' ? activeSize.originalPrice : null;
         if (orig) {
           oldEl.textContent = `$${Number(orig * this.selectedComboQty).toFixed(2)}`;
           oldEl.style.display = 'inline';

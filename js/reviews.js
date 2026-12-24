@@ -4,7 +4,7 @@
 
 class ReviewsManager {
   constructor() {
-    this.storageKey = 'bamboolume_reviews_v2';
+    this.storageKey = 'bamboolume_reviews_v3';
     this.reviews = this.loadReviews();
     this.activeProductId = null;
     this.selectedRating = 5;
@@ -17,215 +17,7 @@ class ReviewsManager {
       if (data) return JSON.parse(data);
     } catch (e) {}
 
-    // Seeded photo-verified customer & early tester reviews
-    return {
-      'lantern-1': [
-        {
-          id: 'rev-1',
-          author: 'Rachel M.',
-          location: 'Portland, OR',
-          rating: 5,
-          title: 'Warm evening glow under our backyard oak tree',
-          comment: 'Hung three of the Small Cylinder (22 cm / 8.7") lanterns along our patio branch. At 370 g they are light enough for thinner limbs and the woven look holds up great in Pacific Northwest drizzle.',
-          photo: '/assets/bamboo_hanging_patio_primary.jpg',
-          verified: true,
-          date: 'Nov 12, 2026',
-          helpful: 14
-        },
-        {
-          id: 'rev-2',
-          author: 'David K.',
-          location: 'Austin, TX',
-          rating: 5,
-          title: 'Zero wiring for our pergola dinner table',
-          comment: 'Ordered the 4-Pack Home Patio set for a long outdoor dinner table. Make sure the top switch is flipped ON before hanging in full sun—ours ran from dusk past midnight after a sunny afternoon.',
-          photo: '/assets/bamboo_hanging_dining_canopy.jpg',
-          verified: true,
-          date: 'Nov 08, 2026',
-          helpful: 11
-        },
-        {
-          id: 'rev-3',
-          author: 'Hannah L.',
-          location: 'San Diego, CA',
-          rating: 4,
-          title: 'Beautiful weave, Large Teardrop looks fuller',
-          comment: 'Got one Small Cylinder and one Large Teardrop (9.4" tall). Both cast lovely warm light, though the Large size makes a much stronger statement over an outdoor sofa.',
-          verified: true,
-          date: 'Nov 03, 2026',
-          helpful: 7
-        },
-        {
-          id: 'rev-4',
-          author: 'Trevor B.',
-          location: 'Charlotte, NC',
-          rating: 5,
-          title: 'Standard AA Ni-MH battery is easy to maintain',
-          comment: 'Appreciated that the top cap uses a standard replaceable 1.2V AA Ni-MH battery rather than glued electronics. Feels practical and looks sharp at twilight.',
-          verified: true,
-          date: 'Oct 27, 2026',
-          helpful: 9
-        },
-        {
-          id: 'rev-5',
-          author: 'Priya S.',
-          location: 'Seattle, WA',
-          rating: 5,
-          title: 'Arrived well-packed with zero damage',
-          comment: 'I was worried the woven cage might crush in shipping, but it came well cushioned. Looks super cozy on our porch hook right out of the box.',
-          verified: true,
-          date: 'Oct 19, 2026',
-          helpful: 6
-        }
-      ],
-      'lantern-2': [
-        {
-          id: 'rev-6',
-          author: 'Kenji S.',
-          location: 'San Jose, CA',
-          rating: 5,
-          title: 'Sturdy weight and authentic Japanese garden look',
-          comment: 'Ordered the Trio (30 cm, 40 cm, 50 cm). These actually have solid heft (over 3–6 lbs each), so wind never knocks them over along our stepping stones.',
-          photo: '/assets/bamboo_kadomatsu_pathway_primary.jpg',
-          verified: true,
-          date: 'Nov 14, 2026',
-          helpful: 16
-        },
-        {
-          id: 'rev-7',
-          author: 'Lauren W.',
-          location: 'Savannah, GA',
-          rating: 5,
-          title: 'Looks natural tucked among ferns and mulch',
-          comment: 'The diagonal top cut lets warm amber light spill out cleanly over the path border without glaring in your eyes. Huge upgrade over plastic stake lights.',
-          photo: '/assets/bamboo_kadomatsu_lawn_border.jpg',
-          verified: true,
-          date: 'Nov 06, 2026',
-          helpful: 10
-        },
-        {
-          id: 'rev-8',
-          author: 'Gregory H.',
-          location: 'Denver, CO',
-          rating: 4,
-          title: 'Trio set sizes match the product measurements',
-          comment: 'Very happy with the staggered 11.8", 15.7", and 19.7" heights. On cloudy winter days you get around 5–6 hours of glow, and closer to 8–9 hours after full sun.',
-          photo: '/assets/bamboo_kadomatsu_trio.jpg',
-          verified: true,
-          date: 'Oct 29, 2026',
-          helpful: 8
-        },
-        {
-          id: 'rev-9',
-          author: 'Maya N.',
-          location: 'Sacramento, CA',
-          rating: 5,
-          title: 'Resin-bamboo body handles sprinklers easily',
-          comment: 'Our lawn sprinklers hit the Medium stalk twice a week and it hasn\'t cracked or faded at all. Heavy enough to stay put.',
-          verified: true,
-          date: 'Oct 21, 2026',
-          helpful: 5
-        }
-      ],
-      'lantern-3': [
-        {
-          id: 'rev-10',
-          author: 'Elena R.',
-          location: 'Santa Barbara, CA',
-          rating: 5,
-          title: 'Honeycomb light pattern across our dinner tablecloth',
-          comment: 'At 7.1" tall and 5.7" wide it sits right in the middle of our bistro table without blocking anyone\'s view. Guests ask about them every single evening.',
-          photo: '/assets/bamboo_terrace_dining_patio.jpg',
-          verified: true,
-          date: 'Nov 15, 2026',
-          helpful: 18
-        },
-        {
-          id: 'rev-11',
-          author: 'Mark D.',
-          location: 'Tampa, FL',
-          rating: 5,
-          title: 'All-weather woven look that won\'t mold in humidity',
-          comment: 'We leave two of these on our lanai table in Florida humidity. Because the weave is weather-resistant rather than raw untreated reeds, it stays clean and warp-free.',
-          photo: '/assets/bamboo_terrace_shadow_primary.jpg',
-          verified: true,
-          date: 'Nov 09, 2026',
-          helpful: 12
-        },
-        {
-          id: 'rev-12',
-          author: 'Claire T.',
-          location: 'Charleston, SC',
-          rating: 4,
-          title: 'Cute compact accent light — check dimensions first',
-          comment: 'Lightweight (350 g) and casts pretty geometric patterns on flat patio tables. Best placed in a sunny spot during the day for maximum brightness after sunset.',
-          verified: true,
-          date: 'Oct 30, 2026',
-          helpful: 7
-        },
-        {
-          id: 'rev-13',
-          author: 'Daniel P.',
-          location: 'Scottsdale, AZ',
-          rating: 5,
-          title: 'Pair them up for seaside or deck ambiance',
-          comment: 'Picked up a pair of lanterns for our evening deck. Rope handle makes them easy to hang or move onto side tables when friends come over.',
-          photo: '/assets/bamboo_terrace_tabletop.jpg',
-          verified: true,
-          date: 'Oct 22, 2026',
-          helpful: 9
-        }
-      ],
-      'lantern-4': [
-        {
-          id: 'rev-14',
-          author: 'Julian M.',
-          location: 'Beverly Hills, CA',
-          rating: 5,
-          title: 'The radial shadow beams on our patio deck look incredible',
-          comment: 'Stands right around 23 inches tall next to our outdoor dining chairs and stucco pillar. Projects clean architectural spokes across the stone pavers at twilight.',
-          photo: '/assets/bamboo_floor_tower_primary.jpg',
-          verified: true,
-          date: 'Nov 16, 2026',
-          helpful: 19
-        },
-        {
-          id: 'rev-15',
-          author: 'Sophia C.',
-          location: 'Miami, FL',
-          rating: 5,
-          title: 'Ordered 4 for around our patio dining set',
-          comment: 'The 12% off 4-Pack Home Patio combo made framing the whole patio affordable. They cast dramatic warm shadow lines without tripping hazards or extension cords.',
-          photo: '/assets/bamboo_floor_tower_dining_patio.jpg',
-          verified: true,
-          date: 'Nov 10, 2026',
-          helpful: 14
-        },
-        {
-          id: 'rev-16',
-          author: 'Owen G.',
-          location: 'Nashville, TN',
-          rating: 5,
-          title: 'Exact 58 cm height matches the dimension chart',
-          comment: 'Checked height and base width before ordering so it would fit our deck corner—spot-on at 58 cm × 22 cm. Fast support response when I had a tracking question.',
-          photo: '/assets/bamboo_floor_tower_night.jpg',
-          verified: true,
-          date: 'Nov 02, 2026',
-          helpful: 9
-        },
-        {
-          id: 'rev-17',
-          author: 'Nadia K.',
-          location: 'Raleigh, NC',
-          rating: 4,
-          title: 'Lightweight to move around the deck',
-          comment: 'At 750 g it\'s very easy to reposition into sunny spots during the afternoon, though in heavy gusts we tuck it beside our patio chair.',
-          verified: true,
-          date: 'Oct 25, 2026',
-          helpful: 6
-        }
-      ]
-    };
+    return {};
   }
 
   saveReviews() {
@@ -287,7 +79,7 @@ class ReviewsManager {
   getRatingSummary(productId) {
     const list = this.reviews[productId] || [];
     if (list.length === 0) {
-      return { average: 5.0, count: 0, distribution: { 5: 100, 4: 0, 3: 0, 2: 0, 1: 0 } };
+      return { average: null, count: 0, distribution: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } };
     }
 
     const total = list.reduce((sum, r) => sum + r.rating, 0);
@@ -335,7 +127,7 @@ class ReviewsManager {
   handleSubmitReview() {
     if (!this.activeProductId) return;
 
-    const author = document.getElementById('review-author-name')?.value.trim() || 'Verified Solar Enthusiast';
+    const author = document.getElementById('review-author-name')?.value.trim() || 'Customer';
     const title = document.getElementById('review-headline')?.value.trim();
     const comment = document.getElementById('review-comment')?.value.trim();
 
@@ -354,9 +146,9 @@ class ReviewsManager {
       rating: this.selectedRating,
       title,
       comment,
-      verified: true,
+      verified: false,
       date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-      helpful: 1
+      helpful: 0
     };
 
     this.reviews[this.activeProductId].unshift(newReview);
@@ -368,7 +160,7 @@ class ReviewsManager {
     this.renderReviewsSection(this.activeProductId, 'modal-reviews-container');
     window.app?.renderProducts();
 
-    window.showToast('Thank you! Your verified botanical review has been published.', 'success');
+    window.showToast('Thank you! Your review has been saved.', 'success');
   }
 
   upvoteHelpful(reviewId) {
@@ -394,11 +186,16 @@ class ReviewsManager {
     container.innerHTML = `
       <div class="reviews-header-block">
         <div class="rating-overview-card">
-          <div class="rating-big-num">${summary.average}</div>
-          <div class="rating-stars-gold">
-            ${'★'.repeat(Math.round(summary.average))}${'☆'.repeat(5 - Math.round(summary.average))}
-          </div>
-          <div class="rating-count-text">Based on ${summary.count} verified reviews</div>
+          ${summary.count > 0 ? `
+            <div class="rating-big-num">${summary.average}</div>
+            <div class="rating-stars-gold">
+              ${'★'.repeat(Math.round(summary.average))}${'☆'.repeat(5 - Math.round(summary.average))}
+            </div>
+            <div class="rating-count-text">Based on ${summary.count} customer ${summary.count === 1 ? 'review' : 'reviews'}</div>
+          ` : `
+            <div class="rating-big-num" style="font-size: 1.55rem;">New Release</div>
+            <div class="rating-count-text" style="margin-top: 0.35rem;">No customer reviews yet</div>
+          `}
         </div>
 
         <div class="rating-bars-card">
