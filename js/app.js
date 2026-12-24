@@ -186,6 +186,15 @@ class App {
   }
 
   /* ================= DAY-TO-NIGHT GARDEN SIMULATOR ================= */
+  ensureSimulatorVideoSrc(video) {
+    if (!video) return false;
+    if (!video.getAttribute('src') && video.dataset.src) {
+      video.src = video.dataset.src;
+      return true;
+    }
+    return false;
+  }
+
   initSimulatorVideo() {
     const video = document.getElementById('sim-video');
     const viewport = document.getElementById('sim-viewport');
@@ -199,9 +208,23 @@ class App {
       viewport?.classList.remove('video-fallback');
     });
 
-    // Ensure curated twilight video begins playing seamlessly (muted autoplay)
     video.muted = true;
-    video.play().catch(() => {});
+    const startPlayback = () => {
+      this.ensureSimulatorVideoSrc(video);
+      video.play().catch(() => {});
+    };
+
+    if ('IntersectionObserver' in window && viewport) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          startPlayback();
+        }
+      }, { rootMargin: '250px 0px' });
+      observer.observe(viewport);
+    } else {
+      startPlayback();
+    }
   }
 
   setSimulatorMode(mode) {
@@ -226,6 +249,7 @@ class App {
       if (desc) desc.textContent = 'During daytime hours, the top-mounted polycrystalline solar collector absorbs sunlight, recharging the replaceable Ni-MH solar cell in 6–8 hours of direct sun.';
 
       if (video) {
+        this.ensureSimulatorVideoSrc(video);
         video.playbackRate = 1.0;
         if (video.readyState >= 1) {
           video.currentTime = 0.2;
@@ -244,6 +268,7 @@ class App {
       if (desc) desc.textContent = 'As dusk settles, the built-in optical sensor automatically turns on the warm 2700K LED for 6–10 hours of relaxing patio & garden glow.';
 
       if (video) {
+        this.ensureSimulatorVideoSrc(video);
         video.playbackRate = 1.0;
         if (video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 3) {
           video.currentTime = Math.min(video.duration * 0.45, video.duration - 1);
@@ -264,8 +289,6 @@ class App {
 
     viewport?.classList.remove('video-fallback');
     video.pause();
-    const sourceEl = document.getElementById('sim-video-source');
-    if (sourceEl) sourceEl.src = src;
     video.src = src;
     video.load();
     video.play().catch(() => {
@@ -291,6 +314,7 @@ class App {
     if (!video) return;
 
     if (video.paused) {
+      this.ensureSimulatorVideoSrc(video);
       video.play().catch(() => {});
       if (playBtn) playBtn.innerHTML = `<i data-lucide="pause"></i>`;
       this.showToast('Playing twilight video', 'info');
