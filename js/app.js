@@ -1789,10 +1789,10 @@ class App {
       } catch (_) {}
       if (statusEl) {
         statusEl.classList.remove('hidden');
-        const mailBody = encodeURIComponent(`Hi BambooLume team,\n\nPlease send your Twilight Patio Sizing Guide & 2-lamp starter pair options to ${email}.`);
-        statusEl.innerHTML = `Saved <strong>${email}</strong>! Want immediate sizing advice from Vinay? <a href="mailto:support@bamboolume.com?subject=Twilight%20Patio%20Sizing%20Guide&body=${mailBody}">Email support@bamboolume.com →</a>`;
+        const mailBody = encodeURIComponent(`Hi BambooLume team,\n\nPlease send your Twilight Patio Sizing Guide & starter recommendations to ${email}.`);
+        statusEl.innerHTML = `Unlocked <strong>FIRST10</strong> (10% off 1–3 lamps, $0 minimum)! <button type="button" class="promo-quick-chip" onclick="window.cart?.applyPromoCode('FIRST10'); window.cart?.openCartDrawer();">Apply FIRST10 to Bag →</button> • <a href="mailto:support@bamboolume.com?subject=Twilight%20Patio%20Sizing%20Guide&body=${mailBody}">Email support@bamboolume.com</a>`;
       }
-      this.showToast('Patio sizing guide options ready!', 'success');
+      this.showToast('Unlocked FIRST10 (10% off starter order)!', 'success');
       if (emailInput) emailInput.value = '';
     });
   }

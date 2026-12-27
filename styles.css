@@ -5266,6 +5266,22 @@ button, input, select {
   text-decoration: underline;
 }
 
+.promo-quick-chip {
+  background: rgba(214, 166, 83, 0.16);
+  border: 1px solid var(--bamboo-gold);
+  color: var(--deep-forest);
+  border-radius: 999px;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.promo-quick-chip:hover {
+  background: rgba(214, 166, 83, 0.32);
+}
+
 @media (max-width: 1024px) {
   .patio-scale-grid {
     grid-template-columns: repeat(2, 1fr);

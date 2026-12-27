@@ -3,6 +3,7 @@
  */
 
 const PROMO_RULES = {
+  FIRST10: { code: 'FIRST10', discount: 0.10, minOrder: 0, label: '10% OFF First Order (1–3 Lamps)' },
   NATURE10: { code: 'NATURE10', discount: 0.10, minOrder: 200, label: '10% OFF Orders $200+' },
   SOLAR15: { code: 'SOLAR15', discount: 0.15, minOrder: 300, label: '15% OFF Orders $300+' }
 };
@@ -68,10 +69,12 @@ class CartManager {
     this.updateCartUI();
   }
 
-  isPromoAllowedForCartSize(totalUnits = null) {
+  isPromoAllowedForCartSize(totalUnits = null, code = null) {
     const units = totalUnits !== null ? Number(totalUnits) : this.getTotalLampUnits();
-    const hasTrio = this.cart.some(item => String(item.selectedSize || '').toLowerCase().includes('complete trio'));
-    return units > 0 && units < 6 && !hasTrio;
+    const hasTrio = this.hasCompleteTrioInCart();
+    const targetCode = String(code || this.appliedPromo?.code || '').toUpperCase();
+    const maxUnits = targetCode === 'FIRST10' ? 4 : 6;
+    return units > 0 && units < maxUnits && !hasTrio;
   }
 
   hasCompleteTrioInCart() {
@@ -84,7 +87,7 @@ class CartManager {
     }
     const rule = this.appliedPromo ? (this.getPromoRule(this.appliedPromo.code) || this.appliedPromo) : null;
     if (!rule || !rule.discount) return false;
-    if (!this.isPromoAllowedForCartSize(totalUnits)) return false;
+    if (!this.isPromoAllowedForCartSize(totalUnits, rule.code)) return false;
     const minOrder = Number(rule.minOrder || 0);
     const { subtotal, afterBundleSubtotal } = this.getTotals();
     const fallbackTarget = rule.code === 'SOLAR15' ? subtotal : afterBundleSubtotal;
@@ -323,15 +326,15 @@ class CartManager {
     this.saveCart();
   }
 
-  applyPromoCode() {
+  applyPromoCode(explicitCode = null) {
     const input = document.getElementById('promo-code-input');
-    const code = input?.value.trim().toUpperCase();
+    const code = (explicitCode !== null ? String(explicitCode) : (input?.value || '')).trim().toUpperCase();
 
     if (!code) return;
 
     const rule = this.getPromoRule(code);
     if (!rule) {
-      window.showToast('Invalid promo code. Try NATURE10 ($200+) or SOLAR15 ($300+)', 'info');
+      window.showToast('Invalid promo code. Try FIRST10 (1–3 lamps), NATURE10 ($200+), or SOLAR15 ($300+)', 'info');
       if (input) input.value = '';
       return;
     }
@@ -345,10 +348,11 @@ class CartManager {
       if (input) input.value = '';
       return;
     }
-    if (!this.isPromoAllowedForCartSize(totalUnits)) {
+    if (!this.isPromoAllowedForCartSize(totalUnits, rule.code)) {
       const tier = this.getHospitalityTier(totalUnits);
+      const scopeHint = rule.code === 'FIRST10' ? '1–3 lamps ($0 minimum)' : '1–5 lamps';
       window.showToast(
-        `${rule.code} applies only to Residential & Home Patio orders (1–5 lamps). Your ${totalUnits}-lamp cart already unlocks ${tier ? tier.discountPct : 15}% B2B bulk savings!`,
+        `${rule.code} applies to ${scopeHint}. Your ${totalUnits}-lamp cart already unlocks ${tier ? tier.discountPct : 12}% automatic pack savings!`,
         'info'
       );
       if (input) input.value = '';
@@ -415,7 +419,7 @@ class CartManager {
 
     const activeRule = this.appliedPromo ? (this.getPromoRule(this.appliedPromo.code) || this.appliedPromo) : null;
     const promoMinOrder = Number(activeRule?.minOrder || 0);
-    const promoSizeAllowed = this.isPromoAllowedForCartSize(totalLampUnits);
+    const promoSizeAllowed = this.isPromoAllowedForCartSize(totalLampUnits, activeRule?.code);
     const isSolar15 = activeRule?.code === 'SOLAR15';
     const baseForPromo = isSolar15 ? subtotal : afterBundleSubtotal;
     const promoMeetsMin = Boolean(activeRule && activeRule.discount && promoSizeAllowed && baseForPromo >= promoMinOrder);
@@ -574,9 +578,11 @@ class CartManager {
         if (this.hasCompleteTrioInCart()) {
           promoStatus.style.color = '#b45309';
           promoName.textContent = `${this.appliedPromo.code} cannot stack with Complete Trio Set (already 15% OFF)`;
-        } else if (!this.isPromoAllowedForCartSize(itemCount)) {
+        } else if (!this.isPromoAllowedForCartSize(itemCount, this.appliedPromo.code)) {
           promoStatus.style.color = '#b45309';
-          promoName.textContent = `${this.appliedPromo.code} applies only to Home Patio orders (1–5 units) — disabled on 6+ B2B bulk tiers`;
+          promoName.textContent = this.appliedPromo.code === 'FIRST10'
+            ? 'FIRST10 applies to 1–3 lamps ($0 min) — replaced by your 12%–25% automatic pack discount'
+            : `${this.appliedPromo.code} applies only to Home Patio orders (1–5 units) — disabled on 6+ B2B bulk tiers`;
         } else if (promoEligible) {
           promoStatus.style.color = 'var(--bamboo-green)';
           promoName.textContent = promoReplacesBundle
