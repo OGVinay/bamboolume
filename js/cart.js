@@ -79,11 +79,16 @@ class CartManager {
   }
 
   isPromoEligible(amount = null, totalUnits = null) {
+    if (amount === null && totalUnits === null) {
+      return Boolean(this.getTotals().promoEligible);
+    }
     const rule = this.appliedPromo ? (this.getPromoRule(this.appliedPromo.code) || this.appliedPromo) : null;
     if (!rule || !rule.discount) return false;
     if (!this.isPromoAllowedForCartSize(totalUnits)) return false;
     const minOrder = Number(rule.minOrder || 0);
-    const targetAmount = amount !== null ? amount : this.getTotals().afterBundleSubtotal;
+    const { subtotal, afterBundleSubtotal } = this.getTotals();
+    const fallbackTarget = rule.code === 'SOLAR15' ? subtotal : afterBundleSubtotal;
+    const targetAmount = amount !== null ? amount : fallbackTarget;
     return targetAmount >= minOrder;
   }
 
@@ -350,9 +355,10 @@ class CartManager {
       return;
     }
 
-    const { afterBundleSubtotal } = this.getTotals();
-    if (afterBundleSubtotal < rule.minOrder) {
-      const needed = (rule.minOrder - afterBundleSubtotal).toFixed(2);
+    const { subtotal, afterBundleSubtotal } = this.getTotals();
+    const checkSubtotal = rule.code === 'SOLAR15' ? subtotal : afterBundleSubtotal;
+    if (checkSubtotal < rule.minOrder) {
+      const needed = (rule.minOrder - checkSubtotal).toFixed(2);
       window.showToast(
         `${rule.code} requires an order over $${rule.minOrder.toFixed(2)} — add $${needed} more to unlock ${Math.round(rule.discount * 100)}% OFF!`,
         'info'
@@ -380,12 +386,12 @@ class CartManager {
     let itemCount = 0;
 
     const itemBreakdowns = this.cart.map(item => {
-      const { units, lineRegularTotal } = this.getItemUnitMetrics(item);
+      const { units, unitPrice } = this.getItemUnitMetrics(item);
       const totalForProduct = productCounts[item.id] || units;
       const tier = cartTier;
       const bundlePct = tier ? tier.discountPct : 0;
-      const lineDiscount = Number((lineRegularTotal * (bundlePct / 100)).toFixed(2));
-      const lineNetTotal = Number((lineRegularTotal - lineDiscount).toFixed(2));
+      const { regularTotal: lineRegularTotal, discountAmount: lineDiscount, netTotal: lineNetTotal } =
+        window.BAMBOOLUME_PRICING.calcUnitDiscountTotal(unitPrice, units, bundlePct);
 
       subtotal += lineRegularTotal;
       bundleDiscount += lineDiscount;
@@ -410,10 +416,24 @@ class CartManager {
     const activeRule = this.appliedPromo ? (this.getPromoRule(this.appliedPromo.code) || this.appliedPromo) : null;
     const promoMinOrder = Number(activeRule?.minOrder || 0);
     const promoSizeAllowed = this.isPromoAllowedForCartSize(totalLampUnits);
-    const promoEligible = Boolean(activeRule && activeRule.discount && promoSizeAllowed && afterBundleSubtotal >= promoMinOrder);
-    const promoDiscount = promoEligible
-      ? Number((afterBundleSubtotal * activeRule.discount).toFixed(2))
+    const isSolar15 = activeRule?.code === 'SOLAR15';
+    const baseForPromo = isSolar15 ? subtotal : afterBundleSubtotal;
+    const promoMeetsMin = Boolean(activeRule && activeRule.discount && promoSizeAllowed && baseForPromo >= promoMinOrder);
+
+    let promoDiscount = promoMeetsMin
+      ? window.BAMBOOLUME_PRICING.calcTruncatedPercentDiscount(baseForPromo, activeRule.discount)
       : 0;
+    let promoReplacesBundle = false;
+    if (promoMeetsMin && isSolar15 && bundleDiscount > 0) {
+      // Shopify does not stack SOLAR15 (15%) atop the 12% Home Patio Pack; whichever saves more wins.
+      if (promoDiscount > bundleDiscount) {
+        bundleDiscount = 0;
+        promoReplacesBundle = true;
+      } else {
+        promoDiscount = 0;
+      }
+    }
+    const promoEligible = promoDiscount > 0;
 
     const discount = Number((bundleDiscount + promoDiscount).toFixed(2));
     const netSubtotal = Math.max(0, Number((subtotal - discount).toFixed(2)));
@@ -425,6 +445,7 @@ class CartManager {
       bundleDiscount,
       promoDiscount,
       promoEligible,
+      promoReplacesBundle,
       promoMinOrder,
       discount,
       afterBundleSubtotal,
@@ -436,7 +457,7 @@ class CartManager {
   }
 
   updateCartUI() {
-    const { subtotal, bundleDiscount, promoDiscount, promoEligible, promoMinOrder, afterBundleSubtotal, discount, total, itemCount, itemBreakdowns } = this.getTotals();
+    const { subtotal, bundleDiscount, promoDiscount, promoEligible, promoReplacesBundle, promoMinOrder, afterBundleSubtotal, discount, total, itemCount, itemBreakdowns } = this.getTotals();
 
     // Update Badge Counter
     const cartCountEl = document.getElementById('cart-count');
@@ -558,9 +579,12 @@ class CartManager {
           promoName.textContent = `${this.appliedPromo.code} applies only to Home Patio orders (1–5 units) — disabled on 6+ B2B bulk tiers`;
         } else if (promoEligible) {
           promoStatus.style.color = 'var(--bamboo-green)';
-          promoName.textContent = `${this.appliedPromo.code} Applied (${this.appliedPromo.label})`;
+          promoName.textContent = promoReplacesBundle
+            ? `${this.appliedPromo.code} Applied (${this.appliedPromo.label} — replaces 12% pack)`
+            : `${this.appliedPromo.code} Applied (${this.appliedPromo.label})`;
         } else {
-          const shortfall = Math.max(0, promoMinOrder - afterBundleSubtotal).toFixed(2);
+          const checkSub = this.appliedPromo?.code === 'SOLAR15' ? subtotal : afterBundleSubtotal;
+          const shortfall = Math.max(0, promoMinOrder - checkSub).toFixed(2);
           promoStatus.style.color = '#b45309';
           promoName.textContent = `${this.appliedPromo.code} Needs $${promoMinOrder}+ Order (Add $${shortfall} more)`;
         }

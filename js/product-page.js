@@ -90,9 +90,10 @@ class ProductPageController {
       label = `${cleanQty} Lamps`;
     }
 
-    const regularTotal = Number((basePrice * cleanQty).toFixed(2));
-    const discountedTotal = Number((regularTotal * (1 - discountPct / 100)).toFixed(2));
-    const savedAmount = Number((regularTotal - discountedTotal).toFixed(2));
+    const pricing = window.BAMBOOLUME_PRICING.calcUnitDiscountTotal(basePrice, cleanQty, discountPct);
+    const regularTotal = pricing.regularTotal;
+    const discountedTotal = pricing.netTotal;
+    const savedAmount = pricing.discountAmount;
     const perUnit = (discountedTotal / cleanQty).toFixed(2);
     return { qty: cleanQty, discountPct, label, basePrice, regularTotal, discountedTotal, savedAmount, perUnit };
   }

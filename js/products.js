@@ -3,6 +3,27 @@
  * 4-Pack Home Patio (4–5 units): 12% OFF
  * Tier 1 Venue Starter (6–11 units): 15% OFF • Tier 2 Full Terrace (12+ units): 25% OFF + Free Priority Shipping
  */
+/**
+ * Shared Shopify-exact discount helpers (cent-truncated per unit / order,
+ * matching Storefront Checkout calculations to the penny).
+ */
+window.BAMBOOLUME_PRICING = {
+  calcUnitDiscountTotal(unitPrice, units, discountPct) {
+    const cleanUnits = Math.max(0, Number(units) || 0);
+    const regularTotal = Number((Number(unitPrice || 0) * cleanUnits).toFixed(2));
+    if (!discountPct || cleanUnits <= 0) {
+      return { regularTotal, discountAmount: 0, netTotal: regularTotal };
+    }
+    const unitDiscCents = Math.floor(Number(unitPrice) * Number(discountPct) + 1e-6);
+    const discountAmount = Number(((unitDiscCents * cleanUnits) / 100).toFixed(2));
+    const netTotal = Math.max(0, Number((regularTotal - discountAmount).toFixed(2)));
+    return { regularTotal, discountAmount, netTotal };
+  },
+  calcTruncatedPercentDiscount(amount, discountFraction) {
+    return Math.floor(Number(amount || 0) * Number(discountFraction || 0) * 100 + 1e-6) / 100;
+  }
+};
+
 const HOSPITALITY_BULK_PACKS = [
   {
     qty: 1,
@@ -194,7 +215,7 @@ const PRODUCTS_DATA = [
           height: "11.8\", 15.7\" & 19.7\"",
           diameter: "9.5cm / 3.7\" each",
           weight: "6.68 kg (14.7 lbs) set",
-          price: 383.32,
+          price: 383.35,
           originalPrice: 450.97,
           image: "/assets/bamboo_kadomatsu_trio.jpg",
           desc: "All 3 staggered heights (11.8\", 15.7\" & 19.7\" × 3.7\" Dia; 6.68 kg / 14.7 lbs combined) — saves 15% as a cluster."
