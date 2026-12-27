@@ -1676,7 +1676,6 @@ class App {
         this.closeWishlistDrawer();
         window.ordersManager?.closeOrdersDrawer?.();
         window.checkoutManager?.closeCheckout?.();
-        window.authManager?.closeAuthModal?.();
         window.reviewsManager?.closeReviewModal?.();
       }
     });
@@ -1690,11 +1689,13 @@ class App {
     document.getElementById('wishlist-move-all-btn')?.addEventListener('click', () => this.moveAllWishlistToCart());
     document.getElementById('wishlist-clear-btn')?.addEventListener('click', () => this.clearWishlist());
 
-    // FAQ Modal Triggers
-    document.getElementById('faq-btn')?.addEventListener('click', () => this.openFaqModal());
+    // FAQ Scroll / Accordion Triggers
+    document.getElementById('faq-btn')?.addEventListener('click', () => {
+      document.getElementById('solar-faq-section')?.scrollIntoView({ behavior: 'smooth' }) || this.openFaqModal();
+    });
     document.getElementById('footer-faq-link')?.addEventListener('click', (e) => {
       e.preventDefault();
-      this.openFaqModal();
+      document.getElementById('solar-faq-section')?.scrollIntoView({ behavior: 'smooth' }) || this.openFaqModal();
     });
     document.getElementById('close-faq-btn')?.addEventListener('click', () => this.closeFaqModal());
     document.getElementById('faq-modal-overlay')?.addEventListener('click', (e) => {
@@ -1760,11 +1761,6 @@ class App {
     });
 
     // Mobile Drawer Quick Action Triggers
-    document.getElementById('mobile-auth-trigger')?.addEventListener('click', () => {
-      toggleMobileMenu(true);
-      document.getElementById('nav-auth-btn')?.click();
-    });
-
     document.getElementById('mobile-wishlist-trigger')?.addEventListener('click', () => {
       toggleMobileMenu(true);
       this.openWishlistDrawer();
@@ -1777,7 +1773,27 @@ class App {
 
     document.getElementById('mobile-faq-trigger')?.addEventListener('click', () => {
       toggleMobileMenu(true);
-      this.openFaqModal();
+      document.getElementById('solar-faq-section')?.scrollIntoView({ behavior: 'smooth' }) || this.openFaqModal();
+    });
+
+    // Patio Guide & Starter Signup Form
+    const guideForm = document.getElementById('patio-guide-form');
+    guideForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('patio-guide-email');
+      const statusEl = document.getElementById('patio-guide-status');
+      const email = emailInput?.value.trim();
+      if (!email) return;
+      try {
+        localStorage.setItem('bamboolume_patio_guide_email', email);
+      } catch (_) {}
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        const mailBody = encodeURIComponent(`Hi BambooLume team,\n\nPlease send your Twilight Patio Sizing Guide & 2-lamp starter pair options to ${email}.`);
+        statusEl.innerHTML = `Saved <strong>${email}</strong>! Want immediate sizing advice from Vinay? <a href="mailto:support@bamboolume.com?subject=Twilight%20Patio%20Sizing%20Guide&body=${mailBody}">Email support@bamboolume.com →</a>`;
+      }
+      this.showToast('Patio sizing guide options ready!', 'success');
+      if (emailInput) emailInput.value = '';
     });
   }
 
