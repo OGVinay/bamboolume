@@ -108,11 +108,98 @@ class App {
     this.initSimulatorVideo();
     this.bindEvents();
     this.renderProducts();
+    this.renderSceneKits();
     this.syncShopifyStock();
     this.updateWishlistCount();
     this.handleUrlProductParam();
 
     if (window.lucide) window.lucide.createIcons();
+  }
+
+  /** Render curated multi-lamp scene kits below #products-grid with Shopify-exact tier math. */
+  renderSceneKits() {
+    const mount = document.getElementById('scene-kits-section');
+    const kits = window.SCENE_KITS || [];
+    if (!mount || !kits.length || !window.BAMBOOLUME_PRICING?.calcMixedKitTotals) return;
+
+    const cardsHtml = kits.map(kit => {
+      const totals = window.BAMBOOLUME_PRICING.calcMixedKitTotals(kit.items, this.products);
+      const thumbsHtml = kit.items.map(item => {
+        const product = this.products.find(p => p.id === item.productId);
+        const size = item.sizeId && product?.variants?.sizes
+          ? product.variants.sizes.find(s => s.id === item.sizeId)
+          : null;
+        const imgSrc = size?.image || product?.image || '';
+        return `<div class="scene-kit-thumb"><img src="${imgSrc}" alt="${item.shortLabel}" loading="lazy"><span>${item.shortLabel}</span></div>`;
+      }).join('');
+
+      return `
+        <article class="scene-kit-card" data-kit-id="${kit.id}">
+          <div class="scene-kit-top">
+            <span class="scene-kit-badge">${kit.badge}</span>
+            <span class="scene-kit-save">Save $${totals.discountAmount.toFixed(2)}</span>
+          </div>
+          <h3 class="scene-kit-title">${kit.name}</h3>
+          <p class="scene-kit-subtitle">${kit.subtitle}</p>
+          <div class="scene-kit-thumbs">${thumbsHtml}</div>
+          <p class="scene-kit-specs">${kit.specNote}</p>
+          <div class="scene-kit-footer">
+            <div class="scene-kit-price-block">
+              <span class="scene-kit-net">$${totals.netTotal.toFixed(2)}</span>
+              <span class="scene-kit-reg">$${totals.regularTotal.toFixed(2)}</span>
+              <span class="scene-kit-per">($${(totals.netTotal / totals.totalUnits).toFixed(2)}/lamp)</span>
+            </div>
+            <button type="button" class="btn-primary-gold scene-kit-btn" onclick="window.app.addSceneKit('${kit.id}')">
+              Add ${totals.totalUnits}-Lamp Kit
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    mount.innerHTML = `
+      <div class="scene-kits-header">
+        <div>
+          <span class="section-eyebrow">CURATED SCENE SETS</span>
+          <h3 class="scene-kits-heading">Or Add a Ready-Made Multi-Lamp Scene</h3>
+          <p class="scene-kits-lead">One click loads the full layered setup into your bag with automatic 12%–15% Hospitality Tier savings matched to checkout.</p>
+        </div>
+      </div>
+      <div class="scene-kits-grid">${cardsHtml}</div>
+    `;
+  }
+
+  /** Add all items in a curated Scene Kit into CartManager and open the Cart Drawer. */
+  addSceneKit(kitId) {
+    const kit = (window.SCENE_KITS || []).find(k => k.id === kitId);
+    if (!kit || !window.cart) return;
+
+    for (const item of kit.items) {
+      const product = this.products.find(p => p.id === item.productId);
+      if (!product) continue;
+      const size = item.sizeId && product.variants?.sizes
+        ? product.variants.sizes.find(s => s.id === item.sizeId)
+        : null;
+      if (!this.ensureInStock(product, size?.id || null)) return;
+    }
+
+    for (const item of kit.items) {
+      const product = this.products.find(p => p.id === item.productId);
+      if (!product) continue;
+      const size = item.sizeId && product.variants?.sizes
+        ? product.variants.sizes.find(s => s.id === item.sizeId)
+        : null;
+      const sizeLabel = size ? `${size.label} (${size.dimension})` : null;
+      const sizeImage = size ? size.image : product.image;
+      const unitPrice = size ? size.price : product.price;
+      window.cart.addItem(product, item.qty, null, sizeLabel, unitPrice, sizeImage);
+    }
+
+    const totals = window.BAMBOOLUME_PRICING?.calcMixedKitTotals?.(kit.items, this.products);
+    if (totals) {
+      this.showToast(`${kit.name} added — $${totals.netTotal.toFixed(2)} (${totals.discountPct}% OFF unlocked)`, 'success');
+    }
+    window.cart.openCartDrawer();
   }
 
   handleUrlProductParam() {

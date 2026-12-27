@@ -21,6 +21,37 @@ window.BAMBOOLUME_PRICING = {
   },
   calcTruncatedPercentDiscount(amount, discountFraction) {
     return Math.floor(Number(amount || 0) * Number(discountFraction || 0) * 100 + 1e-6) / 100;
+  },
+  calcMixedKitTotals(items = [], products = []) {
+    const resolveProduct = id => products.find(p => p.id === id);
+    const totalUnits = items.reduce((sum, item) => sum + Math.max(0, Number(item.qty) || 0), 0);
+    const tier = [...HOSPITALITY_BULK_PACKS]
+      .sort((a, b) => b.qty - a.qty)
+      .find(pack => totalUnits >= pack.qty) || HOSPITALITY_BULK_PACKS[0];
+    const discountPct = tier?.discountPct || 0;
+
+    let regularTotal = 0;
+    let discountAmount = 0;
+    let netTotal = 0;
+    for (const item of items) {
+      const product = resolveProduct(item.productId);
+      const size = item.sizeId && product?.variants?.sizes
+        ? product.variants.sizes.find(s => s.id === item.sizeId)
+        : null;
+      const unitPrice = size ? size.price : (product?.price || 0);
+      const line = this.calcUnitDiscountTotal(unitPrice, item.qty, discountPct);
+      regularTotal += line.regularTotal;
+      discountAmount += line.discountAmount;
+      netTotal += line.netTotal;
+    }
+    return {
+      totalUnits,
+      discountPct,
+      tierName: tier?.tierName || "Standard",
+      regularTotal: Number(regularTotal.toFixed(2)),
+      discountAmount: Number(discountAmount.toFixed(2)),
+      netTotal: Number(netTotal.toFixed(2))
+    };
   }
 };
 
@@ -315,5 +346,42 @@ const PRODUCTS_DATA = [
   }
 ];
 
+const SCENE_KITS = [
+  {
+    id: "sunset-patio-4",
+    name: "Sunset Patio 4-Piece",
+    subtitle: "For 2-table terraces & courtyard entryways",
+    badge: "HOME PATIO • 12% OFF",
+    specNote: "2× Riviera Honeycomb Tabletop + 2× Taketora 58cm Floor Towers • Warm 2700K • IP65",
+    items: [
+      { productId: "lantern-3", qty: 2, shortLabel: "2× Riviera Tabletop (18cm)" },
+      { productId: "lantern-4", qty: 2, shortLabel: "2× Taketora Floor (58cm)" }
+    ]
+  },
+  {
+    id: "canopy-bistro-4",
+    name: "Canopy & Bistro 4-Lamp",
+    subtitle: "Overhead pergola glow paired with table light",
+    badge: "MOST VERSATILE • 12% OFF",
+    specNote: "2× Zen Pavilion Hanging (22cm) + 2× Riviera Honeycomb Tabletop • Replaceable AA",
+    items: [
+      { productId: "lantern-1", sizeId: "small-cylinder", qty: 2, shortLabel: "2× Zen Hanging (22cm)" },
+      { productId: "lantern-3", qty: 2, shortLabel: "2× Riviera Tabletop (18cm)" }
+    ]
+  },
+  {
+    id: "venue-starter-6",
+    name: "Full Venue Starter 6-Lamp",
+    subtitle: "Four dining tables framed by two floor towers",
+    badge: "VENUE STARTER • 15% OFF",
+    specNote: "4× Riviera Honeycomb Tabletop + 2× Taketora 58cm Floor Towers • 6–10h Dusk Sensor",
+    items: [
+      { productId: "lantern-3", qty: 4, shortLabel: "4× Riviera Tabletop (18cm)" },
+      { productId: "lantern-4", qty: 2, shortLabel: "2× Taketora Floor (58cm)" }
+    ]
+  }
+];
+
 // Export to global scope
 window.PRODUCTS_DATA = PRODUCTS_DATA;
+window.SCENE_KITS = SCENE_KITS;
