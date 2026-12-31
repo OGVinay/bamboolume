@@ -125,7 +125,6 @@
   </footer>
 
   <script src="/js/analytics.js?v=20261217b"></script>
-  <script src="https://www.17track.net/externalcall.js"></script>
   <script>
     if (window.lucide) window.lucide.createIcons();
     const savedTheme = localStorage.getItem('bamboolume_theme') || 'light';
@@ -137,16 +136,6 @@
       document.getElementById('tracked-num-display').textContent = clean;
       document.getElementById('open-17track-btn').href = `https://t.17track.net/en#nums=${encodeURIComponent(clean)}`;
       document.getElementById('track-fallback-panel').classList.remove('hidden');
-
-      if (window.YQV5 && typeof window.YQV5.trackSingle === 'function') {
-        window.YQV5.trackSingle({
-          YQ_ContainerId: 'YQContainer',
-          YQ_Height: 520,
-          YQ_Fc: '0',
-          YQ_Lang: 'en',
-          YQ_Num: clean
-        });
-      }
     }
 
     document.getElementById('page-track-form')?.addEventListener('submit', (e) => {
